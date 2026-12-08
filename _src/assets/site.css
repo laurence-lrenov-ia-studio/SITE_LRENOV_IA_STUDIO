@@ -226,3 +226,13 @@ a.card:hover{box-shadow:var(--lueur)}
   .hero::before,.hero::after,h1 em,h2 em,.person img{animation:none!important}
   .section-head,.card,.step,.person,.faq details,.cal-month,.cta-band .wrap{animation:none!important}
 }
+
+/* Cartes des domaines d'activité (page Formations) */
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.grid-4{grid-template-columns:1fr}}
+.card-dom{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card-dom:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 1px rgba(232,170,92,.45);border-color:rgba(232,170,92,.5)}
+.dom-list{list-style:none;margin:10px 0 16px;padding:0;color:var(--muted,#c9c2b3);font-size:.93rem}
+.dom-list li{padding:3px 0 3px 16px;position:relative}.dom-list li:before{content:"";position:absolute;left:0;top:.85em;width:6px;height:6px;border-radius:50%;background:var(--gold2,#e8aa5c)}
+.dom-voir{margin-top:auto;color:var(--gold2,#e8aa5c);font-weight:700;font-size:.9rem}
