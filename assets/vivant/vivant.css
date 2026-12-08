@@ -519,3 +519,14 @@ h1 em{white-space:nowrap}.etroit h1 em{white-space:normal}
 .gdeux.apropos .carte p{font-size:16.5px;line-height:1.65}
 .gdeux.apropos .carte{padding:28px 32px}
 .fafc .carte p{font-size:14.2px;line-height:1.5}
+
+/* Menu d'origine du site, au-dessus de la scène */
+.menusite{position:fixed;left:0;right:0;top:0;height:56px;z-index:60;display:flex;align-items:center;gap:22px;padding:0 24px;background:rgba(26,34,41,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,170,92,.28)}
+.ms-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blanc);font-weight:700;font-size:16px;white-space:nowrap}.ms-logo img{border-radius:8px}.ms-logo span{color:var(--or2)}
+.ms-nav{display:flex;gap:4px;margin:0 auto}.ms-nav a{color:var(--creme);text-decoration:none;font-weight:600;font-size:13.5px;padding:8px 13px;border-radius:9px;transition:background-color .2s,color .2s}
+.ms-nav a:hover{background:rgba(232,170,92,.14);color:var(--blanc)}.ms-nav a[aria-current]{background:rgba(232,170,92,.2);color:var(--or2);box-shadow:inset 0 -2px 0 var(--or)}
+.ms-cta{color:var(--fond);text-decoration:none;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;white-space:nowrap;background:linear-gradient(110deg,var(--or) 20%,var(--or2) 50%,var(--or) 80%);background-size:250% 100%;animation:reflet 4.5s linear infinite}
+.scene{top:calc(50% + 28px)}
+.barre img,.barre .marque{display:none}.barre nav{margin-left:0}
+.etroit .menusite{position:static;height:auto;flex-wrap:wrap;gap:8px;padding:10px 14px}.etroit .ms-nav{flex-wrap:wrap;margin:0;width:100%}.etroit .scene{top:auto}
+@media print{.menusite{display:none!important}}
