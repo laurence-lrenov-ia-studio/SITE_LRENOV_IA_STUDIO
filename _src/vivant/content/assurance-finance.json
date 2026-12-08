@@ -1,0 +1,519 @@
+{
+ "slug": "assurance-finance",
+ "domaine": "Assurance & finance",
+ "soustitre": "agences et courtage, mutuelles, experts-comptables, crédit",
+ "title": "L'IA au service de l'assurance et de la finance | L'Rénov IA Studio",
+ "description": "Formation IA pour l'assurance et la finance : devis, sinistres, échéances, dossiers clients. En groupe ou dans votre entreprise.",
+ "og_title": "L'IA au service de l'assurance et de la finance",
+ "service": "Formation IA pour l'assurance et la finance",
+ "h1a": "L'IA au service",
+ "h1b": "de l'assurance et de la finance.",
+ "accroche": "Vos clients vous confient des dossiers où chaque détail compte. Mettez l'IA au service de votre rigueur : elle prépare, vous conseillez et vous décidez.",
+ "bandeau": "✓ En groupe ou dans votre entreprise, sur vos propres dossiers",
+ "bandeau_print": "En groupe ou dans votre entreprise, sur vos propres dossiers.",
+ "share_txt": "L'IA au service de l'assurance et de la finance : agences et courtage, mutuelles, experts-comptables, crédit.",
+ "garde": "L'IA prépare, vous vérifiez, vous signez : devoir de conseil, confidentialité, RGPD et responsabilité professionnelle restent les vôtres.",
+ "metiers": [
+  {
+   "cle": "agences",
+   "label": "Agences et courtage",
+   "chiffre": "Agences et courtage",
+   "chiffre_p": "Devis, sinistres, relances",
+   "situations": [
+    {
+     "h": "Des devis à comparer",
+     "p": "Chaque compagnie présente ses garanties à sa façon, et le client attend une réponse claire.",
+     "prep": "Un tableau comparatif et un résumé pour le client, à vérifier.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des sinistres à suivre",
+     "p": "Déclarations, pièces manquantes, relances : le dossier avance entre deux appels.",
+     "prep": "Un suivi des pièces et des messages prêts pour l'assuré.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des renouvellements à anticiper",
+     "p": "Les échéances arrivent en même temps, et chaque client mérite un échange adapté.",
+     "prep": "Une liste priorisée et des courriers adaptés à chaque contrat.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Comparatifs de devis",
+     "p": "Mettre garanties et exclusions côte à côte.",
+     "ic": "doc"
+    },
+    {
+     "h": "Suivi des sinistres",
+     "p": "Lister les pièces attendues et préparer les relances.",
+     "ic": "cal"
+    },
+    {
+     "h": "Réponses aux assurés",
+     "p": "Préparer des réponses claires aux questions courantes.",
+     "ic": "chat"
+    },
+    {
+     "h": "Renouvellements",
+     "p": "Repérer les échéances et préparer les courriers.",
+     "ic": "people"
+    },
+    {
+     "h": "Devoir de conseil",
+     "p": "Garder une trace écrite claire des besoins exprimés.",
+     "ic": "case"
+    },
+    {
+     "h": "Visibilité",
+     "p": "Préparer publications et fiches pour votre agence.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Comparatif de devis",
+     "p": "Met les offres côte à côte, garantie par garantie.",
+     "li": [
+      "Garanties et exclusions",
+      "Écarts de prix",
+      "Résumé pour le client"
+     ],
+     "gain": "Vous vérifiez chaque point avant de conseiller",
+     "ic": "doc"
+    },
+    {
+     "h": "Suivi des sinistres",
+     "p": "Suit chaque dossier de la déclaration à la clôture.",
+     "li": [
+      "Pièces manquantes",
+      "Relances prêtes",
+      "Historique des échanges"
+     ],
+     "gain": "Aucun dossier ne reste sans relance",
+     "ic": "cal"
+    },
+    {
+     "h": "Tableau de portefeuille",
+     "p": "Voir d'un coup d'œil vos contrats et vos échéances.",
+     "li": [
+      "Contrats à renouveler",
+      "Cotisations par client",
+      "Clients à relancer"
+     ],
+     "gain": "Vous pilotez votre portefeuille sans rien oublier",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Comptes rendus d'entretien",
+    "Devoir de conseil tracé",
+    "Relances de renouvellement",
+    "Réclamations"
+   ]
+  },
+  {
+   "cle": "mutuelles",
+   "label": "Mutuelles et prévoyance",
+   "chiffre": "Mutuelles et prévoyance",
+   "chiffre_p": "Adhérents, propositions, suivi",
+   "situations": [
+    {
+     "h": "Des adhérents à accompagner",
+     "p": "Les mêmes questions reviennent sur les garanties, les remboursements et les démarches.",
+     "prep": "Des réponses claires et à jour, à valider par le conseiller.",
+     "ic": "chat"
+    },
+    {
+     "h": "Des propositions à personnaliser",
+     "p": "Chaque entreprise ou famille attend une proposition qui parle de sa situation.",
+     "prep": "Une proposition structurée à partir de vos notes d'entretien.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des dossiers à compléter",
+     "p": "Pièces, relances, mises à jour : le suivi prend le temps du conseil.",
+     "prep": "Une liste des pièces attendues et des relances prêtes.",
+     "ic": "cal"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Réponses aux adhérents",
+     "p": "Traiter les questions fréquentes sans repartir de zéro.",
+     "ic": "chat"
+    },
+    {
+     "h": "Propositions",
+     "p": "Structurer une proposition à partir de vos notes.",
+     "ic": "doc"
+    },
+    {
+     "h": "Comparaison de garanties",
+     "p": "Présenter clairement ce qui change d'une offre à l'autre.",
+     "ic": "case"
+    },
+    {
+     "h": "Suivi de dossiers",
+     "p": "Suivre les pièces et préparer les relances.",
+     "ic": "cal"
+    },
+    {
+     "h": "Contrats collectifs",
+     "p": "Préparer les échanges avec les entreprises clientes.",
+     "ic": "people"
+    },
+    {
+     "h": "Communication",
+     "p": "Préparer messages et publications pour vos adhérents.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Comparateur de garanties",
+     "p": "Mettre deux offres côte à côte, sans rien oublier.",
+     "li": [
+      "Garanties côte à côte",
+      "Écarts et exclusions",
+      "Résumé pour l'adhérent"
+     ],
+     "gain": "Vous vérifiez chaque point avant de conseiller",
+     "ic": "doc"
+    },
+    {
+     "h": "Trame de proposition",
+     "p": "Structure une proposition à partir de vos notes.",
+     "li": [
+      "Besoins exprimés",
+      "Garanties proposées",
+      "Points à confirmer"
+     ],
+     "gain": "Vous gardez la main sur le conseil",
+     "ic": "doc"
+    },
+    {
+     "h": "Suivi des adhérents accompagnés",
+     "p": "Savoir qui rappeler, et sur quel dossier.",
+     "li": [
+      "Adhérents à rappeler",
+      "Dossiers en cours",
+      "Relances prêtes"
+     ],
+     "gain": "Aucun adhérent ne reste sans réponse",
+     "ic": "people"
+    }
+   ],
+   "aussi": [
+    "Réponses aux adhérents",
+    "Contrats collectifs",
+    "Communication adhérents",
+    "Pièces à relancer"
+   ]
+  },
+  {
+   "cle": "comptables",
+   "label": "Experts-comptables",
+   "chiffre": "Experts-comptables",
+   "chiffre_p": "Dossiers, échéances, conseil",
+   "situations": [
+    {
+     "h": "Des échéances à suivre",
+     "p": "Chaque client a ses dates, ses pièces à fournir et ses relances.",
+     "prep": "Un calendrier par dossier et des relances prêtes à envoyer.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des clients à conseiller",
+     "p": "Le temps de la saisie et des courriers réduit celui du conseil.",
+     "prep": "Des notes de synthèse structurées, à compléter par votre analyse.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des demandes à traiter",
+     "p": "Questions fiscales, sociales, administratives : chaque réponse demande de la précision.",
+     "prep": "Des réponses préparées, à vérifier avant envoi.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Suivi des échéances",
+     "p": "Suivre les dates clés et les pièces manquantes.",
+     "ic": "cal"
+    },
+    {
+     "h": "Relances clients",
+     "p": "Préparer des relances claires et courtoises.",
+     "ic": "chat"
+    },
+    {
+     "h": "Notes de synthèse",
+     "p": "Structurer une note à partir de vos éléments.",
+     "ic": "doc"
+    },
+    {
+     "h": "Courriers",
+     "p": "Rédiger courriers et réponses aux clients.",
+     "ic": "case"
+    },
+    {
+     "h": "Missions et comptes rendus",
+     "p": "Préparer des trames de lettres de mission et de comptes rendus.",
+     "ic": "people"
+    },
+    {
+     "h": "Veille",
+     "p": "Résumer les évolutions utiles à vos clients.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Relance des pièces",
+     "p": "Relancer vos clients sans y passer vos journées.",
+     "li": [
+      "Pièces manquantes",
+      "Clients à relancer",
+      "Messages prêts"
+     ],
+     "gain": "Aucune échéance ne se perd",
+     "ic": "chat"
+    },
+    {
+     "h": "Note de synthèse",
+     "p": "Structure vos analyses en note claire pour le client.",
+     "li": [
+      "Points clés",
+      "Chiffres à vérifier",
+      "Conseils à valider"
+     ],
+     "gain": "Vous contrôlez chaque chiffre et chaque conseil",
+     "ic": "doc"
+    },
+    {
+     "h": "Tableau de bord clients",
+     "p": "Piloter vos dossiers et vos échéances d'un coup d'œil.",
+     "li": [
+      "Échéances à venir",
+      "Pièces reçues",
+      "Missions en cours"
+     ],
+     "gain": "Vous pilotez votre cabinet, pas seulement vos dossiers",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Courriers aux clients",
+    "Comptes rendus de mission",
+    "Veille fiscale",
+    "Lettres de mission"
+   ]
+  },
+  {
+   "cle": "credit",
+   "label": "Crédit et financement",
+   "chiffre": "Crédit et financement",
+   "chiffre_p": "Dossiers, banques, clients",
+   "situations": [
+    {
+     "h": "Des dossiers à monter",
+     "p": "Pièces, justificatifs, versions : chaque dossier se prépare avec soin avant d'être présenté.",
+     "prep": "Une liste de pièces par dossier et une synthèse claire à relire.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des banques à relancer",
+     "p": "Plusieurs interlocuteurs, plusieurs délais : le suivi se joue dans les relances.",
+     "prep": "Un tableau de suivi et des relances prêtes.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des clients à tenir informés",
+     "p": "Un client qui attend veut savoir où en est son dossier.",
+     "prep": "Des messages d'avancement clairs, à valider avant envoi.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Listes de pièces",
+     "p": "Préparer la liste adaptée à chaque dossier.",
+     "ic": "doc"
+    },
+    {
+     "h": "Synthèse de dossier",
+     "p": "Résumer la situation et le projet du client.",
+     "ic": "case"
+    },
+    {
+     "h": "Suivi des banques",
+     "p": "Suivre les réponses et les délais de chacune.",
+     "ic": "cal"
+    },
+    {
+     "h": "Messages d'avancement",
+     "p": "Tenir le client informé sans y passer la soirée.",
+     "ic": "chat"
+    },
+    {
+     "h": "Relances",
+     "p": "Préparer des relances claires aux clients et aux banques.",
+     "ic": "people"
+    },
+    {
+     "h": "Visibilité",
+     "p": "Préparer des contenus pédagogiques pour vos clients.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Liste de pièces",
+     "p": "Prépare la liste adaptée au projet du client.",
+     "li": [
+      "Pièces à fournir",
+      "Pièces reçues",
+      "Manquantes à relancer"
+     ],
+     "gain": "Aucune pièce n'est oubliée",
+     "ic": "doc"
+    },
+    {
+     "h": "Synthèse de dossier",
+     "p": "Résume le projet en une page claire.",
+     "li": [
+      "Situation du client",
+      "Projet",
+      "Points à vérifier"
+     ],
+     "gain": "Vous vérifiez chaque donnée avant présentation",
+     "ic": "case"
+    },
+    {
+     "h": "Simulateur de financement",
+     "p": "Présenter des chiffres clairs à votre client.",
+     "li": [
+      "Capacité d'emprunt",
+      "Taux et durées",
+      "Comparatif d'offres"
+     ],
+     "gain": "Vous vérifiez chaque chiffre avant présentation",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Suivi des banques",
+    "Messages d'avancement",
+    "Relances clients",
+    "Visibilité en ligne"
+   ]
+  }
+ ],
+ "formation": {
+  "chapo": "Seul en groupe, ou toute votre équipe chez vous : prix nets, selon votre situation.",
+  "solo": {
+   "titre": "Vous travaillez seul",
+   "sous": "Agent, courtier, expert-comptable",
+   "heures": "✓ En groupe, 6 personnes au maximum",
+   "li": [
+    "Jour 1 : régler votre IA, créer vos premiers assistants",
+    "Jour 2 : faire parler votre entreprise, avec le livrable de votre choix",
+    "Jour 3 : automatiser, puis piloter avec un tableau de bord",
+    "~ (Une journée à la carte, ou le Pass complet.)"
+   ],
+   "rows": [
+    [
+     "Pass IA 360° · 1 journée",
+     "dès 690 €",
+     ""
+    ],
+    [
+     "Pass IA 360° · 3 jours",
+     "1 920 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Dates du Pass",
+     "u": "https://lrenov-ia.studio/pass-ia-360",
+     "c": ""
+    }
+   ]
+  },
+  "equipe": {
+   "titre": "Vous dirigez une équipe",
+   "sous": "Agence, mutuelle ou cabinet",
+   "heures": "✓ Chez vous, sur vos vrais dossiers",
+   "li": [
+    "Audit d'une demi-journée chez vous : tâches, documents, priorités",
+    "1 ou 2 journées de pratique sur vos dossiers, avec vos outils",
+    "Réglage de vos assistants",
+    "Suivi à 30 jours",
+    "~ (2 à 4 personnes, 5 à 10 sur devis)"
+   ],
+   "rows": [
+    [
+     "Une journée sur vos outils",
+     "dès 2 500 €",
+     ""
+    ],
+    [
+     "Pack : audit + 2 jours",
+     "5 500 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Réserver 30 min",
+     "u": "https://calendly.com/laurence-lrenov-ia/30min",
+     "c": ""
+    }
+   ]
+  },
+  "note": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI.",
+  "note_print": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI. Prix indiqués pour 2 à 4 personnes ; de 5 à 10 personnes : sur devis.",
+  "plus": [
+   {
+    "titre": "Parcours certifiant",
+    "sous": "Améliorer l'efficacité de sa TPE avec l'IA",
+    "heures": "✓ Certification RS7311 · éligible CPF",
+    "li": [
+     "Impact de l'IA : usages, limites, RGPD",
+     "Cartographier et automatiser",
+     "Produire contenus et documents",
+     "Analyser, synthétiser, piloter",
+     "Intégrer l'IA dans l'organisation",
+     "Projet certifiant devant un jury"
+    ],
+    "rows": [
+     [
+      "Durée",
+      "36 h",
+      "pt"
+     ],
+     [
+      "Certification",
+      "RS7311",
+      "pt"
+     ],
+     [
+      "Financement",
+      "Possible via le CPF",
+      "pt"
+     ]
+    ],
+    "mini": [
+     {
+      "t": "Voir le parcours",
+      "u": "https://lrenov-ia.studio/formation-cpf",
+      "c": ""
+     }
+    ]
+   }
+  ]
+ }
+}

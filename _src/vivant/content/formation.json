@@ -1,0 +1,519 @@
+{
+ "slug": "formation",
+ "domaine": "Formation",
+ "soustitre": "formateurs, organismes, enseignants, responsables formation",
+ "title": "L'IA au service de la formation | L'Rénov IA Studio",
+ "description": "Formation IA pour la formation : formateurs, organismes, enseignants, responsables formation. En groupe ou dans votre entreprise, sur vos propres dossiers.",
+ "og_title": "L'IA au service de la formation",
+ "service": "Formation IA pour la formation",
+ "h1a": "L'IA au service",
+ "h1b": "de la formation.",
+ "accroche": "Vous transmettez, et vous passez trop de temps à préparer, documenter et suivre. Mettez l'IA au service de votre pédagogie : elle prépare, vous animez et vous gardez la main.",
+ "bandeau": "✓ En groupe ou dans votre entreprise, sur vos propres dossiers",
+ "bandeau_print": "En groupe ou dans votre entreprise, sur vos propres dossiers.",
+ "share_txt": "L'IA au service de la formation : formateurs, organismes, enseignants, responsables formation.",
+ "garde": "L'IA prépare, vous animez et vous évaluez : contenus, évaluations et décisions pédagogiques restent entre vos mains.",
+ "metiers": [
+  {
+   "cle": "formateurs",
+   "label": "Formateurs indépendants",
+   "chiffre": "Formateurs indépendants",
+   "chiffre_p": "Programmes, supports, suivi",
+   "situations": [
+    {
+     "h": "Un programme à construire",
+     "p": "Objectifs, séquences, évaluation : tout est à structurer.",
+     "prep": "Un programme structuré par objectifs, à ajuster.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des supports à produire",
+     "p": "Diaporama, exercices, livrets : le temps manque.",
+     "prep": "Des supports prêts à personnaliser.",
+     "ic": "case"
+    },
+    {
+     "h": "Des stagiaires à suivre",
+     "p": "Évaluations, relances, bilans : le suivi est chronophage.",
+     "prep": "Des bilans et des relances prêts à envoyer.",
+     "ic": "people"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Programmes",
+     "p": "Objectifs et séquences.",
+     "ic": "doc"
+    },
+    {
+     "h": "Supports",
+     "p": "Exercices et livrets.",
+     "ic": "case"
+    },
+    {
+     "h": "Évaluations",
+     "p": "Quiz et grilles.",
+     "ic": "shield"
+    },
+    {
+     "h": "Convocations et relances",
+     "p": "Messages prêts.",
+     "ic": "chat"
+    },
+    {
+     "h": "Bilans de formation",
+     "p": "Synthèse des retours.",
+     "ic": "search"
+    },
+    {
+     "h": "Planning",
+     "p": "Sessions et disponibilités.",
+     "ic": "cal"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Programme de formation",
+     "p": "Structurer par objectifs.",
+     "li": [
+      "Objectifs",
+      "Séquences",
+      "Évaluation"
+     ],
+     "gain": "Vous gardez la pédagogie",
+     "ic": "doc"
+    },
+    {
+     "h": "Quiz et évaluations",
+     "p": "Évaluer chaque objectif.",
+     "li": [
+      "Questions par objectif",
+      "Grille de correction",
+      "Résultats à analyser"
+     ],
+     "gain": "Vous validez chaque question",
+     "ic": "shield"
+    },
+    {
+     "h": "Suivi des stagiaires",
+     "p": "Savoir qui relancer, et quand.",
+     "li": [
+      "Présences et résultats",
+      "Relances prêtes",
+      "Bilan à J+30"
+     ],
+     "gain": "Aucun stagiaire ne reste sans suivi",
+     "ic": "people"
+    }
+   ],
+   "aussi": [
+    "Fiches formation",
+    "Conventions et convocations",
+    "Bilans à chaud",
+    "Veille métier"
+   ]
+  },
+  {
+   "cle": "organismes",
+   "label": "Organismes de formation",
+   "chiffre": "Organismes de formation",
+   "chiffre_p": "Dossiers, conventions, qualité",
+   "situations": [
+    {
+     "h": "Des dossiers à constituer",
+     "p": "Conventions, programmes, preuves : la qualité demande de la rigueur.",
+     "prep": "Des dossiers préparés, avec les pièces manquantes listées.",
+     "ic": "case"
+    },
+    {
+     "h": "Des indicateurs à suivre",
+     "p": "Satisfaction, réussite, réclamations : tout doit être tracé.",
+     "prep": "Un tableau de suivi à jour.",
+     "ic": "search"
+    },
+    {
+     "h": "Des financements à expliquer",
+     "p": "Chaque financeur a ses règles.",
+     "prep": "Une explication claire, à vérifier à la source.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Dossiers qualité",
+     "p": "Pièces et preuves.",
+     "ic": "case"
+    },
+    {
+     "h": "Conventions",
+     "p": "Trames à jour.",
+     "ic": "doc"
+    },
+    {
+     "h": "Indicateurs",
+     "p": "Tableaux de suivi.",
+     "ic": "search"
+    },
+    {
+     "h": "Réclamations",
+     "p": "Réponses et traçabilité.",
+     "ic": "chat"
+    },
+    {
+     "h": "Veille réglementaire",
+     "p": "Suivre les évolutions.",
+     "ic": "shield"
+    },
+    {
+     "h": "Plannings",
+     "p": "Sessions et salles.",
+     "ic": "cal"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Dossier qualité",
+     "p": "Réunir les preuves au fil de l'eau.",
+     "li": [
+      "Pièces attendues",
+      "Preuves classées",
+      "Points à vérifier"
+     ],
+     "gain": "Vous arrivez prêt à un audit",
+     "ic": "case"
+    },
+    {
+     "h": "Tableau des indicateurs",
+     "p": "Piloter la qualité.",
+     "li": [
+      "Satisfaction",
+      "Réussite",
+      "Réclamations"
+     ],
+     "gain": "Vous pilotez la qualité",
+     "ic": "search"
+    },
+    {
+     "h": "Trame de convention",
+     "p": "Préparer vos conventions.",
+     "li": [
+      "Parties",
+      "Programme",
+      "Conditions"
+     ],
+     "gain": "Vous validez chaque clause",
+     "ic": "doc"
+    }
+   ],
+   "aussi": [
+    "Veille réglementaire",
+    "Réponses aux financeurs",
+    "Plannings de sessions",
+    "Bilans annuels"
+   ]
+  },
+  {
+   "cle": "enseignants",
+   "label": "Enseignants et intervenants",
+   "chiffre": "Enseignants et intervenants",
+   "chiffre_p": "Cours, quiz, accompagnement",
+   "situations": [
+    {
+     "h": "Des cours à préparer",
+     "p": "Plusieurs niveaux, plusieurs groupes, peu de temps.",
+     "prep": "Des plans de cours adaptables par niveau.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des évaluations à corriger",
+     "p": "Correction et retours : un travail sans fin.",
+     "prep": "Des grilles et des retours prêts à personnaliser.",
+     "ic": "shield"
+    },
+    {
+     "h": "Des élèves à accompagner",
+     "p": "Chacun avance à son rythme.",
+     "prep": "Des exercices adaptés à chaque niveau.",
+     "ic": "people"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Plans de cours",
+     "p": "Séquences par niveau.",
+     "ic": "doc"
+    },
+    {
+     "h": "Exercices",
+     "p": "Variantes et niveaux.",
+     "ic": "case"
+    },
+    {
+     "h": "Quiz",
+     "p": "Questions et corrigés.",
+     "ic": "shield"
+    },
+    {
+     "h": "Grilles de correction",
+     "p": "Des critères clairs.",
+     "ic": "search"
+    },
+    {
+     "h": "Messages aux familles",
+     "p": "À votre ton.",
+     "ic": "chat"
+    },
+    {
+     "h": "Progression",
+     "p": "Suivi par élève.",
+     "ic": "cal"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Séquence de cours",
+     "p": "Structurer objectifs et activités.",
+     "li": [
+      "Objectifs",
+      "Activités",
+      "Évaluation"
+     ],
+     "gain": "Vous gardez la main sur le contenu",
+     "ic": "doc"
+    },
+    {
+     "h": "Banque de quiz",
+     "p": "Des questions à plusieurs niveaux.",
+     "li": [
+      "Questions par niveau",
+      "Corrigés",
+      "Variantes"
+     ],
+     "gain": "Vous validez chaque question",
+     "ic": "shield"
+    },
+    {
+     "h": "Suivi de progression",
+     "p": "Voir où en est chaque élève.",
+     "li": [
+      "Acquis",
+      "À reprendre",
+      "Prochaines étapes"
+     ],
+     "gain": "Chaque élève avance à son rythme",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Fiches de révision",
+    "Messages aux familles",
+    "Comptes rendus",
+    "Veille pédagogique"
+   ]
+  },
+  {
+   "cle": "responsables",
+   "label": "Responsables formation",
+   "chiffre": "Responsables formation",
+   "chiffre_p": "Besoins, plan, suivi",
+   "situations": [
+    {
+     "h": "Des besoins à recueillir",
+     "p": "Chaque service exprime ses besoins à sa façon.",
+     "prep": "Une synthèse des besoins, classée par priorité.",
+     "ic": "people"
+    },
+    {
+     "h": "Un plan de formation à construire",
+     "p": "Budgets, financements, calendrier : beaucoup de contraintes.",
+     "prep": "Une trame de plan, avec les arbitrages à faire.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des formations à suivre",
+     "p": "Inscriptions, présences, bilans : le suivi est dispersé.",
+     "prep": "Un tableau de suivi à jour, avec relances prêtes.",
+     "ic": "cal"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Recueil des besoins",
+     "p": "Synthèse par service.",
+     "ic": "people"
+    },
+    {
+     "h": "Plan de formation",
+     "p": "Trame et priorités.",
+     "ic": "doc"
+    },
+    {
+     "h": "Cahiers des charges",
+     "p": "Consultation d'organismes.",
+     "ic": "case"
+    },
+    {
+     "h": "Suivi des inscriptions",
+     "p": "Tableaux à jour.",
+     "ic": "cal"
+    },
+    {
+     "h": "Bilans",
+     "p": "Synthèse des retours.",
+     "ic": "search"
+    },
+    {
+     "h": "Financements",
+     "p": "Pistes à vérifier.",
+     "ic": "shield"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Recueil des besoins",
+     "p": "Décider sur des faits.",
+     "li": [
+      "Besoins par service",
+      "Priorités",
+      "Budget estimé"
+     ],
+     "gain": "Vous décidez sur des faits",
+     "ic": "people"
+    },
+    {
+     "h": "Plan de formation",
+     "p": "Arbitrer, l'IA prépare.",
+     "li": [
+      "Actions prévues",
+      "Calendrier",
+      "Financements à vérifier"
+     ],
+     "gain": "Vous arbitrez, l'IA prépare",
+     "ic": "doc"
+    },
+    {
+     "h": "Tableau de pilotage formation",
+     "p": "Tout voir d'un coup d'œil.",
+     "li": [
+      "Inscriptions",
+      "Présences",
+      "Bilans"
+     ],
+     "gain": "Vous pilotez d'un coup d'œil",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Cahiers des charges",
+    "Consultations d'organismes",
+    "Bilans annuels",
+    "Veille réglementaire"
+   ]
+  }
+ ],
+ "formation": {
+  "chapo": "Seul en groupe, ou toute votre équipe chez vous : prix nets, selon votre situation.",
+  "solo": {
+   "titre": "Vous travaillez seul",
+   "sous": "Formateur, enseignant, indépendant",
+   "heures": "✓ En groupe, 6 personnes au maximum",
+   "li": [
+    "Jour 1 : régler votre IA, créer vos premiers assistants",
+    "Jour 2 : faire parler votre entreprise, avec le livrable de votre choix",
+    "Jour 3 : automatiser, puis piloter avec un tableau de bord",
+    "~ (Une journée à la carte, ou le Pass complet.)"
+   ],
+   "rows": [
+    [
+     "Pass IA 360° · 1 journée",
+     "dès 690 €",
+     ""
+    ],
+    [
+     "Pass IA 360° · 3 jours",
+     "1 920 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Dates du Pass",
+     "u": "https://lrenov-ia.studio/pass-ia-360",
+     "c": ""
+    }
+   ]
+  },
+  "equipe": {
+   "titre": "Vous dirigez une équipe",
+   "sous": "Organisme, entreprise ou établissement",
+   "heures": "✓ Chez vous, sur vos vrais dossiers",
+   "li": [
+    "Audit d'une demi-journée chez vous : tâches, documents, priorités",
+    "1 ou 2 journées de pratique sur vos dossiers, avec vos outils",
+    "Réglage de vos assistants",
+    "Suivi à 30 jours",
+    "~ (2 à 4 personnes, 5 à 10 sur devis)"
+   ],
+   "rows": [
+    [
+     "Une journée sur vos outils",
+     "dès 2 500 €",
+     ""
+    ],
+    [
+     "Pack : audit + 2 jours",
+     "5 500 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Réserver 30 min",
+     "u": "https://calendly.com/laurence-lrenov-ia/30min",
+     "c": ""
+    }
+   ]
+  },
+  "note": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI.",
+  "note_print": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI. Prix indiqués pour 2 à 4 personnes ; de 5 à 10 personnes : sur devis.",
+  "plus": [
+   {
+    "titre": "Parcours certifiant",
+    "sous": "Améliorer l'efficacité de sa TPE avec l'IA",
+    "heures": "✓ Certification RS7311 · éligible CPF",
+    "li": [
+     "Impact de l'IA : usages, limites, RGPD",
+     "Cartographier et automatiser",
+     "Produire contenus et documents",
+     "Analyser, synthétiser, piloter",
+     "Intégrer l'IA dans l'organisation",
+     "Projet certifiant devant un jury"
+    ],
+    "rows": [
+     [
+      "Durée",
+      "36 h",
+      "pt"
+     ],
+     [
+      "Certification",
+      "RS7311",
+      "pt"
+     ],
+     [
+      "Financement",
+      "Possible via le CPF",
+      "pt"
+     ]
+    ],
+    "mini": [
+     {
+      "t": "Voir le parcours",
+      "u": "https://lrenov-ia.studio/formation-cpf",
+      "c": ""
+     }
+    ]
+   }
+  ]
+ }
+}

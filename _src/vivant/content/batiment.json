@@ -1,0 +1,558 @@
+{
+ "slug": "batiment",
+ "domaine": "Bâtiment",
+ "soustitre": "artisans, maîtrise d'œuvre, aménagement, expertise",
+ "title": "L'IA au service du bâtiment : artisans, maîtrise d'œuvre, aménagement | L'Rénov IA Studio",
+ "description": "Formation IA pour le bâtiment : devis, comptes rendus de chantier, CCTP, consultations, suivi des marges. Parcours FAFCEA, en groupe ou dans votre entreprise.",
+ "og_title": "L'IA au service du bâtiment : artisans, maîtrise d'œuvre, aménagement, expertise",
+ "service": "Formation IA pour le bâtiment",
+ "h1a": "L'IA au service",
+ "h1b": "du bâtiment.",
+ "accroche": "Vos concurrents ne travaillent pas forcément mieux que vous : ils commencent à travailler autrement. Mettez l'IA au service de votre expertise, de votre temps et de votre rentabilité.",
+ "bandeau": "✓ En groupe ou dans votre entreprise, sur vos propres dossiers",
+ "bandeau_print": "En groupe ou dans votre entreprise, sur vos propres dossiers.",
+ "share_txt": "L'IA au service du bâtiment : artisans, maîtrise d'œuvre, aménagement, expertise.",
+ "garde": "L'IA prépare, vous vérifiez, vous signez : conformité, confidentialité, RGPD et responsabilité professionnelle restent les vôtres.",
+ "metiers": [
+  {
+   "cle": "artisan",
+   "label": "Artisans",
+   "chiffre": "Artisans",
+   "chiffre_p": "Devis, relances, suivi de chantier",
+   "situations": [
+    {
+     "h": "Des devis à chiffrer et à relancer",
+     "p": "Entre deux chantiers, les demandes s'accumulent et les relances passent après.",
+     "prep": "Un devis structuré à partir de vos notes, une relance prête à envoyer.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des chantiers à suivre",
+     "p": "Planning, commandes, réserves : l'information se perd entre le terrain et le bureau.",
+     "prep": "Un point de chantier clair, des messages aux clients et des listes de réserves.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des clients à rassurer",
+     "p": "Même question, même explication : chaque client attend une réponse claire.",
+     "prep": "Des réponses prêtes, à votre ton, pour les questions qui reviennent.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Devis et relances",
+     "p": "Structurer un devis à partir de vos notes et relancer sans y penser.",
+     "ic": "doc"
+    },
+    {
+     "h": "Comptes rendus de chantier",
+     "p": "Transformer vos notes ou vos vocaux en compte rendu clair.",
+     "ic": "cal"
+    },
+    {
+     "h": "Réponses aux clients",
+     "p": "Traiter les questions fréquentes sans repartir de zéro.",
+     "ic": "chat"
+    },
+    {
+     "h": "Commandes et fournisseurs",
+     "p": "Préparer les demandes de prix et suivre les livraisons.",
+     "ic": "people"
+    },
+    {
+     "h": "Courriers et dossiers",
+     "p": "Rédiger courriers, attestations et réponses administratives.",
+     "ic": "case"
+    },
+    {
+     "h": "Visibilité",
+     "p": "Préparer fiches et publications à partir de vos chantiers réalisés.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Assistant devis",
+     "p": "Prépare un devis à partir de vos notes de visite.",
+     "li": [
+      "Postes détaillés",
+      "Mentions à vérifier",
+      "Relance programmée"
+     ],
+     "gain": "Vous relisez et chiffrez avant tout envoi",
+     "ic": "doc"
+    },
+    {
+     "h": "Compte rendu de chantier",
+     "p": "Met en forme vos notes en retour clair pour le client.",
+     "li": [
+      "Travaux réalisés",
+      "Réserves",
+      "Prochaines étapes"
+     ],
+     "gain": "Chaque client est informé sans y passer la soirée",
+     "ic": "cal"
+    },
+    {
+     "h": "Réponses aux clients",
+     "p": "Prépare des réponses claires aux questions fréquentes.",
+     "li": [
+      "Délais",
+      "Garanties",
+      "Modifications en cours de chantier"
+     ],
+     "gain": "Vous validez avant d'envoyer",
+     "ic": "chat"
+    }
+   ],
+   "aussi": [
+    "Relances clients",
+    "Plans 2D",
+    "Planning de chantier",
+    "Suivi des marges"
+   ]
+  },
+  {
+   "cle": "maitrise",
+   "label": "Maîtrise d'œuvre",
+   "chiffre": "Maîtrise d'œuvre",
+   "chiffre_p": "Comptes rendus, CCTP, consultations",
+   "situations": [
+    {
+     "h": "Des chantiers à suivre",
+     "p": "Réunions, réserves, demandes du client : l'information se perd entre le terrain et le bureau.",
+     "prep": "Des comptes rendus et des messages clients à partir de vos notes.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des consultations à monter",
+     "p": "CCTP, envois aux entreprises, relances, offres présentées chacune à leur façon.",
+     "prep": "Une trame de CCTP et un tableau pour comparer les offres.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des marges à surveiller",
+     "p": "Achats, heures, travaux en plus : l'écart avec le prévu se découvre souvent trop tard.",
+     "prep": "Un tableau de suivi qui met les écarts en évidence.",
+     "ic": "case"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Comptes rendus de chantier",
+     "p": "Transformer vos notes écrites ou vocales en compte rendu, avec qui fait quoi.",
+     "ic": "doc"
+    },
+    {
+     "h": "Suivi clients",
+     "p": "Préparer les points d'avancement, les relances et les réponses.",
+     "ic": "chat"
+    },
+    {
+     "h": "CCTP",
+     "p": "Préparer ou analyser un cahier des clauses techniques, lot par lot.",
+     "ic": "cal"
+    },
+    {
+     "h": "Consultations d'entreprises",
+     "p": "Préparer le dossier, les demandes de prix et les relances.",
+     "ic": "people"
+    },
+    {
+     "h": "Tableaux comparatifs",
+     "p": "Mettre les offres côte à côte et repérer oublis et écarts.",
+     "ic": "case"
+    },
+    {
+     "h": "Suivi des marges",
+     "p": "Comparer le prévu et le réalisé, chantier par chantier.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Compte rendu de chantier",
+     "p": "Transforme vos notes écrites ou vocales en compte rendu.",
+     "li": [
+      "Qui fait quoi",
+      "Réserves et délais",
+      "Diffusion aux intervenants"
+     ],
+     "gain": "Un compte rendu clair après chaque réunion",
+     "ic": "doc"
+    },
+    {
+     "h": "Trame de CCTP",
+     "p": "Prépare un cahier des clauses techniques, lot par lot.",
+     "li": [
+      "Structure par lot",
+      "Points à compléter",
+      "Oublis repérés"
+     ],
+     "gain": "Vous contrôlez chaque clause avant diffusion",
+     "ic": "cal"
+    },
+    {
+     "h": "Comparatif d'offres",
+     "p": "Met les offres côte à côte, poste par poste.",
+     "li": [
+      "Oublis et écarts",
+      "Questions aux entreprises",
+      "Synthèse pour décider"
+     ],
+     "gain": "Vous décidez avec une vue complète",
+     "ic": "case"
+    }
+   ],
+   "aussi": [
+    "DCE et consultations",
+    "Plans 2D",
+    "Comptes rendus de chantier",
+    "Suivi des situations"
+   ]
+  },
+  {
+   "cle": "amenagement",
+   "label": "Aménagement",
+   "chiffre": "Aménagement",
+   "chiffre_p": "Projets, commandes, décisions client",
+   "situations": [
+    {
+     "h": "Des projets à présenter",
+     "p": "Chaque client attend un projet clair, avec des mots qui lui parlent.",
+     "prep": "Un texte de présentation, des variantes et une liste de produits, à valider.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des commandes à suivre",
+     "p": "Fournisseurs, délais, livraisons : tout se joue entre plusieurs interlocuteurs.",
+     "prep": "Un suivi par commande et des relances prêtes.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des clients à accompagner",
+     "p": "Choix de matériaux, modifications, validations : les échanges s'étirent.",
+     "prep": "Des réponses claires et un récapitulatif des décisions.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Présentation de projet",
+     "p": "Rédiger l'intention, les variantes et les listes de produits.",
+     "ic": "doc"
+    },
+    {
+     "h": "Visuels et ambiances",
+     "p": "Mettre vos matériaux et vos produits en situation pour décider plus vite.",
+     "ic": "search"
+    },
+    {
+     "h": "Chiffrage",
+     "p": "Préparer les listes de produits et les devis, à contrôler.",
+     "ic": "case"
+    },
+    {
+     "h": "Suivi des commandes",
+     "p": "Suivre chaque commande, du devis à la livraison.",
+     "ic": "cal"
+    },
+    {
+     "h": "Comptes rendus de réunion",
+     "p": "Garder la trace de ce que le client a validé.",
+     "ic": "people"
+    },
+    {
+     "h": "Publications et portfolio",
+     "p": "Préparer les textes de vos réalisations.",
+     "ic": "chat"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Dossier de présentation",
+     "p": "Rédige la présentation de votre projet à partir de vos notes.",
+     "li": [
+      "Texte d'intention",
+      "Variantes d'ambiance",
+      "Liste de produits"
+     ],
+     "gain": "Un dossier propre, que vous validez avant de l'envoyer",
+     "ic": "doc"
+    },
+    {
+     "h": "Suivi des commandes",
+     "p": "Suit chaque commande, du devis à la livraison.",
+     "li": [
+      "Délais fournisseurs",
+      "Relances",
+      "Point client"
+     ],
+     "gain": "Vous savez où en est chaque commande",
+     "ic": "cal"
+    },
+    {
+     "h": "Récapitulatif de décisions",
+     "p": "Garde la trace de ce que le client a validé.",
+     "li": [
+      "Matériaux choisis",
+      "Modifications",
+      "Points en attente"
+     ],
+     "gain": "Moins de malentendus en fin de projet",
+     "ic": "chat"
+    }
+   ],
+   "aussi": [
+    "Plans 2D",
+    "Présentations client",
+    "Suivi des commandes",
+    "Devis"
+   ]
+  },
+  {
+   "cle": "expertise",
+   "label": "Expertise et relevés",
+   "chiffre": "Expertise et relevés",
+   "chiffre_p": "Rapports, dossiers, courriers",
+   "situations": [
+    {
+     "h": "Des rapports à rédiger",
+     "p": "Constats, relevés, observations : la mise en forme prend plus de temps que l'analyse.",
+     "prep": "Un premier rapport structuré à partir de vos notes, à vérifier.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des dossiers à instruire",
+     "p": "Pièces, courriers, échéances : chaque affaire a ses délais et ses interlocuteurs.",
+     "prep": "Des listes de pièces, un suivi des échéances et des relances prêtes.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des parties à informer",
+     "p": "Clients, avocats, assureurs : chacun attend des explications adaptées.",
+     "prep": "Des courriers et des synthèses adaptés à chaque destinataire, à valider.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Rapports et constats",
+     "p": "Structurer vos observations en un premier rapport.",
+     "ic": "doc"
+    },
+    {
+     "h": "Comptes rendus de réunion",
+     "p": "Mettre en forme les échanges et les décisions.",
+     "ic": "chat"
+    },
+    {
+     "h": "Courriers aux parties",
+     "p": "Adapter le ton et le contenu à chaque destinataire.",
+     "ic": "people"
+    },
+    {
+     "h": "Suivi des échéances",
+     "p": "Suivre les délais et préparer les relances.",
+     "ic": "cal"
+    },
+    {
+     "h": "Synthèse de pièces",
+     "p": "Résumer et classer les documents d'un dossier.",
+     "ic": "case"
+    },
+    {
+     "h": "Demandes des clients",
+     "p": "Préparer des réponses claires aux demandes courantes.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Trame de rapport",
+     "p": "Structure vos observations en un premier rapport.",
+     "li": [
+      "Plan type",
+      "Constats classés",
+      "Points à vérifier"
+     ],
+     "gain": "Vous contrôlez et signez, rien ne part sans vous",
+     "ic": "doc"
+    },
+    {
+     "h": "Suivi des échéances",
+     "p": "Suit les délais de chaque dossier.",
+     "li": [
+      "Échéances à venir",
+      "Pièces manquantes",
+      "Relances prêtes"
+     ],
+     "gain": "Aucune échéance ne se perd",
+     "ic": "cal"
+    },
+    {
+     "h": "Courriers aux parties",
+     "p": "Prépare des courriers adaptés à chaque destinataire.",
+     "li": [
+      "Client",
+      "Avocat ou assureur",
+      "Synthèse jointe"
+     ],
+     "gain": "Vous validez chaque courrier avant envoi",
+     "ic": "chat"
+    }
+   ],
+   "aussi": [
+    "Relevés",
+    "Plans 2D",
+    "Comptes rendus d'expertise",
+    "Courriers aux parties"
+   ]
+  }
+ ],
+ "formation": {
+  "chapo": "Seul en groupe, ou toute votre équipe chez vous : prix nets, selon votre situation.",
+  "solo": {
+   "titre": "Vous travaillez seul",
+   "sous": "Artisan, dirigeant non salarié",
+   "heures": "✓ En groupe, 6 personnes au maximum",
+   "li": [
+    "Jour 1 : régler votre IA, créer vos premiers assistants",
+    "Jour 2 : faire parler votre entreprise, avec le livrable de votre choix",
+    "Jour 3 : automatiser, puis piloter avec un tableau de bord",
+    "~ (Une journée à la carte, ou le Pass complet. Entre deux journées, vous éprouvez sur votre vrai travail.)"
+   ],
+   "rows": [
+    [
+     "Pass IA 360° · 1 journée",
+     "dès 690 €",
+     ""
+    ],
+    [
+     "Pass IA 360° · 3 jours",
+     "1 920 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Dates du Pass",
+     "u": "https://lrenov-ia.studio/pass-ia-360",
+     "c": ""
+    }
+   ]
+  },
+  "equipe": {
+   "titre": "Vous dirigez une équipe",
+   "sous": "Entreprise ou cabinet",
+   "heures": "✓ Chez vous, sur vos vrais dossiers",
+   "li": [
+    "Audit d'une demi-journée chez vous : tâches, documents, priorités",
+    "Recommandations à l'issue de l'audit",
+    "1 ou 2 journées de pratique sur vos dossiers, avec vos outils",
+    "Réglage de vos assistants",
+    "Suivi à 30 jours",
+    "~ (2 à 4 personnes, 5 à 10 sur devis)"
+   ],
+   "rows": [
+    [
+     "Une journée",
+     "dès 2 500 €",
+     ""
+    ],
+    [
+     "Pack : audit + 2 jours",
+     "5 500 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Voir la formation",
+     "u": "https://lrenov-ia.studio/domaines/batiment/formation-entreprise/",
+     "c": ""
+    }
+   ]
+  },
+  "note": "Prise en charge estimée : parcours FAFCEA pour les artisans éligibles, parcours certifiant par le compte CPF. Parcours FAFCEA porté par Lab Académie, organisme certifié Qualiopi. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI.",
+  "note_print": "Prise en charge estimée : parcours FAFCEA pour les artisans éligibles, parcours certifiant par le compte CPF. Parcours FAFCEA porté par Lab Académie, organisme certifié Qualiopi. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI. Prix indiqués pour 2 à 4 personnes ; de 5 à 10 personnes : sur devis.",
+  "plus": [
+   {
+    "titre": "Parcours FAFCEA",
+    "sous": "Individualisé · entreprise artisanale",
+    "heures": "✓ Une co-construction, pas un cours",
+    "li": [
+     "4 thèmes au choix, vous en prenez 2",
+     "- Développer le digital",
+     "- Gérer son temps et ses priorités",
+     "- Stratégie de développement",
+     "- Réduire sa charge mentale",
+     "Autodiagnostic d'abord, ensemble",
+     "Vos vrais documents, quiz final"
+    ],
+    "rows": [
+     [
+      "Durée du parcours",
+      "40 h",
+      "pt"
+     ],
+     [
+      "Prise en charge estimée · cotisation > 85 €",
+      "100 %",
+      "pt"
+     ],
+     [
+      "Prise en charge estimée · cotisation ≤ 85 €",
+      "50 %",
+      "pt"
+     ]
+    ],
+    "mini": [
+     {
+      "t": "Voir le parcours FAFCEA",
+      "u": "https://lrenov-ia.studio/domaines/batiment/parcours-fafcea/",
+      "c": ""
+     }
+    ]
+   },
+   {
+    "titre": "Parcours certifiant",
+    "sous": "Améliorer l'efficacité de sa TPE avec l'IA",
+    "heures": "✓ Certification RS7311 · éligible CPF",
+    "li": [
+     "Impact de l'IA : usages, limites, RGPD",
+     "Cartographier et automatiser",
+     "Produire contenus et documents",
+     "Analyser, synthétiser, piloter",
+     "Intégrer l'IA dans l'organisation",
+     "Projet certifiant devant un jury"
+    ],
+    "rows": [
+     [
+      "Durée",
+      "36 h",
+      "pt"
+     ],
+     [
+      "Certification",
+      "RS7311",
+      "pt"
+     ],
+     [
+      "Financement",
+      "Possible via le CPF",
+      "pt"
+     ]
+    ],
+    "mini": [
+     {
+      "t": "Voir le parcours",
+      "u": "https://lrenov-ia.studio/formation-cpf",
+      "c": ""
+     }
+    ]
+   }
+  ]
+ }
+}

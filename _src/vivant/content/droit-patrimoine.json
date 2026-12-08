@@ -1,0 +1,524 @@
+{
+ "slug": "droit-patrimoine",
+ "domaine": "Droit & patrimoine",
+ "soustitre": "notaires, avocats et juristes, géomètres-experts, gestion de patrimoine",
+ "title": "L'IA au service du droit et du patrimoine | L'Rénov IA Studio",
+ "description": "Formation IA pour le droit et le patrimoine : dossiers, comptes rendus, courriers, suivi clients. En groupe ou dans votre entreprise.",
+ "og_title": "L'IA au service du droit et du patrimoine",
+ "service": "Formation IA pour le droit et le patrimoine",
+ "h1a": "L'IA au service",
+ "h1b": "du droit et du patrimoine.",
+ "accroche": "Vos clients vous confient des dossiers où la confiance et la précision comptent avant tout. Mettez l'IA au service de votre expertise : elle prépare, vous analysez et vous signez.",
+ "bandeau": "✓ En groupe ou dans votre entreprise, sur vos propres dossiers",
+ "bandeau_print": "En groupe ou dans votre entreprise, sur vos propres dossiers.",
+ "share_txt": "L'IA au service du droit et du patrimoine : notaires, avocats et juristes, géomètres-experts, gestion de patrimoine.",
+ "garde": "L'IA prépare, vous vérifiez, vous signez : secret professionnel, confidentialité, RGPD et responsabilité restent les vôtres.",
+ "metiers": [
+  {
+   "cle": "notaires",
+   "label": "Notaires",
+   "chiffre": "Notaires",
+   "chiffre_p": "Dossiers, rendez-vous, courriers",
+   "situations": [
+    {
+     "h": "Des dossiers à préparer",
+     "p": "Pièces à collecter, informations à vérifier : la préparation précède chaque rendez-vous.",
+     "prep": "Une fiche de préparation et une liste de pièces par dossier.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des comptes rendus à rédiger",
+     "p": "Après chaque rendez-vous, il faut mettre en forme les échanges et les suites à donner.",
+     "prep": "Un compte rendu et un courrier au client à partir de vos notes.",
+     "ic": "chat"
+    },
+    {
+     "h": "Des clients à tenir informés",
+     "p": "Un client attend des nouvelles de son dossier, souvent sans connaître les étapes.",
+     "prep": "Des messages d'avancement clairs, à valider avant envoi.",
+     "ic": "cal"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Préparation de rendez-vous",
+     "p": "Fiche de dossier et pièces à demander.",
+     "ic": "doc"
+    },
+    {
+     "h": "Comptes rendus",
+     "p": "Mettre en forme vos notes de rendez-vous.",
+     "ic": "chat"
+    },
+    {
+     "h": "Courriers aux clients",
+     "p": "Rédiger courriers et messages d'avancement.",
+     "ic": "case"
+    },
+    {
+     "h": "Suivi des dossiers",
+     "p": "Suivre étapes, pièces et délais.",
+     "ic": "cal"
+    },
+    {
+     "h": "Trames de documents",
+     "p": "Structurer des trames, à vérifier dossier par dossier.",
+     "ic": "people"
+    },
+    {
+     "h": "Visibilité",
+     "p": "Préparer des contenus pédagogiques pour vos clients.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Fiche de préparation",
+     "p": "Prépare un dossier avant le rendez-vous.",
+     "li": [
+      "Informations à confirmer",
+      "Pièces à demander",
+      "Questions à poser"
+     ],
+     "gain": "Vous arrivez au rendez-vous avec un dossier clair",
+     "ic": "doc"
+    },
+    {
+     "h": "Suite de rendez-vous",
+     "p": "Met en forme vos notes en compte rendu et courrier.",
+     "li": [
+      "Points échangés",
+      "Suites à donner",
+      "Courrier au client"
+     ],
+     "gain": "Vous relisez et signez, rien ne part sans vous",
+     "ic": "chat"
+    },
+    {
+     "h": "Simulateur de succession",
+     "p": "Chiffrer une succession avec un barème à jour.",
+     "li": [
+      "Parts et droits",
+      "Barème fiscal à jour",
+      "Résumé pour le client"
+     ],
+     "gain": "Vous vérifiez chaque calcul avant de présenter",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Suivi des dossiers",
+    "Trames d'actes",
+    "Courriers aux clients",
+    "Veille juridique"
+   ]
+  },
+  {
+   "cle": "avocats",
+   "label": "Avocats et juristes",
+   "chiffre": "Avocats et juristes",
+   "chiffre_p": "Dossiers, écrits, clients",
+   "situations": [
+    {
+     "h": "Des dossiers à documenter",
+     "p": "Pièces, chronologies, échanges : réunir l'essentiel prend du temps avant d'analyser.",
+     "prep": "Une chronologie et une synthèse du dossier, à vérifier pièce par pièce.",
+     "ic": "doc"
+    },
+    {
+     "h": "Une veille à tenir",
+     "p": "Textes, décisions, évolutions : il faut suivre sans s'y noyer.",
+     "prep": "Une veille ciblée sur vos sujets, avec les sources à vérifier.",
+     "ic": "search"
+    },
+    {
+     "h": "Des écrits à préparer",
+     "p": "Courriers, notes, consultations : chaque écrit part d'un premier jet à structurer.",
+     "prep": "Un plan et un premier jet, que vous reprenez entièrement.",
+     "ic": "case"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Chronologies",
+     "p": "Ordonner faits et pièces d'un dossier.",
+     "ic": "cal"
+    },
+    {
+     "h": "Synthèses de pièces",
+     "p": "Résumer des documents, à contrôler à la source.",
+     "ic": "doc"
+    },
+    {
+     "h": "Veille juridique",
+     "p": "Suivre les évolutions utiles à votre pratique.",
+     "ic": "search"
+    },
+    {
+     "h": "Premiers jets",
+     "p": "Préparer plans de notes et de courriers.",
+     "ic": "case"
+    },
+    {
+     "h": "Courriers aux clients",
+     "p": "Rédiger messages d'information et de suivi.",
+     "ic": "chat"
+    },
+    {
+     "h": "Veille juridique",
+     "p": "Suivre les évolutions utiles à votre pratique.",
+     "ic": "search"
+    },
+    {
+     "h": "Gestion du cabinet",
+     "p": "Préparer relances, trames et suivis internes.",
+     "ic": "people"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Chronologie de dossier",
+     "p": "Ordonne faits et pièces dans le temps.",
+     "li": [
+      "Faits datés",
+      "Pièces associées",
+      "Points à vérifier"
+     ],
+     "gain": "Vous contrôlez chaque élément à la source",
+     "ic": "cal"
+    },
+    {
+     "h": "Veille juridique",
+     "p": "Suivre vos sujets, avec l'IA connectée.",
+     "li": [
+      "Sujets suivis",
+      "Textes et décisions récents",
+      "Synthèse à vérifier"
+     ],
+     "gain": "Vous vérifiez chaque source avant de l'utiliser",
+     "ic": "search"
+    },
+    {
+     "h": "Courriers aux clients",
+     "p": "Prépare des messages clairs et adaptés.",
+     "li": [
+      "Point d'avancement",
+      "Demande de pièces",
+      "Rappel de rendez-vous"
+     ],
+     "gain": "Vous validez chaque message avant envoi",
+     "ic": "chat"
+    }
+   ],
+   "aussi": [
+    "Premiers jets d'écrits",
+    "Courriers aux clients",
+    "Gestion du cabinet",
+    "Délais de procédure"
+   ]
+  },
+  {
+   "cle": "geometres",
+   "label": "Géomètres-experts",
+   "chiffre": "Géomètres-experts",
+   "chiffre_p": "Relevés, dossiers, courriers",
+   "situations": [
+    {
+     "h": "Des relevés de bornage à mettre en forme",
+     "p": "Mesures, croquis, constats : tout doit devenir un dossier clair.",
+     "prep": "Un dossier de bornage structuré, à contrôler.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des notes de terrain à exploiter",
+     "p": "Des notes prises sur place, à remettre au propre.",
+     "prep": "Des notes classées, avec les points à vérifier.",
+     "ic": "search"
+    },
+    {
+     "h": "Des dossiers à suivre",
+     "p": "Chaque dossier a ses pièces, ses délais et ses interlocuteurs.",
+     "prep": "Un tableau de suivi avec les relances à faire.",
+     "ic": "cal"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Relevés de bornage",
+     "p": "Mettre en forme mesures et constats.",
+     "ic": "doc"
+    },
+    {
+     "h": "Notes de terrain",
+     "p": "Classer et remettre au propre.",
+     "ic": "search"
+    },
+    {
+     "h": "Comptes rendus de mesure",
+     "p": "Structurer les résultats.",
+     "ic": "case"
+    },
+    {
+     "h": "Courriers aux parties",
+     "p": "Adapter le ton à chaque destinataire.",
+     "ic": "chat"
+    },
+    {
+     "h": "Suivi des dossiers",
+     "p": "Suivre pièces, délais et relances.",
+     "ic": "case"
+    },
+    {
+     "h": "Secrétariat",
+     "p": "Préparer devis, relances et réponses courantes.",
+     "ic": "people"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Dossier de bornage",
+     "p": "Réunir relevés, mesures et notes de terrain.",
+     "li": [
+      "Relevés et mesures",
+      "Notes de terrain classées",
+      "Points à vérifier"
+     ],
+     "gain": "Vous contrôlez et signez, rien ne part sans vous",
+     "ic": "doc"
+    },
+    {
+     "h": "Suivi des dossiers",
+     "p": "Suit pièces, délais et interlocuteurs.",
+     "li": [
+      "Échéances à venir",
+      "Pièces manquantes",
+      "Relances prêtes"
+     ],
+     "gain": "Aucune échéance ne se perd",
+     "ic": "cal"
+    },
+    {
+     "h": "Trame de procès-verbal",
+     "p": "Préparer le procès-verbal de bornage.",
+     "li": [
+      "Parties et riverains",
+      "Limites constatées",
+      "Points à vérifier"
+     ],
+     "gain": "Vous relisez et signez, rien ne part sans vous",
+     "ic": "case"
+    }
+   ],
+   "aussi": [
+    "Réponses aux demandes",
+    "Plans à mettre en forme",
+    "Courriers aux parties",
+    "Secrétariat"
+   ]
+  },
+  {
+   "cle": "patrimoine",
+   "label": "Gestion de patrimoine",
+   "chiffre": "Gestion de patrimoine",
+   "chiffre_p": "Entretiens, comptes rendus, suivi",
+   "situations": [
+    {
+     "h": "Des rendez-vous à préparer",
+     "p": "Chaque client a son histoire, ses objectifs et des documents à relire avant l'entretien.",
+     "prep": "Une fiche de préparation claire, à compléter par votre analyse.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des dispositifs à comparer",
+     "p": "Chaque client a sa situation : il faut chiffrer plusieurs pistes.",
+     "prep": "Des scénarios chiffrés côte à côte, à vérifier.",
+     "ic": "search"
+    },
+    {
+     "h": "Des comptes rendus à formaliser",
+     "p": "Après l'entretien, il faut tracer les besoins exprimés et les conseils donnés.",
+     "prep": "Un compte rendu structuré à partir de vos notes, à valider.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Préparation d'entretiens",
+     "p": "Résumer la situation et les objectifs du client.",
+     "ic": "doc"
+    },
+    {
+     "h": "Comptes rendus",
+     "p": "Tracer besoins exprimés et conseils donnés.",
+     "ic": "chat"
+    },
+    {
+     "h": "Suivi clients",
+     "p": "Planifier points réguliers et relances.",
+     "ic": "cal"
+    },
+    {
+     "h": "Pédagogie",
+     "p": "Préparer des explications claires pour vos clients.",
+     "ic": "people"
+    },
+    {
+     "h": "Traces du conseil",
+     "p": "Organiser pièces et documents du dossier.",
+     "ic": "case"
+    },
+    {
+     "h": "Visibilité",
+     "p": "Préparer des contenus utiles à vos clients.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Fiche d'entretien",
+     "p": "Prépare un entretien à partir du dossier du client.",
+     "li": [
+      "Situation actuelle",
+      "Objectifs exprimés",
+      "Points à clarifier"
+     ],
+     "gain": "Vous gardez l'analyse et le conseil",
+     "ic": "doc"
+    },
+    {
+     "h": "Simulateur d'impôt",
+     "p": "Chiffrer l'impact fiscal avec un barème à jour.",
+     "li": [
+      "Revenus et patrimoine",
+      "Barème à jour",
+      "Résultat à vérifier"
+     ],
+     "gain": "Vous gardez l'analyse et le conseil",
+     "ic": "search"
+    },
+    {
+     "h": "Générateur de propositions",
+     "p": "Comparer les dispositifs, dont donation de son vivant ou non.",
+     "li": [
+      "Dispositifs à comparer",
+      "Donation ou non",
+      "Proposition à valider"
+     ],
+     "gain": "Vous validez chaque proposition",
+     "ic": "doc"
+    }
+   ],
+   "aussi": [
+    "Comptes rendus d'entretien",
+    "Suivi des clients",
+    "Pédagogie client",
+    "Traces du conseil"
+   ]
+  }
+ ],
+ "formation": {
+  "chapo": "Seul en groupe, ou toute votre équipe chez vous : prix nets, selon votre situation.",
+  "solo": {
+   "titre": "Vous travaillez seul",
+   "sous": "Notaire, avocat, géomètre-expert",
+   "heures": "✓ En groupe, 6 personnes au maximum",
+   "li": [
+    "Jour 1 : régler votre IA, créer vos premiers assistants",
+    "Jour 2 : faire parler votre entreprise, avec le livrable de votre choix",
+    "Jour 3 : automatiser, puis piloter avec un tableau de bord",
+    "~ (Une journée à la carte, ou le Pass complet.)"
+   ],
+   "rows": [
+    [
+     "Pass IA 360° · 1 journée",
+     "dès 690 €",
+     ""
+    ],
+    [
+     "Pass IA 360° · 3 jours",
+     "1 920 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Dates du Pass",
+     "u": "https://lrenov-ia.studio/pass-ia-360",
+     "c": ""
+    }
+   ]
+  },
+  "equipe": {
+   "titre": "Vous dirigez une équipe",
+   "sous": "Étude, cabinet ou office",
+   "heures": "✓ Chez vous, sur vos vrais dossiers",
+   "li": [
+    "Audit d'une demi-journée chez vous : tâches, documents, priorités",
+    "1 ou 2 journées de pratique sur vos dossiers, avec vos outils",
+    "Réglage de vos assistants",
+    "Suivi à 30 jours",
+    "~ (2 à 4 personnes, 5 à 10 sur devis)"
+   ],
+   "rows": [
+    [
+     "Une journée sur vos outils",
+     "dès 2 500 €",
+     ""
+    ],
+    [
+     "Pack : audit + 2 jours",
+     "5 500 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Réserver 30 min",
+     "u": "https://calendly.com/laurence-lrenov-ia/30min",
+     "c": ""
+    }
+   ]
+  },
+  "note": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI.",
+  "note_print": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI. Prix indiqués pour 2 à 4 personnes ; de 5 à 10 personnes : sur devis.",
+  "plus": [
+   {
+    "titre": "Parcours certifiant",
+    "sous": "Améliorer l'efficacité de sa TPE avec l'IA",
+    "heures": "✓ Certification RS7311 · éligible CPF",
+    "li": [
+     "Impact de l'IA : usages, limites, RGPD",
+     "Cartographier et automatiser",
+     "Produire contenus et documents",
+     "Analyser, synthétiser, piloter",
+     "Intégrer l'IA dans l'organisation",
+     "Projet certifiant devant un jury"
+    ],
+    "rows": [
+     [
+      "Durée",
+      "36 h",
+      "pt"
+     ],
+     [
+      "Certification",
+      "RS7311",
+      "pt"
+     ],
+     [
+      "Financement",
+      "Possible via le CPF",
+      "pt"
+     ]
+    ],
+    "mini": [
+     {
+      "t": "Voir le parcours",
+      "u": "https://lrenov-ia.studio/formation-cpf",
+      "c": ""
+     }
+    ]
+   }
+  ]
+ }
+}

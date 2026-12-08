@@ -2,7 +2,7 @@
 """Générateur du site L'Rénov IA Studio — aucune dépendance (Python 3.8+).
 
 Utilisation :
-  python3 _src/build.py preview   -> génère _NOUVEAU_SITE/ (aperçu local, liens .html, non indexé)
+  python3 _src/build.py preview   -> génère _NOUVEAU_SITE/ : site complet provisoire (mêmes liens propres que la prod, non indexé)
   python3 _src/build.py prod      -> génère les pages à la racine du dépôt (liens propres, prêtes pour Hostinger)
 
 Un seul modèle (en-tête, menu, pied de page) pour toutes les pages : on corrige le menu une fois, pas 35.
@@ -10,6 +10,8 @@ Les textes des pages sont dans _src/pages/*.html ; le calendrier dans _src/sessi
 """
 import json, re, sys, shutil, datetime, html
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'vivant'))
+import espace  # espace formation vivant : /formations, /domaines/..., /pass-ia-360
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -24,13 +26,9 @@ MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','sept
 JOURS = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche']
 
 def url(slug):
-    """Lien interne selon le mode."""
+    """Lien interne : toujours un lien propre depuis la racine (identique en aperçu et en production)."""
     slug, _, frag = slug.partition('#')
     frag = '#' + frag if frag else ''
-    if MODE == 'preview':
-        if slug in LEGACY:
-            return '../' + (slug if slug.endswith('/') else slug + '.html') + frag
-        return ('index.html' if slug in ('', 'index') else slug + '.html') + frag
     return ('/' if slug in ('', 'index') else '/' + slug) + frag
 
 def canon(slug):
@@ -138,7 +136,7 @@ def header(slug):
     li = ''.join('<li><a href="%s"%s>%s</a></li>' % (url(s), cur if s == slug else '', esc(t)) for s, t in SITE['nav'])
     return f'''<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="{url('index')}"><img src="assets/img/logo.png" alt="" width="38" height="38">L'Rénov <span>IA Studio</span></a>
+  <a class="logo" href="{url('index')}"><img src="/assets/img/logo.png" alt="" width="38" height="38">L'Rénov <span>IA Studio</span></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav class="main-nav" id="menu" aria-label="Menu principal"><ul>{li}</ul></nav>
   <a class="btn btn-gold btn-sm header-cta" href="{SITE['calendly']}" target="_blank" rel="noopener">Prendre rendez-vous</a>
@@ -207,10 +205,10 @@ def render(slug, meta, body):
 <meta property="og:description" content="{esc(meta['description'])}">
 <meta property="og:url" content="{canon(slug)}">
 <meta property="og:image" content="{BASE}/image/laurence-borras-lrenov-ia-studio.webp">
-<link rel="icon" href="assets/img/logo.png">
+<link rel="icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
-<link rel="stylesheet" href="assets/site.css">{jsonld(meta, slug)}
+<link rel="stylesheet" href="/assets/site.css">{jsonld(meta, slug)}
 </head>
 <body>
 {header(slug)}
@@ -315,17 +313,37 @@ def main():
     shutil.copy(SRC / 'assets' / 'chrome.css', OUT / 'assets' / 'chrome.css')
     if MODE == 'prod':
         print('Pages conservées mises à jour :', ', '.join(patch_legacy(ROOT)))
-    if MODE == 'preview':  # images nécessaires à l'aperçu local
-        (OUT / 'assets' / 'img').mkdir(exist_ok=True); (OUT / 'image').mkdir(exist_ok=True)
-        shutil.copy(ROOT / 'assets' / 'img' / 'logo.png', OUT / 'assets' / 'img' / 'logo.png')
-        shutil.copy(ROOT / 'image' / 'laurence-borras-lrenov-ia-studio.webp', OUT / 'image' / 'laurence-borras-lrenov-ia-studio.webp')
+    if MODE == 'preview':  # site provisoire complet : mêmes fichiers qu'en production, rangés de la même façon
+        copier_commun()
+    vivant = espace.generer(OUT, MODE)  # /formations, /domaines/..., /pass-ia-360
+    if MODE == 'prod':
+        print('Pages conservées mises à jour :', ', '.join(patch_legacy(ROOT)))
+    else:
+        print('Pages conservées copiées :', ', '.join(patch_legacy(OUT)))
     # sitemap + robots
-    urls = [(canon(s), m.get('priority', '0.7')) for s, m in pages] + [(BASE + '/radar-ia', '0.6'), (BASE + '/panorama-ia/', '0.5')]
+    urls = ([(canon(s), m.get('priority', '0.7')) for s, m in pages] + [(BASE + '/radar-ia', '0.6'), (BASE + '/panorama-ia/', '0.5')]
+            + [(BASE + u, '0.9' if u == '/formations' else '0.8') for u in vivant])
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u, p in urls: sm += f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>{p}</priority></url>\n'
     (OUT / 'sitemap.xml').write_text(sm + '</urlset>\n', encoding='utf-8')
-    shutil.copy(SRC / 'robots.txt', OUT / 'robots.txt')
+    if MODE == 'preview':  # le site provisoire ne doit jamais être indexé
+        (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
+        (OUT / '_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n', encoding='utf-8')
+    else:
+        shutil.copy(SRC / 'robots.txt', OUT / 'robots.txt')
     print(f'{len(pages)} pages générées dans {OUT} (mode {MODE}, date de référence {TODAY})')
+
+def copier_commun():
+    """Aperçu : copie ce que les pages conservées et les pages générées utilisent (images, logos, Radar, Panorama, pages légales, 404)."""
+    for d in ('image', 'panorama-ia'):
+        dst = OUT / d
+        shutil.rmtree(dst, ignore_errors=True)
+        shutil.copytree(ROOT / d, dst, ignore=shutil.ignore_patterns('*.bak'))
+    (OUT / 'assets' / 'img').mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / 'assets' / 'img' / 'logo.png', OUT / 'assets' / 'img' / 'logo.png')
+    shutil.copy(ROOT / 'assets' / 'radar-mobile-top.css', OUT / 'assets' / 'radar-mobile-top.css')
+    for f in list(ROOT.glob('logo-*')) + [ROOT / n for n in ('panorama.js', 'radar-ia.html', 'mentions-legales.html', 'cgv.html', 'confidentialite.html', '404.html', 'contact.php')]:
+        if f.exists(): shutil.copy(f, OUT / f.name)
 
 if __name__ == '__main__':
     main()

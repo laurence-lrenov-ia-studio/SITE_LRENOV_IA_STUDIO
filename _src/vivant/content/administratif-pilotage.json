@@ -1,0 +1,519 @@
+{
+ "slug": "administratif-pilotage",
+ "domaine": "Administratif et pilotage",
+ "soustitre": "assistants de direction, gestionnaires, office managers, indépendants",
+ "title": "L'IA au service de l'administratif et du pilotage | L'Rénov IA Studio",
+ "description": "Formation IA pour l'administratif et le pilotage : comptes rendus, suivi des actions, factures, échéances, tableaux de bord. En groupe ou dans votre entreprise.",
+ "og_title": "L'IA au service de l'administratif et du pilotage",
+ "service": "Formation IA pour l'administratif et le pilotage",
+ "h1a": "L'IA au service",
+ "h1b": "de l'administratif et du pilotage.",
+ "accroche": "Vous faites tenir l'organisation au quotidien, souvent entre deux urgences. Mettez l'IA au service de votre temps et de votre pilotage : elle prépare, vous décidez et vous gardez la main.",
+ "bandeau": "✓ En groupe ou dans votre entreprise, sur vos propres dossiers",
+ "bandeau_print": "En groupe ou dans votre entreprise, sur vos propres dossiers.",
+ "share_txt": "L'IA au service de l'administratif et du pilotage : assistants de direction, gestionnaires, office managers, indépendants.",
+ "garde": "L'IA prépare, vous vérifiez, vous validez : confidentialité, RGPD et décisions restent entre vos mains.",
+ "metiers": [
+  {
+   "cle": "direction",
+   "label": "Assistants de direction",
+   "chiffre": "Assistants de direction",
+   "chiffre_p": "Agenda, réunions, pilotage",
+   "situations": [
+    {
+     "h": "Un agenda à tenir",
+     "p": "Réunions, déplacements, priorités : l'agenda change plus vite que prévu.",
+     "prep": "Un planning clair et des propositions de créneaux.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des réunions à restituer",
+     "p": "Notes, décisions, actions : le compte rendu doit partir le jour même.",
+     "prep": "Un compte rendu avec les décisions et qui fait quoi.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des dossiers à préparer",
+     "p": "Avant chaque réunion, il faut réunir, résumer et mettre en forme les documents.",
+     "prep": "Une synthèse des pièces et une note de préparation.",
+     "ic": "case"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Comptes rendus",
+     "p": "Transformer vos notes en compte rendu clair.",
+     "ic": "doc"
+    },
+    {
+     "h": "Préparation de réunions",
+     "p": "Réunir et résumer les documents utiles.",
+     "ic": "case"
+    },
+    {
+     "h": "Agenda",
+     "p": "Proposer des créneaux et préparer les rappels.",
+     "ic": "cal"
+    },
+    {
+     "h": "Courriers de direction",
+     "p": "Rédiger des messages précis et soignés.",
+     "ic": "chat"
+    },
+    {
+     "h": "Suivi des actions",
+     "p": "Suivre les décisions et les échéances.",
+     "ic": "people"
+    },
+    {
+     "h": "Déplacements",
+     "p": "Préparer itinéraires et programmes.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Compte rendu de réunion",
+     "p": "Met en forme vos notes de réunion.",
+     "li": [
+      "Décisions prises",
+      "Actions et responsables",
+      "Prochaine échéance"
+     ],
+     "gain": "Un compte rendu envoyé le jour même",
+     "ic": "doc"
+    },
+    {
+     "h": "Dossier de réunion",
+     "p": "Rassemble et résume les documents utiles.",
+     "li": [
+      "Pièces clés",
+      "Points à trancher",
+      "Questions à poser"
+     ],
+     "gain": "Votre direction arrive préparée",
+     "ic": "case"
+    },
+    {
+     "h": "Tableau de pilotage des actions",
+     "p": "Suivre qui fait quoi, pour quand.",
+     "li": [
+      "Actions en cours",
+      "Retards",
+      "Relances prêtes"
+     ],
+     "gain": "Vous pilotez, aucune décision ne se perd",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Agenda et déplacements",
+    "Courriers de direction",
+    "Notes de synthèse",
+    "Veille pour la direction"
+   ]
+  },
+  {
+   "cle": "gestion",
+   "label": "Gestionnaires administratifs",
+   "chiffre": "Gestionnaires administratifs",
+   "chiffre_p": "Factures, échéances, dossiers",
+   "situations": [
+    {
+     "h": "Des factures à suivre",
+     "p": "Émissions, règlements, retards : le suivi se fait entre deux autres tâches.",
+     "prep": "Un tableau de suivi et des relances prêtes.",
+     "ic": "case"
+    },
+    {
+     "h": "Des relances à envoyer",
+     "p": "Il faut relancer sans froisser, avec le bon message au bon moment.",
+     "prep": "Des relances graduées, à votre ton.",
+     "ic": "chat"
+    },
+    {
+     "h": "Des échéances et des contrats à surveiller",
+     "p": "Dates limites, renouvellements, préavis : un oubli coûte cher.",
+     "prep": "Un calendrier des échéances, avec les alertes à prévoir.",
+     "ic": "cal"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Suivi des factures",
+     "p": "Suivre émissions, règlements et retards.",
+     "ic": "case"
+    },
+    {
+     "h": "Relances",
+     "p": "Préparer des relances graduées.",
+     "ic": "chat"
+    },
+    {
+     "h": "Classement",
+     "p": "Nommer et ranger les documents.",
+     "ic": "doc"
+    },
+    {
+     "h": "Fournisseurs",
+     "p": "Préparer demandes de devis et relances.",
+     "ic": "people"
+    },
+    {
+     "h": "Tableaux de suivi",
+     "p": "Présenter chiffres et suivis en clair.",
+     "ic": "search"
+    },
+    {
+     "h": "Échéances et contrats",
+     "p": "Suivre dates et renouvellements.",
+     "ic": "cal"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Suivi des factures",
+     "p": "Suit chaque facture de l'émission au règlement.",
+     "li": [
+      "Factures en attente",
+      "Retards",
+      "Relances prêtes"
+     ],
+     "gain": "Aucun retard ne passe inaperçu",
+     "ic": "case"
+    },
+    {
+     "h": "Relances graduées",
+     "p": "Prépare trois niveaux de relance.",
+     "li": [
+      "Rappel courtois",
+      "Seconde relance",
+      "Relance ferme"
+     ],
+     "gain": "Vous choisissez le bon ton",
+     "ic": "chat"
+    },
+    {
+     "h": "Tableau de bord des échéances",
+     "p": "Voir ce qui arrive, et ce qui est en retard.",
+     "li": [
+      "Échéances à venir",
+      "Contrats à renouveler",
+      "Retards"
+     ],
+     "gain": "Aucune échéance ne passe inaperçue",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Classement des documents",
+    "Courriers types",
+    "Fournisseurs",
+    "Tableaux de suivi"
+   ]
+  },
+  {
+   "cle": "office",
+   "label": "Office managers",
+   "chiffre": "Office managers",
+   "chiffre_p": "Fournisseurs, budgets, pilotage",
+   "situations": [
+    {
+     "h": "Des fournisseurs et des contrats à gérer",
+     "p": "Comparer, relancer, renégocier : le sujet est sans fin.",
+     "prep": "Un comparatif et un calendrier de renouvellement.",
+     "ic": "case"
+    },
+    {
+     "h": "Un budget à suivre",
+     "p": "Des dépenses dispersées, une vision qui arrive tard.",
+     "prep": "Un suivi des dépenses par poste, à vérifier.",
+     "ic": "search"
+    },
+    {
+     "h": "Une entreprise à faire tourner",
+     "p": "Locaux, équipes, prestataires, urgences : tout passe par vous.",
+     "prep": "Un tableau des sujets en cours, classés par priorité.",
+     "ic": "people"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Fournisseurs",
+     "p": "Comparatifs et relances.",
+     "ic": "case"
+    },
+    {
+     "h": "Contrats",
+     "p": "Échéances et renouvellements.",
+     "ic": "doc"
+    },
+    {
+     "h": "Budgets",
+     "p": "Suivi par poste.",
+     "ic": "search"
+    },
+    {
+     "h": "Plannings",
+     "p": "Équipes et locaux.",
+     "ic": "cal"
+    },
+    {
+     "h": "Communication interne",
+     "p": "Notes et annonces.",
+     "ic": "chat"
+    },
+    {
+     "h": "Procédures",
+     "p": "Documenter les tâches.",
+     "ic": "shield"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Comparatif fournisseurs",
+     "p": "Comparer les offres sur des faits.",
+     "li": [
+      "Offres côte à côte",
+      "Écarts de prix",
+      "Recommandation à valider"
+     ],
+     "gain": "Vous choisissez sur des faits",
+     "ic": "case"
+    },
+    {
+     "h": "Calendrier des contrats",
+     "p": "Ne laisser passer aucun préavis.",
+     "li": [
+      "Échéances",
+      "Préavis",
+      "Renouvellements"
+     ],
+     "gain": "Aucun préavis ne passe",
+     "ic": "cal"
+    },
+    {
+     "h": "Cockpit de pilotage",
+     "p": "Piloter l'entreprise d'un coup d'œil.",
+     "li": [
+      "Sujets en cours",
+      "Budget par poste",
+      "Prochaines décisions"
+     ],
+     "gain": "Vous pilotez, vous décidez",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Procédures internes",
+    "Communication interne",
+    "Accueil des visiteurs",
+    "Notes de service"
+   ]
+  },
+  {
+   "cle": "independants",
+   "label": "Assistants indépendants",
+   "chiffre": "Assistants indépendants",
+   "chiffre_p": "Clients, offres, organisation",
+   "situations": [
+    {
+     "h": "Des clients à organiser",
+     "p": "Chaque client a ses demandes, ses délais et ses habitudes.",
+     "prep": "Une fiche par client et un suivi des demandes en cours.",
+     "ic": "people"
+    },
+    {
+     "h": "Une offre à présenter",
+     "p": "Expliquer clairement ce que vous faites, et à quel prix, demande du temps.",
+     "prep": "Une présentation claire de vos prestations, à ajuster.",
+     "ic": "doc"
+    },
+    {
+     "h": "Une activité à développer",
+     "p": "Prospection, devis, relances : tout repose sur vous.",
+     "prep": "Des messages, des devis et des relances prêts à adapter.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Fiches clients",
+     "p": "Garder l'essentiel de chaque client.",
+     "ic": "people"
+    },
+    {
+     "h": "Devis et propositions",
+     "p": "Structurer une proposition claire.",
+     "ic": "doc"
+    },
+    {
+     "h": "Relances",
+     "p": "Préparer des relances aimables et efficaces.",
+     "ic": "chat"
+    },
+    {
+     "h": "Présentation d'activité",
+     "p": "Expliquer vos prestations simplement.",
+     "ic": "case"
+    },
+    {
+     "h": "Organisation de la semaine",
+     "p": "Planifier les priorités.",
+     "ic": "cal"
+    },
+    {
+     "h": "Visibilité",
+     "p": "Préparer publications et messages de réseau.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Fiche client et pipeline",
+     "p": "Suivre chaque client, de la demande à la facture.",
+     "li": [
+      "Demandes en cours",
+      "Étape de chaque client",
+      "Prochaine action"
+     ],
+     "gain": "Vous voyez toute votre activité d'un coup d'œil",
+     "ic": "people"
+    },
+    {
+     "h": "Devis et propositions",
+     "p": "Prépare une proposition claire.",
+     "li": [
+      "Prestations détaillées",
+      "Délais",
+      "Conditions"
+     ],
+     "gain": "Vous fixez vos prix et vos conditions",
+     "ic": "doc"
+    },
+    {
+     "h": "Tableau de pilotage de l'activité",
+     "p": "Piloter votre activité, pas seulement vos tâches.",
+     "li": [
+      "Clients actifs",
+      "Chiffre en cours",
+      "Relances à faire"
+     ],
+     "gain": "Vous pilotez votre activité",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Messages de prospection",
+    "Présentation d'activité",
+    "Organisation de la semaine",
+    "Visibilité"
+   ]
+  }
+ ],
+ "formation": {
+  "chapo": "Seul en groupe, ou toute votre équipe chez vous : prix nets, selon votre situation.",
+  "solo": {
+   "titre": "Vous travaillez seul",
+   "sous": "Assistant de direction, office manager",
+   "heures": "✓ En groupe, 6 personnes au maximum",
+   "li": [
+    "Jour 1 : régler votre IA, créer vos premiers assistants",
+    "Jour 2 : faire parler votre entreprise, avec le livrable de votre choix",
+    "Jour 3 : automatiser, puis piloter avec un tableau de bord",
+    "~ (Une journée à la carte, ou le Pass complet.)"
+   ],
+   "rows": [
+    [
+     "Pass IA 360° · 1 journée",
+     "dès 690 €",
+     ""
+    ],
+    [
+     "Pass IA 360° · 3 jours",
+     "1 920 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Dates du Pass",
+     "u": "https://lrenov-ia.studio/pass-ia-360",
+     "c": ""
+    }
+   ]
+  },
+  "equipe": {
+   "titre": "Vous dirigez une équipe",
+   "sous": "Entreprise, service ou cabinet",
+   "heures": "✓ Chez vous, sur vos vrais dossiers",
+   "li": [
+    "Audit d'une demi-journée chez vous : tâches, documents, priorités",
+    "1 ou 2 journées de pratique sur vos dossiers, avec vos outils",
+    "Réglage de vos assistants",
+    "Suivi à 30 jours",
+    "~ (2 à 4 personnes, 5 à 10 sur devis)"
+   ],
+   "rows": [
+    [
+     "Une journée sur vos outils",
+     "dès 2 500 €",
+     ""
+    ],
+    [
+     "Pack : audit + 2 jours",
+     "5 500 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Réserver 30 min",
+     "u": "https://calendly.com/laurence-lrenov-ia/30min",
+     "c": ""
+    }
+   ]
+  },
+  "note": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI.",
+  "note_print": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI. Prix indiqués pour 2 à 4 personnes ; de 5 à 10 personnes : sur devis.",
+  "plus": [
+   {
+    "titre": "Parcours certifiant",
+    "sous": "Améliorer l'efficacité de sa TPE avec l'IA",
+    "heures": "✓ Certification RS7311 · éligible CPF",
+    "li": [
+     "Impact de l'IA : usages, limites, RGPD",
+     "Cartographier et automatiser",
+     "Produire contenus et documents",
+     "Analyser, synthétiser, piloter",
+     "Intégrer l'IA dans l'organisation",
+     "Projet certifiant devant un jury"
+    ],
+    "rows": [
+     [
+      "Durée",
+      "36 h",
+      "pt"
+     ],
+     [
+      "Certification",
+      "RS7311",
+      "pt"
+     ],
+     [
+      "Financement",
+      "Possible via le CPF",
+      "pt"
+     ]
+    ],
+    "mini": [
+     {
+      "t": "Voir le parcours",
+      "u": "https://lrenov-ia.studio/formation-cpf",
+      "c": ""
+     }
+    ]
+   }
+  ]
+ }
+}

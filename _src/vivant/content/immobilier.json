@@ -1,0 +1,519 @@
+{
+ "slug": "immobilier",
+ "domaine": "Immobilier",
+ "soustitre": "transaction, gestion, syndic, conciergerie",
+ "title": "L'IA au service de l'immobilier : transaction, gestion, syndic | L'Rénov IA Studio",
+ "description": "Formation IA pour l'immobilier : transaction, gestion locative, syndic, conciergerie. Annonces, visites, relances. Heures ALUR, en groupe ou sur mesure.",
+ "og_title": "L'IA au service de l'immobilier : transaction, gestion, syndic, conciergerie",
+ "service": "Formation IA pour l'immobilier",
+ "h1a": "L'IA au service",
+ "h1b": "de l'immobilier.",
+ "accroche": "Vous pouvez travailler autrement. Mettez l'intelligence artificielle au service de votre expertise, de votre temps et de vos mandats.",
+ "bandeau": "✓ Transaction, gestion, syndic : vos heures de formation continue ALUR, enfin utiles à votre quotidien",
+ "bandeau_print": "Transaction, gestion, syndic : vos heures de formation continue ALUR, enfin utiles à votre quotidien.",
+ "share_txt": "L'IA au service de l'immobilier : transaction, gestion, syndic, conciergerie.",
+ "garde": "L'IA prépare, vous vérifiez, vous signez : mentions obligatoires, confidentialité, RGPD et conseil restent de votre responsabilité.",
+ "metiers": [
+  {
+   "cle": "transaction",
+   "label": "Transaction",
+   "chiffre": "Transaction",
+   "chiffre_p": "Annonces, visites, comptes rendus",
+   "situations": [
+    {
+     "h": "Des annonces à renouveler",
+     "p": "Chaque bien demande un texte juste, attractif et conforme.",
+     "prep": "Un premier texte structuré, à contrôler.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des visites à organiser",
+     "p": "Entre acquéreurs, vendeurs et disponibilités, le planning se joue en messages.",
+     "prep": "Des créneaux proposés, des confirmations et rappels prêts, un compte rendu après chaque visite.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des dossiers et des clients à suivre",
+     "p": "Mandats, pièces manquantes, vendeurs et acquéreurs attendent des réponses.",
+     "prep": "Des listes de pièces, des relances prêtes et des réponses claires, à valider.",
+     "ic": "chat"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Annonces",
+     "p": "Rédiger à partir des caractéristiques du bien, mentions à vérifier.",
+     "ic": "doc"
+    },
+    {
+     "h": "Organisation des visites",
+     "p": "Proposer des créneaux, confirmer et rappeler sans courir après chacun.",
+     "ic": "cal"
+    },
+    {
+     "h": "Comptes rendus de visite",
+     "p": "Informer le vendeur de façon claire et régulière.",
+     "ic": "chat"
+    },
+    {
+     "h": "Réponses clients",
+     "p": "Traiter les questions fréquentes sans repartir de zéro.",
+     "ic": "people"
+    },
+    {
+     "h": "Suivi des mandats",
+     "p": "Lister les pièces manquantes et préparer les relances.",
+     "ic": "case"
+    },
+    {
+     "h": "Prospection",
+     "p": "Préparer des courriers et des publications adaptés à votre secteur.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Assistant annonces",
+     "p": "Rédige un premier texte à partir des caractéristiques du bien.",
+     "li": [
+      "Description du bien",
+      "Version pour chaque portail",
+      "Publication pour les réseaux"
+     ],
+     "gain": "Vous relisez et vérifiez les mentions avant publication",
+     "ic": "doc"
+    },
+    {
+     "h": "Planning de visites",
+     "p": "Propose des créneaux et prépare confirmations et rappels.",
+     "li": [
+      "Messages de confirmation",
+      "Rappel la veille",
+      "Relance après la visite"
+     ],
+     "gain": "Moins d'allers-retours, plus de visites tenues",
+     "ic": "cal"
+    },
+    {
+     "h": "Compte rendu de visite",
+     "p": "Transforme vos notes en retour clair pour le vendeur.",
+     "li": [
+      "Retour factuel et régulier",
+      "Objections des visiteurs",
+      "Actions proposées"
+     ],
+     "gain": "Votre vendeur est informé après chaque visite",
+     "ic": "chat"
+    }
+   ],
+   "aussi": [
+    "Annonces et descriptifs",
+    "Comptes rendus de visite",
+    "Relances acquéreurs",
+    "Suivi des dossiers"
+   ]
+  },
+  {
+   "cle": "gestion",
+   "label": "Gestion locative",
+   "chiffre": "Gestion locative",
+   "chiffre_p": "Relances, états des lieux, propriétaires",
+   "situations": [
+    {
+     "h": "Des locataires à relancer",
+     "p": "Loyer en retard, pièce manquante, question sur les charges : les rappels s'accumulent.",
+     "prep": "Des relances prêtes à relire, du rappel amical au courrier ferme.",
+     "ic": "chat"
+    },
+    {
+     "h": "Des états des lieux à comparer",
+     "p": "Entrée, sortie, remarques : il faut tout remettre en regard.",
+     "prep": "Une liste claire des différences, à vérifier sur les documents.",
+     "ic": "cal"
+    },
+    {
+     "h": "Des propriétaires et des artisans à coordonner",
+     "p": "Devis, interventions, comptes rendus : chacun attend son retour.",
+     "prep": "Des demandes de devis, un suivi par intervention et des comptes rendus à valider.",
+     "ic": "doc"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Relances locataires",
+     "p": "Préparer un rappel de loyer ou de pièce, à relire avant envoi.",
+     "ic": "chat"
+    },
+    {
+     "h": "États des lieux",
+     "p": "Comparer l'entrée et la sortie, en liste claire.",
+     "ic": "cal"
+    },
+    {
+     "h": "Suivi des interventions",
+     "p": "Demander des devis aux artisans et suivre chaque intervention.",
+     "ic": "case"
+    },
+    {
+     "h": "Comptes rendus propriétaires",
+     "p": "Informer les propriétaires de façon régulière et lisible.",
+     "ic": "doc"
+    },
+    {
+     "h": "Annonces de location",
+     "p": "Rédiger un texte clair à partir des caractéristiques du logement.",
+     "ic": "search"
+    },
+    {
+     "h": "Réponses aux candidats",
+     "p": "Répondre aux demandes de visite et de pièces sans repartir de zéro.",
+     "ic": "people"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Relances locataires",
+     "p": "Prépare des relances graduées, du rappel amical au courrier ferme.",
+     "li": [
+      "Rappel de loyer",
+      "Pièce manquante",
+      "Courrier à relire"
+     ],
+     "gain": "Vous gardez la main sur chaque envoi",
+     "ic": "chat"
+    },
+    {
+     "h": "État des lieux comparé",
+     "p": "Met en regard l'entrée et la sortie, en liste claire.",
+     "li": [
+      "Différences relevées",
+      "Pièces concernées",
+      "Points à chiffrer"
+     ],
+     "gain": "Une base claire avant d'en parler au propriétaire",
+     "ic": "cal"
+    },
+    {
+     "h": "Suivi des interventions",
+     "p": "Prépare les demandes de devis et suit chaque intervention.",
+     "li": [
+      "Demande aux artisans",
+      "Comparatif de devis",
+      "Point d'avancement"
+     ],
+     "gain": "Propriétaire et locataire tenus informés",
+     "ic": "case"
+    }
+   ],
+   "aussi": [
+    "Quittances et relances",
+    "États des lieux",
+    "Courriers aux locataires",
+    "Suivi des travaux"
+   ]
+  },
+  {
+   "cle": "syndic",
+   "label": "Syndic",
+   "chiffre": "Syndic",
+   "chiffre_p": "Assemblées, copropriétaires, travaux",
+   "situations": [
+    {
+     "h": "Des assemblées à préparer",
+     "p": "Ordre du jour, convocations, procès-verbal : les délais sont serrés.",
+     "prep": "Des documents structurés, que vous contrôlez avant envoi.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des copropriétaires à renseigner",
+     "p": "Mêmes questions, mêmes courriers, mêmes relances : les demandes s'enchaînent.",
+     "prep": "Des réponses claires aux questions fréquentes, à valider.",
+     "ic": "chat"
+    },
+    {
+     "h": "Des travaux et des devis à suivre",
+     "p": "Plusieurs devis, plusieurs intervenants, un suivi à tenir.",
+     "prep": "Un tableau comparatif des devis et un point d'avancement lisible.",
+     "ic": "cal"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Convocations",
+     "p": "Préparer l'ordre du jour et la convocation, mentions à vérifier.",
+     "ic": "doc"
+    },
+    {
+     "h": "Procès-verbaux",
+     "p": "Mettre en forme vos notes d'assemblée en brouillon à relire.",
+     "ic": "cal"
+    },
+    {
+     "h": "Réponses aux copropriétaires",
+     "p": "Répondre aux questions fréquentes de façon claire.",
+     "ic": "chat"
+    },
+    {
+     "h": "Suivi des devis travaux",
+     "p": "Comparer les devis dans un tableau lisible.",
+     "ic": "case"
+    },
+    {
+     "h": "Visites d'immeuble",
+     "p": "Transformer vos notes de visite en compte rendu structuré.",
+     "ic": "search"
+    },
+    {
+     "h": "Informations aux résidents",
+     "p": "Préparer avis d'affichage et courriers d'information.",
+     "ic": "people"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Convocation et ordre du jour",
+     "p": "Prépare les documents de l'assemblée à partir de vos points.",
+     "li": [
+      "Ordre du jour",
+      "Convocation",
+      "Rappel aux copropriétaires"
+     ],
+     "gain": "Vous contrôlez les mentions et les délais",
+     "ic": "doc"
+    },
+    {
+     "h": "Brouillon de procès-verbal",
+     "p": "Met en forme vos notes d'assemblée.",
+     "li": [
+      "Résolutions",
+      "Discussions",
+      "Actions à suivre"
+     ],
+     "gain": "Un brouillon à relire, jamais un document signé tel quel",
+     "ic": "cal"
+    },
+    {
+     "h": "Réponses aux copropriétaires",
+     "p": "Prépare des réponses claires aux questions fréquentes.",
+     "li": [
+      "Questions travaux",
+      "Charges",
+      "Règlement de copropriété"
+     ],
+     "gain": "Vous validez avant d'envoyer",
+     "ic": "chat"
+    }
+   ],
+   "aussi": [
+    "Convocations d'assemblée",
+    "Procès-verbaux",
+    "Suivi des travaux",
+    "Réponses aux copropriétaires"
+   ]
+  },
+  {
+   "cle": "conciergerie",
+   "label": "Conciergerie",
+   "chiffre": "Conciergerie",
+   "chiffre_p": "Voyageurs, annonces, rotations",
+   "situations": [
+    {
+     "h": "Des voyageurs à accueillir",
+     "p": "Arrivées tardives, questions, langues différentes : les messages arrivent à toute heure.",
+     "prep": "Des réponses prêtes avant, pendant et après le séjour, à votre ton.",
+     "ic": "chat"
+    },
+    {
+     "h": "Des annonces et des avis à gérer",
+     "p": "Chaque plateforme a son format, chaque avis demande une réponse.",
+     "prep": "Un texte adapté à chaque plateforme et des réponses aux avis, à relire.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des rotations à organiser",
+     "p": "Ménage, check-in, incidents : tout se joue entre deux voyageurs.",
+     "prep": "Des consignes claires par logement et un suivi des incidents.",
+     "ic": "cal"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Messages voyageurs",
+     "p": "Répondre avant, pendant et après le séjour, dans la langue du voyageur.",
+     "ic": "chat"
+    },
+    {
+     "h": "Annonces par plateforme",
+     "p": "Adapter un même logement au format de chaque plateforme.",
+     "ic": "doc"
+    },
+    {
+     "h": "Réponses aux avis",
+     "p": "Préparer des réponses courtes, polies et personnalisées.",
+     "ic": "people"
+    },
+    {
+     "h": "Planning des rotations",
+     "p": "Organiser arrivées, départs et passages d'équipe.",
+     "ic": "cal"
+    },
+    {
+     "h": "Consignes de ménage",
+     "p": "Lister ce qui est à faire à chaque changement de voyageurs.",
+     "ic": "case"
+    },
+    {
+     "h": "Suivi des incidents",
+     "p": "Noter, signaler et suivre ce qui doit être réparé.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Messages voyageurs",
+     "p": "Réponses prêtes avant, pendant et après le séjour, dans la langue du voyageur.",
+     "li": [
+      "Avant l'arrivée",
+      "Pendant le séjour",
+      "Après le départ"
+     ],
+     "gain": "Des réponses rapides, à votre ton",
+     "ic": "chat"
+    },
+    {
+     "h": "Annonce multi-plateformes",
+     "p": "Un texte adapté à chaque plateforme.",
+     "li": [
+      "Titre et description",
+      "Règles de la maison",
+      "Réponse aux avis"
+     ],
+     "gain": "Vous relisez avant toute publication",
+     "ic": "doc"
+    },
+    {
+     "h": "Consignes de rotation",
+     "p": "Check-in, ménage et signalement des incidents.",
+     "li": [
+      "Liste de ménage",
+      "Check-in",
+      "Incidents à signaler"
+     ],
+     "gain": "Des équipes alignées à chaque changement de voyageurs",
+     "ic": "cal"
+    }
+   ],
+   "aussi": [
+    "Messages aux voyageurs",
+    "Planning des ménages",
+    "Suivi des annonces",
+    "Comptes rendus de séjour"
+   ]
+  }
+ ],
+ "formation": {
+  "chapo": "Seul en groupe, ou toute votre équipe chez vous : prix nets, selon votre situation.",
+  "solo": {
+   "titre": "Vous travaillez seul",
+   "sous": "Agent, mandataire, gestionnaire, indépendant",
+   "heures": "✓ En groupe, 6 personnes au maximum",
+   "li": [
+    "Jour 1 : régler votre IA, créer vos premiers assistants",
+    "Jour 2 : faire parler votre entreprise, avec le livrable de votre choix",
+    "Jour 3 : automatiser, puis piloter avec un tableau de bord",
+    "~ (Une journée à la carte, ou le Pass complet.)"
+   ],
+   "rows": [
+    [
+     "Pass IA 360° · 1 journée",
+     "dès 690 €",
+     ""
+    ],
+    [
+     "Pass IA 360° · 3 jours",
+     "1 920 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Dates du Pass",
+     "u": "https://lrenov-ia.studio/pass-ia-360",
+     "c": ""
+    }
+   ]
+  },
+  "equipe": {
+   "titre": "Vous dirigez une équipe",
+   "sous": "Agence ou cabinet : 2 à 4 personnes",
+   "heures": "✓ 7 heures ALUR par journée",
+   "li": [
+    "Audit d'une demi-journée chez vous : tâches, documents, priorités",
+    "1 ou 2 journées de pratique sur vos dossiers, avec vos outils",
+    "Réglage de vos assistants",
+    "Suivi à 30 jours",
+    "~ (2 à 4 personnes, 5 à 10 sur devis)"
+   ],
+   "rows": [
+    [
+     "Une journée sur vos outils",
+     "dès 2 500 €",
+     ""
+    ],
+    [
+     "Pack : audit + 2 jours",
+     "5 500 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Réserver 30 minutes",
+     "u": "https://calendly.com/laurence-lrenov-ia/30min",
+     "c": ""
+    }
+   ]
+  },
+  "note": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. De 5 à 10 personnes : sur devis. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI.",
+  "note_print": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI. Prix indiqués pour 2 à 4 personnes ; de 5 à 10 personnes : sur devis.",
+  "plus": [
+   {
+    "titre": "Parcours certifiant",
+    "sous": "Améliorer l'efficacité de sa TPE avec l'IA",
+    "heures": "✓ Certification RS7311 · éligible CPF",
+    "li": [
+     "Impact de l'IA : usages, limites, RGPD",
+     "Cartographier et automatiser",
+     "Produire contenus et documents",
+     "Analyser, synthétiser, piloter",
+     "Intégrer l'IA dans l'organisation",
+     "Projet certifiant devant un jury"
+    ],
+    "rows": [
+     [
+      "Durée",
+      "36 h",
+      "pt"
+     ],
+     [
+      "Certification",
+      "RS7311",
+      "pt"
+     ],
+     [
+      "Financement",
+      "Possible via le CPF",
+      "pt"
+     ]
+    ],
+    "mini": [
+     {
+      "t": "Voir le parcours",
+      "u": "https://lrenov-ia.studio/formation-cpf",
+      "c": ""
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,519 @@
+{
+ "slug": "communication",
+ "domaine": "Communication",
+ "soustitre": "communicants, community managers, créatifs, marketing",
+ "title": "L'IA au service de la communication | L'Rénov IA Studio",
+ "description": "Formation IA pour la communication : communicants, community managers, créatifs, marketing. En groupe ou dans votre entreprise, sur vos propres dossiers.",
+ "og_title": "L'IA au service de la communication",
+ "service": "Formation IA pour la communication",
+ "h1a": "L'IA au service",
+ "h1b": "de la communication.",
+ "accroche": "Vous faites exister une marque, un message, une activité, souvent dans l'urgence. L'IA ne remplace pas votre créativité : elle l'appuie. Elle prépare, vous choisissez, et le ton reste le vôtre.",
+ "bandeau": "✓ En groupe ou dans votre entreprise, sur vos propres dossiers",
+ "bandeau_print": "En groupe ou dans votre entreprise, sur vos propres dossiers.",
+ "share_txt": "L'IA au service de la communication : communicants, community managers, créatifs, marketing.",
+ "garde": "L'IA appuie votre créativité, vous choisissez : ton, droits d'image, RGPD et publication restent entre vos mains.",
+ "metiers": [
+  {
+   "cle": "charges",
+   "label": "Chargés de communication",
+   "chiffre": "Chargés de communication",
+   "chiffre_p": "Plans, contenus, bilans",
+   "situations": [
+    {
+     "h": "Un plan de communication à construire",
+     "p": "Objectifs, cibles, canaux : tout démarre d'une feuille blanche.",
+     "prep": "Une première trame de plan, à ajuster avec vous.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des contenus à produire en continu",
+     "p": "Articles, newsletters, communiqués : il faut du fond et un ton constant.",
+     "prep": "Des premiers jets dans votre ton, à relire.",
+     "ic": "chat"
+    },
+    {
+     "h": "Des bilans à présenter",
+     "p": "Des chiffres dispersés, une direction pressée.",
+     "prep": "Un bilan clair, avec les chiffres à vérifier.",
+     "ic": "search"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Plan de communication",
+     "p": "Une trame par objectif et par cible.",
+     "ic": "doc"
+    },
+    {
+     "h": "Calendrier éditorial",
+     "p": "Planifier sujets et dates.",
+     "ic": "cal"
+    },
+    {
+     "h": "Communiqués",
+     "p": "Premiers jets à votre ton.",
+     "ic": "doc"
+    },
+    {
+     "h": "Newsletters",
+     "p": "Structurer et rédiger.",
+     "ic": "chat"
+    },
+    {
+     "h": "Bilans",
+     "p": "Synthétiser les résultats.",
+     "ic": "search"
+    },
+    {
+     "h": "Veille",
+     "p": "Suivre votre secteur.",
+     "ic": "people"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Trame de plan de communication",
+     "p": "Poser objectifs, cibles et messages.",
+     "li": [
+      "Objectifs et cibles",
+      "Canaux et messages",
+      "Calendrier"
+     ],
+     "gain": "Vous gardez la stratégie",
+     "ic": "doc"
+    },
+    {
+     "h": "Calendrier éditorial",
+     "p": "Savoir quoi publier, où et quand.",
+     "li": [
+      "Sujets par semaine",
+      "Canaux et formats",
+      "Validations prévues"
+     ],
+     "gain": "Vous publiez sans courir",
+     "ic": "cal"
+    },
+    {
+     "h": "Tableau de bord de communication",
+     "p": "Piloter vos résultats par canal.",
+     "li": [
+      "Résultats par canal",
+      "Publications qui marchent",
+      "Actions à lancer"
+     ],
+     "gain": "Vous pilotez avec des chiffres que vous vérifiez",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Communiqués de presse",
+    "Newsletters",
+    "Veille sectorielle",
+    "Dossiers de presse"
+   ]
+  },
+  {
+   "cle": "community",
+   "label": "Community managers",
+   "chiffre": "Community managers",
+   "chiffre_p": "Réseaux, publications, réponses",
+   "situations": [
+    {
+     "h": "Des publications à préparer",
+     "p": "Plusieurs réseaux, plusieurs formats, un rythme à tenir.",
+     "prep": "Des publications adaptées à chaque réseau, à valider.",
+     "ic": "chat"
+    },
+    {
+     "h": "Des commentaires et des messages à traiter",
+     "p": "Il faut répondre vite, juste, dans le bon ton.",
+     "prep": "Des réponses prêtes, à votre ton.",
+     "ic": "people"
+    },
+    {
+     "h": "Une marque à faire vivre",
+     "p": "Idées, tendances, calendrier : l'inspiration ne suffit pas toujours.",
+     "prep": "Des idées de contenus classées, selon votre ligne.",
+     "ic": "search"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Publications",
+     "p": "Un contenu, plusieurs réseaux.",
+     "ic": "chat"
+    },
+    {
+     "h": "Réponses aux commentaires",
+     "p": "À votre ton.",
+     "ic": "people"
+    },
+    {
+     "h": "Calendrier",
+     "p": "Planifier le mois.",
+     "ic": "cal"
+    },
+    {
+     "h": "Idées de contenus",
+     "p": "Selon votre ligne éditoriale.",
+     "ic": "search"
+    },
+    {
+     "h": "Visuels",
+     "p": "Briefs et légendes.",
+     "ic": "doc"
+    },
+    {
+     "h": "Bilans mensuels",
+     "p": "Synthèse de résultats.",
+     "ic": "case"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Publications multi-réseaux",
+     "p": "Adapter un contenu à chaque réseau.",
+     "li": [
+      "Texte adapté par réseau",
+      "Accroches et hashtags",
+      "Version à valider"
+     ],
+     "gain": "Vous validez chaque publication",
+     "ic": "chat"
+    },
+    {
+     "h": "Bibliothèque de réponses",
+     "p": "Répondre vite, avec votre ton.",
+     "li": [
+      "Questions fréquentes",
+      "Remerciements",
+      "Réclamations"
+     ],
+     "gain": "Des réponses rapides, dans votre ton",
+     "ic": "people"
+    },
+    {
+     "h": "Tableau de bord des réseaux",
+     "p": "Savoir ce qui marche, et pourquoi.",
+     "li": [
+      "Abonnés et portée",
+      "Contenus performants",
+      "Prochaines actions"
+     ],
+     "gain": "Vous savez ce qui marche",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Veille et tendances",
+    "Calendrier éditorial",
+    "Modération",
+    "Rapports clients"
+   ]
+  },
+  {
+   "cle": "createurs",
+   "label": "Créatifs et indépendants",
+   "chiffre": "Créatifs et indépendants",
+   "chiffre_p": "Briefs, devis, portfolio",
+   "situations": [
+    {
+     "h": "Des briefs à clarifier",
+     "p": "Un client flou, un projet qui dérive : tout se joue au départ.",
+     "prep": "Un brief reformulé, avec les questions à poser.",
+     "ic": "doc"
+    },
+    {
+     "h": "Des devis et des droits à cadrer",
+     "p": "Prestations, délais, droits d'usage : chaque projet est particulier.",
+     "prep": "Un devis détaillé, à ajuster à vos prix.",
+     "ic": "case"
+    },
+    {
+     "h": "Un portfolio à faire vivre",
+     "p": "Peu de temps pour présenter votre travail.",
+     "prep": "Des textes de présentation prêts à relire.",
+     "ic": "search"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Briefs",
+     "p": "Clarifier la demande.",
+     "ic": "doc"
+    },
+    {
+     "h": "Devis",
+     "p": "Détailler vos prestations.",
+     "ic": "case"
+    },
+    {
+     "h": "Droits d'usage",
+     "p": "Formuler les conditions.",
+     "ic": "shield"
+    },
+    {
+     "h": "Textes de portfolio",
+     "p": "Présenter vos projets.",
+     "ic": "search"
+    },
+    {
+     "h": "Relances clients",
+     "p": "Messages à votre ton.",
+     "ic": "chat"
+    },
+    {
+     "h": "Planning",
+     "p": "Organiser vos productions.",
+     "ic": "cal"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Brief client",
+     "p": "Poser le projet sur de bonnes bases.",
+     "li": [
+      "Objectifs et cibles",
+      "Livrables et délais",
+      "Questions à poser"
+     ],
+     "gain": "Le projet démarre sur de bonnes bases",
+     "ic": "doc"
+    },
+    {
+     "h": "Devis et conditions",
+     "p": "Chiffrer, avec vos conditions.",
+     "li": [
+      "Prestations détaillées",
+      "Droits d'usage",
+      "Délais et acomptes"
+     ],
+     "gain": "Vous fixez vos prix et vos conditions",
+     "ic": "case"
+    },
+    {
+     "h": "Page portfolio",
+     "p": "Une vitrine à jour, sans y passer vos soirées.",
+     "li": [
+      "Projets présentés",
+      "Textes de présentation",
+      "Contact"
+     ],
+     "gain": "Vous gardez la main sur votre image",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Relances clients",
+    "Planning de production",
+    "Légendes et publications",
+    "Facturation"
+   ]
+  },
+  {
+   "cle": "marketing",
+   "label": "Marketing et commerce",
+   "chiffre": "Marketing et commerce",
+   "chiffre_p": "Campagnes, prospection, propositions",
+   "situations": [
+    {
+     "h": "Des campagnes à lancer",
+     "p": "Message, cible, canal : chaque campagne demande du temps.",
+     "prep": "Une trame de campagne et des variantes de messages.",
+     "ic": "chat"
+    },
+    {
+     "h": "Une prospection à relancer",
+     "p": "Des contacts à recontacter, des messages à personnaliser.",
+     "prep": "Des messages personnalisés, à envoyer vous-même.",
+     "ic": "people"
+    },
+    {
+     "h": "Des propositions à présenter",
+     "p": "Chaque offre doit parler à son client.",
+     "prep": "Une proposition claire, à partir de votre offre.",
+     "ic": "doc"
+    }
+   ],
+   "usages": [
+    {
+     "h": "Campagnes",
+     "p": "Trame et variantes.",
+     "ic": "chat"
+    },
+    {
+     "h": "Newsletters",
+     "p": "Structurer et rédiger.",
+     "ic": "doc"
+    },
+    {
+     "h": "Prospection",
+     "p": "Messages personnalisés.",
+     "ic": "people"
+    },
+    {
+     "h": "Propositions",
+     "p": "Des offres claires.",
+     "ic": "case"
+    },
+    {
+     "h": "Argumentaires",
+     "p": "Réponses aux objections.",
+     "ic": "shield"
+    },
+    {
+     "h": "Suivi des résultats",
+     "p": "Tableaux de bord.",
+     "ic": "search"
+    }
+   ],
+   "outils": [
+    {
+     "h": "Trame de campagne",
+     "p": "Lancer plus vite, avec votre message.",
+     "li": [
+      "Cible et promesse",
+      "Messages par canal",
+      "Calendrier"
+     ],
+     "gain": "Vous lancez plus vite, avec votre message",
+     "ic": "chat"
+    },
+    {
+     "h": "Messages de prospection",
+     "p": "Relancer sans copier-coller.",
+     "li": [
+      "Premier contact",
+      "Relance",
+      "Remerciement"
+     ],
+     "gain": "Vous gardez la main sur chaque envoi",
+     "ic": "people"
+    },
+    {
+     "h": "Tableau de pilotage commercial",
+     "p": "Voir où vous en êtes.",
+     "li": [
+      "Contacts relancés",
+      "Propositions en cours",
+      "Résultats"
+     ],
+     "gain": "Vous voyez où vous en êtes",
+     "ic": "search"
+    }
+   ],
+   "aussi": [
+    "Argumentaires",
+    "Réponses aux objections",
+    "Newsletters",
+    "Pages de présentation"
+   ]
+  }
+ ],
+ "formation": {
+  "chapo": "Seul en groupe, ou toute votre équipe chez vous : prix nets, selon votre situation.",
+  "solo": {
+   "titre": "Vous travaillez seul",
+   "sous": "Communicant, créatif, indépendant",
+   "heures": "✓ En groupe, 6 personnes au maximum",
+   "li": [
+    "Jour 1 : régler votre IA, créer vos premiers assistants",
+    "Jour 2 : faire parler votre entreprise, avec le livrable de votre choix",
+    "Jour 3 : automatiser, puis piloter avec un tableau de bord",
+    "~ (Une journée à la carte, ou le Pass complet.)"
+   ],
+   "rows": [
+    [
+     "Pass IA 360° · 1 journée",
+     "dès 690 €",
+     ""
+    ],
+    [
+     "Pass IA 360° · 3 jours",
+     "1 920 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Dates du Pass",
+     "u": "https://lrenov-ia.studio/pass-ia-360",
+     "c": ""
+    }
+   ]
+  },
+  "equipe": {
+   "titre": "Vous dirigez une équipe",
+   "sous": "Entreprise, agence ou association",
+   "heures": "✓ Chez vous, sur vos vrais dossiers",
+   "li": [
+    "Audit d'une demi-journée chez vous : tâches, documents, priorités",
+    "1 ou 2 journées de pratique sur vos dossiers, avec vos outils",
+    "Réglage de vos assistants",
+    "Suivi à 30 jours",
+    "~ (2 à 4 personnes, 5 à 10 sur devis)"
+   ],
+   "rows": [
+    [
+     "Une journée sur vos outils",
+     "dès 2 500 €",
+     ""
+    ],
+    [
+     "Pack : audit + 2 jours",
+     "5 500 €",
+     ""
+    ]
+   ],
+   "mini": [
+    {
+     "t": "Réserver 30 min",
+     "u": "https://calendly.com/laurence-lrenov-ia/30min",
+     "c": ""
+    }
+   ]
+  },
+  "note": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI.",
+  "note_print": "Prise en charge estimée pour le parcours certifiant, par le compte CPF. Audit inclus si le pack est confirmé dans les 30 jours ; sinon facturé 690 € net. Prix nets, TVA non applicable, art. 293 B du CGI. Prix indiqués pour 2 à 4 personnes ; de 5 à 10 personnes : sur devis.",
+  "plus": [
+   {
+    "titre": "Parcours certifiant",
+    "sous": "Améliorer l'efficacité de sa TPE avec l'IA",
+    "heures": "✓ Certification RS7311 · éligible CPF",
+    "li": [
+     "Impact de l'IA : usages, limites, RGPD",
+     "Cartographier et automatiser",
+     "Produire contenus et documents",
+     "Analyser, synthétiser, piloter",
+     "Intégrer l'IA dans l'organisation",
+     "Projet certifiant devant un jury"
+    ],
+    "rows": [
+     [
+      "Durée",
+      "36 h",
+      "pt"
+     ],
+     [
+      "Certification",
+      "RS7311",
+      "pt"
+     ],
+     [
+      "Financement",
+      "Possible via le CPF",
+      "pt"
+     ]
+    ],
+    "mini": [
+     {
+      "t": "Voir le parcours",
+      "u": "https://lrenov-ia.studio/formation-cpf",
+      "c": ""
+     }
+    ]
+   }
+  ]
+ }
+}
