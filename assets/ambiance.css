@@ -25,3 +25,27 @@ h1,h2,h3,h4{font-family:'LRM','Plus Jakarta Sans',system-ui,sans-serif!important
 .main-nav ul{gap:2px}.main-nav a{padding:8px 11px}
 .header-cta,.lrh-cta{white-space:nowrap;font-size:.85rem}
 .site-header .wrap{gap:18px}
+
+/* Accueil Formations : même couverture que les pages de domaine */
+.hero-couv{padding:70px 0 56px}
+.hc-grid{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center}
+.hc-pill{display:inline-block;padding:8px 18px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--cream);background:rgba(250,248,244,.06);border:1px solid rgba(232,170,92,.45);backdrop-filter:blur(10px);margin-bottom:22px}
+.hero-couv h1{font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:1.08;margin-bottom:.45em}
+.hero-couv h1 em{display:block;color:var(--gold2);font-style:normal;background:linear-gradient(110deg,var(--gold) 20%,var(--gold2) 50%,var(--gold) 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ambiance-reflet 5s linear infinite}
+@keyframes ambiance-reflet{to{background-position:-250% 0}}
+.hc-accroche{font-size:1.12rem;max-width:34em;color:var(--cream)}
+.hc-ok{font-size:.95rem;color:var(--gold2);font-weight:600}
+.hc-cartes{display:flex;flex-direction:column;gap:16px}
+.hc-carte{display:block;text-decoration:none;padding:20px 24px;border-radius:18px;background:rgba(250,248,244,.06);border:1px solid rgba(232,170,92,.28);backdrop-filter:blur(14px);box-shadow:0 12px 34px var(--ambiance-ombre);transition:transform .25s,border-color .25s,box-shadow .25s}
+.hc-carte:hover{transform:translateX(-6px);border-color:rgba(232,170,92,.7);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.hc-carte b{display:block;font-size:1.25rem;color:var(--gold2);margin-bottom:4px}
+.hc-carte span{display:block;font-size:.92rem;color:var(--cream)}
+@media (max-width:900px){.hc-grid{grid-template-columns:1fr;gap:32px}}
+/* pastilles d'icônes des cartes domaine */
+.card-dom .pastille{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:rgba(232,170,92,.12);border:1px solid rgba(232,170,92,.5);box-shadow:0 0 18px rgba(212,137,58,.3);animation:ambiance-pastille 4s ease-in-out infinite}
+.card-dom .pastille svg{width:24px;height:24px;fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ambiance-pastille{50%{box-shadow:0 0 26px rgba(232,170,92,.55)}}
+/* poussière dorée qui monte (comme sur les pages de domaine) */
+html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(232,170,92,.9) 0 2px,transparent 3px),radial-gradient(circle,rgba(232,170,92,.7) 0 1.5px,transparent 3px),radial-gradient(circle,rgba(232,170,92,.8) 0 2px,transparent 3px);background-size:420px 520px,610px 700px,330px 450px;background-position:20px 0,200px 100px,90px 250px;opacity:.5;animation:ambiance-poussiere 40s linear infinite}
+@keyframes ambiance-poussiere{to{background-position:20px -520px,200px -600px,90px -200px}}
+@media (prefers-reduced-motion:reduce){html::after,.hero-couv h1 em,.card-dom .pastille{animation:none}}
