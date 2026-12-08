@@ -6,15 +6,17 @@ L'Rénov IA Studio forme les professionnels à l'IA à partir de leur métier, d
 
 ## Formations
 
-- [Formations par domaine d'activité](https://lrenov-ia.studio/formations): choisir son domaine, ses formations, contacter Laurence Borras
-- [Pass IA 360°](https://lrenov-ia.studio/pass-ia-360): trois journées de formation en petit groupe (6 personnes maximum), dates 2027
-- [Formation IA et bâtiment](https://lrenov-ia.studio/domaines/batiment/): artisans, maîtrise d'œuvre, aménagement, expertise
-- [Parcours FAFCEA pour artisans](https://lrenov-ia.studio/domaines/batiment/parcours-fafcea/): 40 heures en deux thèmes de 20 heures, prise en charge estimée selon la contribution
-- [Formation dans votre entreprise (bâtiment)](https://lrenov-ia.studio/domaines/batiment/formation-entreprise/): audit d'une demi-journée puis deux journées pour 2 à 4 personnes
+- [Formations par domaine d'activité](https://lrenov-ia.studio/formations): choisir son domaine, ses formats, contacter Laurence Borras
+- [Pass IA 360°](https://lrenov-ia.studio/pass-ia-360): trois journées de formation en petit groupe (six personnes maximum), dates 2027
+- [Ateliers IA en ligne](https://lrenov-ia.studio/ateliers): ateliers de 1 h 30 à 7 h, calendrier des prochaines séances
 - [Parcours certifiant CPF (RS7311)](https://lrenov-ia.studio/formation-cpf): améliorer l'efficacité de sa TPE à l'aide de l'IA
+- [Formations FAFCEA pour artisans](https://lrenov-ia.studio/formations-fafcea): parcours de 20 h et 40 h, prise en charge estimée selon la contribution
+- [Formation IA sur mesure](https://lrenov-ia.studio/formation-ia-entreprise): intra ou inter-entreprise, construite à partir de votre activité
+- [Financer sa formation](https://lrenov-ia.studio/financer-sa-formation): FAFCEA, FIF PL, AGEFICE, prises en charge estimées
 
 ## Domaines d'activité
 
+- [Bâtiment](https://lrenov-ia.studio/domaines/batiment/): artisans, maîtrise d'œuvre, aménagement, expertise
 - [Immobilier](https://lrenov-ia.studio/domaines/immobilier/): transaction, gestion locative, syndic, conciergerie
 - [Assurance et finance](https://lrenov-ia.studio/domaines/assurance-finance/): agences et courtage, mutuelles et prévoyance, experts-comptables, crédit et financement
 - [Droit et patrimoine](https://lrenov-ia.studio/domaines/droit-patrimoine/): notaires, avocats et juristes, géomètres-experts, gestion de patrimoine
@@ -22,9 +24,9 @@ L'Rénov IA Studio forme les professionnels à l'IA à partir de leur métier, d
 - [Formation](https://lrenov-ia.studio/domaines/formation/): formateurs indépendants, organismes de formation, enseignants, responsables formation
 - [Administratif et pilotage](https://lrenov-ia.studio/domaines/administratif-pilotage/): assistants de direction, gestionnaires administratifs, office managers, assistants indépendants
 
-## Agents IA et automatisation
+## Agents IA et automatisations
 
-- [Agents IA et automatisation](https://lrenov-ia.studio/agents-ia-automatisation): assistants dans Claude, ChatGPT ou Copilot, automatisations, tâches planifiées, veilles, outils de pilotage
+- [Agents IA et automatisations](https://lrenov-ia.studio/assistant): assistants dans Claude, ChatGPT ou Copilot, automatisations, tâches planifiées, veilles, outils de pilotage
 
 ## Autres pages
 
