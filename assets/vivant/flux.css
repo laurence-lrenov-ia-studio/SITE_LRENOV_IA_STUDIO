@@ -79,3 +79,9 @@ body.cadre{display:block;overflow-x:hidden;overflow-y:auto;height:auto;min-heigh
 .c2-carte .pastille{flex:none;width:42px;height:42px}
 .etroit .couv2{grid-template-columns:1fr;gap:22px}.etroit .couv2 h1.court{font-size:32px}.etroit .c2-metiers{grid-template-columns:1fr}
 .etroit .c2-hub{width:100%;height:auto;display:grid;gap:10px}.etroit .c2-liens,.etroit .c2-centre{display:none}.etroit .c2-pos{position:static;width:auto}
+.c2-metiers a.chiffre{display:block;text-decoration:none;color:inherit;cursor:pointer;height:100%}
+.c2-metiers a.chiffre b{font-size:18px;text-shadow:none;text-decoration:none}
+.c2-metiers a.chiffre span{display:block;font-size:12.5px;margin-top:2px;text-decoration:none;color:var(--creme)}
+.c2-metiers .anim{display:block}
+body.cadre.etroit{padding-top:0}
+.cadre.etroit .menusite{position:relative}
