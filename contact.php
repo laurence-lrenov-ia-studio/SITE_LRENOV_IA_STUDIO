@@ -17,21 +17,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// --- Envoi depuis la page /formations (JavaScript) : réponse JSON au lieu d'une redirection ---
-$ajax = !empty($_POST['ajax']);
-function termine($ok, $redirection, $ajax) {
-    if ($ajax) {
-        header('Content-Type: application/json; charset=UTF-8');
-        echo json_encode(array('ok' => $ok));
-    } else {
-        header("Location: " . $redirection);
-    }
-    exit;
-}
-
 // --- Anti-spam : si le champ piège est rempli, c'est un robot → on ignore ---
 if (!empty($_POST['_gotcha'])) {
-    termine(true, "contact.html?envoye=1", $ajax); // on fait comme si tout allait bien
+    header("Location: contact.html?envoye=1"); // on fait comme si tout allait bien
+    exit;
 }
 
 // --- Petite fonction de nettoyage (évite l'injection d'en-têtes) ---
@@ -47,13 +36,12 @@ $email      = nettoie($_POST['email']      ?? '');
 $telephone  = nettoie($_POST['telephone']  ?? '');
 $entreprise = nettoie($_POST['entreprise'] ?? '');
 $secteur    = nettoie($_POST['secteur']    ?? '');
-$domaine    = nettoie($_POST['domaine']    ?? '');
-$structure  = nettoie($_POST['structure']  ?? '');
 $message    = trim((string)($_POST['message'] ?? ''));
 
 // --- Validation minimale ---
 if ($nom === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $message === '') {
-    termine(false, "contact.html?erreur=1#formulaire", $ajax);
+    header("Location: contact.html?erreur=1#formulaire");
+    exit;
 }
 
 // --- Construction de l'email ---
@@ -65,9 +53,7 @@ $corps .= "Nom        : " . $nom . "\n";
 $corps .= "Email      : " . $email . "\n";
 $corps .= "Telephone  : " . ($telephone !== '' ? $telephone : '-') . "\n";
 $corps .= "Entreprise : " . ($entreprise !== '' ? $entreprise : '-') . "\n";
-$corps .= "Secteur    : " . ($secteur !== '' ? $secteur : '-') . "\n";
-$corps .= "Domaine    : " . ($domaine !== '' ? $domaine : '-') . "\n";
-$corps .= "Equipe     : " . ($structure !== '' ? $structure : '-') . "\n\n";
+$corps .= "Secteur    : " . ($secteur !== '' ? $secteur : '-') . "\n\n";
 $corps .= "Message :\n" . $message . "\n\n";
 $corps .= "----------------------------------------------\n";
 $corps .= "Recu le " . date('d/m/Y a H:i') . "\n";
@@ -79,8 +65,9 @@ $entetes .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
 // --- Envoi ---
 if (mail($destinataire, $sujet, $corps, $entetes)) {
-    termine(true, "contact.html?envoye=1#formulaire", $ajax);
+    header("Location: contact.html?envoye=1#formulaire");
 } else {
-    termine(false, "contact.html?erreur=1#formulaire", $ajax);
+    header("Location: contact.html?erreur=1#formulaire");
 }
+exit;
 ?>

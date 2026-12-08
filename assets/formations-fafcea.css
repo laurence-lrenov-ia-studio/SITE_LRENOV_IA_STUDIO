@@ -1,0 +1,47 @@
+/* Styles exclusivement dédiés à la page FAFCEA. */
+.fafcea-page .fafcea-intro{max-width:880px;font-size:.95rem;margin:0 0 18px}
+.fafcea-page .fafcea-notice{padding:18px 22px;border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:10px;background:linear-gradient(110deg,rgba(212,137,58,.1),transparent);margin:20px 0}
+.fafcea-page .fafcea-notice h2{font-size:.8rem;letter-spacing:.1em;color:var(--gold);margin:0 0 8px}
+.fafcea-page .fafcea-notice p{font-size:.9rem;margin:0}
+.fafcea-page .fafcea-notice .fafcea-condition{font-size:.8rem;margin-top:8px}
+.fafcea-page .fafcea-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0}
+.fafcea-page .fafcea-format{display:flex;flex-direction:column;gap:16px;min-width:0;padding:24px;border:1px solid var(--border);border-radius:14px;background:radial-gradient(ellipse at 100% 0,rgba(212,137,58,.09),transparent 75%),var(--panel);transition:transform .2s,border-color .2s,box-shadow .2s}
+.fafcea-page .fafcea-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.fafcea-page .fafcea-format h2{font-size:1.3rem;line-height:1.35;margin:0}
+.fafcea-page .fafcea-duration{flex:none;color:var(--gold);font-size:1.2rem;font-weight:700}
+.fafcea-page .fafcea-format p{font-size:.9rem;line-height:1.55;margin:0}
+.fafcea-page .fafcea-blocks{border-block:1px solid var(--border);padding:12px 0;font-size:.9rem}
+.fafcea-page .fafcea-blocks span{display:flex;justify-content:space-between;gap:12px}
+.fafcea-page .fafcea-blocks strong{white-space:nowrap;color:var(--cream)}
+.fafcea-page .fafcea-blocks>b{display:block;line-height:1.3;color:var(--gold)}
+.fafcea-page .fafcea-open{margin-top:auto;align-self:flex-start;min-height:44px;border:0;font:inherit;cursor:pointer}
+.fafcea-page .fafcea-classic{padding:22px 0;border-block:1px solid var(--border)}
+.fafcea-page .fafcea-classic h2{font-size:1.3rem;margin:8px 0 12px}
+.fafcea-page .fafcea-classic p{font-size:.9rem;margin:0 0 12px}
+.fafcea-page .fafcea-classic .fafcea-domains{font-size:.84rem;max-width:900px}
+.fafcea-page .fafcea-classic .cta{min-height:44px;margin-top:4px}
+.fafcea-page .fafcea-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0 0}
+.fafcea-page .fafcea-comparison>div{padding:16px 20px;border:1px solid var(--border);border-radius:10px}
+.fafcea-page .fafcea-comparison h2{font-size:.95rem;margin:0 0 8px}
+.fafcea-page .fafcea-comparison p{font-size:.85rem;margin:0}
+.fafcea-page .fafcea-modal{width:calc(100% - 48px);max-width:1040px;max-height:calc(100dvh - 48px);padding:26px;margin:auto;border:1px solid var(--border);border-radius:14px;background:var(--bg);color:var(--text);overflow:auto;overscroll-behavior:contain}
+.fafcea-page .fafcea-modal::backdrop{background:rgba(0,0,0,.75)}
+.fafcea-page .fafcea-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;position:sticky;top:-26px;z-index:2;background:var(--bg);padding:10px 0}
+.fafcea-page .fafcea-modal-head h2{font-size:1.35rem;line-height:1.4;margin:0}
+.fafcea-page .fafcea-close{flex:none;min-width:100px;min-height:48px;padding:8px 14px;color:var(--bg);border:1px solid var(--gold);background:var(--gold);border-radius:6px;cursor:pointer;font-weight:700;white-space:nowrap}
+.fafcea-page .fafcea-modal-meta{font-size:.88rem;color:var(--gold);margin:14px 0}
+.fafcea-page .two-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:.9rem}
+.fafcea-page .fafcea-module{min-width:0;padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+.fafcea-page .fafcea-module h3{font-size:1.05rem;line-height:1.4;margin:0 0 12px}
+.fafcea-page .fafcea-module h4{color:var(--cream);font-size:.9rem;margin:20px 0 8px}
+.fafcea-page .fafcea-module ul{padding-left:20px;margin:0}
+.fafcea-page .fafcea-module li{margin-bottom:6px}
+.fafcea-page .fafcea-open:focus-visible,.fafcea-page .fafcea-close:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.fafcea-page .fafcea-format:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 8px 22px rgba(212,137,58,.12)}}
+@media(max-width:740px){.fafcea-page .fafcea-grid,.fafcea-page .fafcea-comparison,.fafcea-page .two-modules{grid-template-columns:1fr;gap:12px}.fafcea-page .fafcea-format{padding:18px;gap:12px}.fafcea-page .fafcea-format h2{font-size:1.15rem}.fafcea-page .fafcea-notice{padding:14px 16px}.fafcea-page .fafcea-modal{width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:16px}.fafcea-page .fafcea-modal-head{top:-16px;gap:10px}.fafcea-page .fafcea-modal-head h2{font-size:1.05rem}.fafcea-page .fafcea-module{padding:16px}.fafcea-page .fafcea-comparison>div{padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){.fafcea-page .fafcea-format{transition:none}.fafcea-page .fafcea-format:hover{transform:none}}
+
+/* Pointeur natif dans le dialogue et sur son arrière-plan. */
+.fafcea-page .fafcea-modal,.fafcea-page .fafcea-modal *,.fafcea-page .fafcea-modal::backdrop{cursor:auto!important}
+.fafcea-page .fafcea-modal button,.fafcea-page .fafcea-modal a[href]{cursor:pointer!important}
+.fafcea-page .fafcea-close:hover{background:var(--cream);border-color:var(--cream)}

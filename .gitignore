@@ -1,0 +1,23 @@
+# Sauvegardes locales
+_backups/
+_sauvegardes/
+
+# Archives
+*.zip
+
+# Fichiers temporaires
+*.bak
+*.tmp
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+_backups/
+validation/
+_sauvegardes/
+*.zip
+
+# Dossiers de travail Claude (jamais sur GitHub ni sur Hostinger)
+_SEO_*/
+_A_DEPOSER_HOSTINGER/
