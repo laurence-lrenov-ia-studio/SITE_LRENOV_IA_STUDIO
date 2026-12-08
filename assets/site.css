@@ -159,3 +159,70 @@ a.card:hover{border-color:var(--gold);transform:translateY(-3px)}
 .next-date{margin:4px 0 16px;color:var(--cream);font-weight:600}
 .next-date span{display:block;font:600 .74rem var(--font-title);letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
 .form-err{border-left-color:#e07a5f;background:rgba(224,122,95,.12)}
+
+/* ===== Habillage animé (décembre 2026) : mêmes pages, mêmes textes, même structure ===== */
+:root{--verre:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));--lueur:0 18px 40px -18px rgba(212,137,58,.45)}
+body{background:radial-gradient(1200px 600px at 100% -10%,rgba(212,137,58,.07),transparent 60%),var(--dark)}
+.site-header{background:rgba(26,34,41,.82);backdrop-filter:blur(14px) saturate(1.2)}
+.main-nav a{position:relative;transition:color .2s,background .2s}
+.main-nav a::after{content:'';position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.main-nav a:hover::after,.main-nav a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* Haut de page : halos dorés qui dérivent doucement */
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;pointer-events:none;z-index:0;filter:blur(8px)}
+.hero::before{width:620px;height:620px;right:-180px;top:-260px;background:radial-gradient(closest-side,rgba(212,137,58,.22),rgba(212,137,58,0));animation:derive-a 16s ease-in-out infinite alternate}
+.hero::after{width:520px;height:520px;left:-200px;bottom:-300px;background:radial-gradient(closest-side,rgba(232,170,92,.13),rgba(232,170,92,0));animation:derive-b 20s ease-in-out infinite alternate}
+.hero>.wrap{position:relative;z-index:1}
+@keyframes derive-a{to{transform:translate(-70px,50px) scale(1.12)}}
+@keyframes derive-b{to{transform:translate(90px,-40px) scale(1.1)}}
+h1 em,h2 em{background:linear-gradient(100deg,var(--gold) 20%,var(--gold2) 60%,var(--gold) 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:reflet 7s ease-in-out infinite alternate}
+@keyframes reflet{to{background-position:100% 0}}
+.kicker{display:inline-flex;align-items:center;gap:12px}
+.kicker::before{content:'';width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.section-head h2{position:relative}
+
+/* Boutons */
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,background .2s,color .2s}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 10px 24px -12px rgba(212,137,58,.7)}
+.btn-gold:hover{background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 16px 30px -12px rgba(212,137,58,.85)}
+.btn-gold::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%)}
+.btn-gold:hover::after{transform:translateX(120%);transition:transform .7s}
+.btn-line:hover{box-shadow:0 12px 26px -14px rgba(212,137,58,.8)}
+
+/* Cartes en verre */
+.card,.step,.faq details{background:var(--verre),var(--dark2);backdrop-filter:blur(6px)}
+.section.alt .card{background:var(--verre),var(--dark)}
+.card{position:relative;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:'';position:absolute;left:24px;right:24px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55;transition:opacity .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--border2);box-shadow:var(--lueur)}
+.card:hover::before{opacity:1}
+a.card:hover{box-shadow:var(--lueur)}
+.card-tag{display:inline-flex;align-items:center;gap:8px}
+.card-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 2px rgba(232,170,92,.55)}
+.facts li{background:rgba(212,137,58,.07);transition:background .2s,transform .2s}
+.facts li:hover{background:rgba(212,137,58,.16);transform:translateY(-1px)}
+.step{transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-3px);box-shadow:var(--lueur)}
+.step::before{box-shadow:0 0 0 6px rgba(212,137,58,.14),0 0 22px rgba(212,137,58,.45)}
+.note{background:linear-gradient(90deg,rgba(212,137,58,.16),rgba(212,137,58,.04))}
+.person img{box-shadow:0 0 0 8px rgba(212,137,58,.1),0 0 44px rgba(212,137,58,.35);animation:souffle 6s ease-in-out infinite alternate}
+@keyframes souffle{to{box-shadow:0 0 0 14px rgba(212,137,58,.06),0 0 64px rgba(212,137,58,.5)}}
+.cal-item{transition:background .2s,padding .2s}
+.cal-item:hover{background:rgba(212,137,58,.06);padding-left:10px;padding-right:10px;border-radius:10px}
+.faq details{border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:12px;transition:border-color .25s,box-shadow .25s}
+.faq details:hover,.faq details[open]{border-color:var(--border2);box-shadow:var(--lueur)}
+.faq summary::after{transition:transform .3s}
+.cta-band{position:relative;overflow:hidden;background:radial-gradient(700px 260px at 50% 0%,rgba(212,137,58,.18),transparent 70%),linear-gradient(180deg,var(--dark2),var(--dark))}
+.site-footer{position:relative}
+.site-footer::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent);opacity:.7}
+
+/* Apparition douce au défilement (navigateurs récents ; ailleurs, la page reste affichée normalement) */
+@supports (animation-timeline:view()){
+  .section-head,.card,.step,.person,.faq details,.cal-month,.cta-band .wrap{animation:apparait linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+  @keyframes apparait{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero::after,h1 em,h2 em,.person img{animation:none!important}
+  .section-head,.card,.step,.person,.faq details,.cal-month,.cta-band .wrap{animation:none!important}
+}
