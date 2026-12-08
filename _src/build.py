@@ -329,6 +329,7 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u, p in urls: sm += f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>{p}</priority></url>\n'
     (OUT / 'sitemap.xml').write_text(sm + '</urlset>\n', encoding='utf-8')
+    shutil.copy(SRC / 'llms.txt', OUT / 'llms.txt')
     if MODE == 'preview':  # le site provisoire ne doit jamais être indexé
         (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
         (OUT / '_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n', encoding='utf-8')
