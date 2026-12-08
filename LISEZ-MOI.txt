@@ -1,0 +1,3 @@
+Aperçu du site L'Rénov IA Studio (provisoire).
+Ouvrir le fichier index.html par double-clic (dans Chrome).
+Le formulaire de contact et les redirections ne fonctionnent qu'une fois le site sur Hostinger.

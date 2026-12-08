@@ -1,6 +1,6 @@
-@font-face{font-family:'LRM';font-weight:400;font-display:swap;src:url(/assets/vivant/fonts/lrm-400.woff2) format('woff2')}
-@font-face{font-family:'LRM';font-weight:600;font-display:swap;src:url(/assets/vivant/fonts/lrm-600.woff2) format('woff2')}
-@font-face{font-family:'LRM';font-weight:700;font-display:swap;src:url(/assets/vivant/fonts/lrm-700.woff2) format('woff2')}
+@font-face{font-family:'LRM';font-weight:400;font-display:swap;src:url(fonts/lrm-400.woff2) format('woff2')}
+@font-face{font-family:'LRM';font-weight:600;font-display:swap;src:url(fonts/lrm-600.woff2) format('woff2')}
+@font-face{font-family:'LRM';font-weight:700;font-display:swap;src:url(fonts/lrm-700.woff2) format('woff2')}
 
 :root{--fond:#1a2229;--fond2:#222b32;--or:#d4893a;--or2:#e8aa5c;--creme:#f2ead8;--blanc:#faf8f4;--trait:rgba(34,43,50,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
