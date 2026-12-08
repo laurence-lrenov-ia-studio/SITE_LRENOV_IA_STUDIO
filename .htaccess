@@ -58,6 +58,9 @@ ServerSignature Off
   RewriteRule ^formations-services-entreprises(\.html)?/?$ /ateliers#cmd [R=301,NE,L]
   RewriteRule ^formations-enter(\.html)?/?$ /ateliers#enter [R=301,NE,L]
 
+  # Espace Formations par domaines : le dossier /domaines/ n'a pas de page propre
+  RewriteRule ^domaines/?$ /formations [R=301,L]
+
   # Anciennes fiches
   RewriteRule ^fiche-.*\.html$              /formations [R=301,L]
 
