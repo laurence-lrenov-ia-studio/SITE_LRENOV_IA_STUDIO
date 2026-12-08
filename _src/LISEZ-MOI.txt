@@ -1,19 +1,23 @@
 SITE L'RÉNOV IA STUDIO — MODE D'EMPLOI DU GÉNÉRATEUR
 =====================================================
-Un seul modèle (en-tête, menu, pied de page, style) pour toutes les pages.
+Un seul modèle (en-tête, menu, pied de page, animations) pour toutes les pages.
 
 Où modifier quoi :
-- Textes d'une page ............ _src/pages/<page>.html
-- Menu, e-mail, téléphone ...... _src/site.json
+- Textes des pages du site ..... _src/vivant/pagesorig.py  (accueil, assistant, ateliers, financer,
+                                 formation sur mesure, CPF, FAFCEA, à propos, contact, onglet Formats)
+- Espace Formations ............ _src/vivant/espace.py et _src/vivant/content/*.json (un fichier par domaine)
+- Menu, pied de page ........... _src/vivant/vivant.py (MENU_SITE) et _src/build.py (footer)
+- E-mail, téléphone ............ _src/site.json
 - Dates des ateliers et du Pass  _src/sessions.json
-- Couleurs et mise en forme .... _src/assets/site.css
+- Couleurs et mise en forme .... _src/vivant/assets/*.css
+- Images de partage (1200x630) . python3 _src/vivant/apercus.py (à relancer si un titre change)
 
 Générer :
-- Aperçu local (non publié) :  python3 _src/build.py preview
-    -> dossier _NOUVEAU_SITE/ à ouvrir dans Chrome (index.html)
-- Version en ligne :           python3 _src/build.py prod
-    -> écrit les pages à la racine du dépôt, prêtes pour Hostinger
-       (les encadrés « À valider » sont retirés automatiquement)
+- Aperçu (non publié, noindex) :  python3 _src/build.py preview   -> _NOUVEAU_SITE/
+- Aperçu GitHub Pages / local :   python3 _src/localiser.py       -> _APERCU_LOCAL/ (liens relatifs)
+- Dossier à glisser sur Hostinger : python3 _src/build.py hostinger -> _A_DEPOSER_HOSTINGER/
+- Racine du dépôt (prod) :        python3 _src/build.py prod
 
-Redirections des anciennes pages : _src/redirections-proposees.htaccess.txt
-(à intégrer dans .htaccess au moment de la mise en ligne, pas avant).
+Les pages Radar IA, mentions légales, CGV, confidentialité, Panorama et 404 gardent leur mise en page
+d'origine ; le générateur y ajoute seulement l'en-tête et le pied de page communs.
+Les redirections sont dans .htaccess (seule ajoutée : /domaines/ vers /formations).

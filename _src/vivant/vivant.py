@@ -38,7 +38,7 @@ LIENS_SVG = (
 
 MENU_SITE = [
     ("Accueil", "/"), ("Formations", "/formations"),
-    ("Agents IA et automatisation", "/agents-ia-automatisation"),
+    ("Agents IA & automatisations", "/assistant"),
     ("Radar IA", "/radar-ia"), ("À propos", "/a-propos"), ("Contact", "/contact"),
 ]
 MENU_LEGAL = [("Mentions légales", "/mentions-legales"), ("CGV", "/cgv"), ("Confidentialité", "/confidentialite")]

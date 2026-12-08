@@ -36,8 +36,8 @@ def main():
     dest = os.path.join(HERE, "assets", "apercus")
     os.makedirs(dest, exist_ok=True)
     items = [("formations", "L'IA au service", "de votre métier.", "Formation IA par domaine d'activité"),
-             ("accueil", "L'IA au service", "de votre activité.", "Formation IA et agents IA pour TPE et indépendants"),
-             ("agents-ia-automatisation", "Agents IA et", "automatisation.", "Des outils qui travaillent pendant que vous travaillez")]
+             ("accueil", "Formation IA, agents", "et automatisations.", "Pour les TPE et les indépendants"),
+             ("assistant", "Agents IA et", "automatisations.", "Sur mesure pour les TPE et les indépendants")]
     for s in espace.ORDRE:
         d = json.load(open(os.path.join(HERE, "content", s + ".json"), encoding="utf-8"))
         items.append((s, d["h1a"], d["h1b"], d["soustitre"]))

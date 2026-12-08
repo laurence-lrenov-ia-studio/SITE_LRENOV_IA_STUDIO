@@ -87,7 +87,8 @@ def page_index(domaines):
             '<h2 class="idx-h1">Choisissez <span>votre domaine.</span></h2>'
             '<p class="chapo">Dans chaque domaine : ce qu\'on peut faire dans votre quotidien, les outils, la formation.</p>'
             f'<div class="idx-grille">{cartes}</div></section>')
-    return accueil + domaines_page + vue_contact(domaines)
+    import pagesorig
+    return accueil + domaines_page + pagesorig.p_formats() + vue_contact(domaines)
 
 SCRIPT = """<script>(function(){function a(){var e=document.documentElement.clientWidth<820;document.body.classList.toggle('etroit',e);
 document.documentElement.style.setProperty('--s',e?1:Math.min(window.innerWidth/1280,window.innerHeight/720))}
@@ -150,6 +151,7 @@ def page_formations(domaines, mode):
              '<a class="site" id="retour-acc" href="#" data-aller="accueil" hidden>← Accueil</a>'
              '<nav role="tablist"><button role="tab" data-p="accueil" aria-selected="true">Accueil</button>'
              '<button role="tab" data-p="formations" aria-selected="false">Domaines</button>'
+             '<button role="tab" data-p="formats" aria-selected="false">Formats</button>'
              '<button role="tab" data-p="contact" aria-selected="false">Contact</button></nav>'
              '<a class="site" href="/">Voir le site</a></div>')
     return ('<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
@@ -205,7 +207,7 @@ def generer(out, mode="preview", ctx=None):
         f"@font-face{{font-family:'LRM';font-weight:{w};font-display:swap;src:url(/assets/vivant/fonts/lrm-{w}.woff2) format('woff2')}}\n"
         for w in (400, 600, 700))
     css = (faces + lire(os.path.join(HERE, "assets", "vivant.css")) + "\n" + lire(os.path.join(HERE, "assets", "espace.css"))
-           + "\n" + lire(os.path.join(HERE, "assets", "pagessite.css")))
+           + "\n" + lire(os.path.join(HERE, "assets", "pagessite.css")) + "\n" + lire(os.path.join(HERE, "assets", "pagesorig.css")))
     dest = os.path.join(out, "assets", "vivant")
     ecrire(os.path.join(dest, "vivant.css"), css)
     shutil.rmtree(os.path.join(dest, "fonts"), ignore_errors=True)
@@ -224,8 +226,8 @@ def generer(out, mode="preview", ctx=None):
     if ctx is not None:
         import pagessite
         pages_site = pagessite.generer_pages(out, mode, domaines, ctx)
-    return pages_site + [f'/domaines/{d["slug"]}/' for d in domaines] + ["/formations", "/pass-ia-360",
-            "/domaines/batiment/parcours-fafcea/", "/domaines/batiment/formation-entreprise/"]
+    return (pages_site + [(f'/domaines/{d["slug"]}/', "0.8") for d in domaines] + [("/formations", "0.9"), ("/pass-ia-360", "0.8"),
+            ("/domaines/batiment/parcours-fafcea/", "0.7"), ("/domaines/batiment/formation-entreprise/", "0.7")])
 
 
 if __name__ == "__main__":
