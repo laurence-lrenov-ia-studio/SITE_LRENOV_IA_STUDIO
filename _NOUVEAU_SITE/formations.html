@@ -20,7 +20,7 @@ document.querySelectorAll('.page').forEach(function(p){p.hidden=p.id!==id});wind
 if(maj!==false){try{history.pushState(null,'',id==='accueil'?location.pathname+location.search:'#'+id)}catch(e){}}}
 document.addEventListener('click',function(ev){var t=ev.target.closest('[data-p],[data-aller]');if(!t)return;ev.preventDefault();aller(t.dataset.p||t.dataset.aller)});
 window.addEventListener('resize',a);a();
-function depuisHash(){var h=location.hash.replace('#','');aller(h==='formations'||h==='domaines'?'formations':h==='contact'?'contact':'accueil',false)}
+function depuisHash(){var h=location.hash.replace('#','');if(h==='domaines')h='formations';var ok=h&&document.querySelector('nav [data-p="'+h+'"]');aller(ok?h:document.querySelector('nav [data-p]').dataset.p,false)}
 window.addEventListener('hashchange',depuisHash);window.addEventListener('popstate',depuisHash);depuisHash();
 var F=document.getElementById('form-contact');
 if(F)F.addEventListener('submit',function(ev){ev.preventDefault();

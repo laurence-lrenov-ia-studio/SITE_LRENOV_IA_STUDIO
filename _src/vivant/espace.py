@@ -32,7 +32,7 @@ def lire(chemin):
         return fh.read()
 
 
-def page_index(domaines):
+def cartes_domaines(domaines):
     cartes = ""
     for n, d in enumerate(domaines):
         lis = "".join(f"<li>{B.e(m['label'])}</li>" for m in d["metiers"])
@@ -42,20 +42,12 @@ def page_index(domaines):
     cartes += (f'<div class="anim" style="--i:8;display:flex"><div class="verre dore idx-carte idx-cta" style="flex:1">'
                '<h3>Votre domaine n\'est pas là ?</h3><p>Chaque formation se construit sur votre activité et vos propres situations de travail.</p>'
                f'<a class="bouton" href="{B.CALENDLY}" target="_blank" rel="noopener">Réserver 30 minutes</a></div></div>')
-    accueil = ('<section class="page" id="accueil"><div class="accc">'
-               '<h1 class="kick anim" style="--i:0">L\'IA au service de votre métier</h1>'
-               '<p class="titre">Vos concurrents ne travaillent pas forcément mieux que vous.<span>Ils commencent à travailler autrement.</span></p>'
-               '<p class="acc-sous">L\'IA, c\'est le supermarché du « waouh » <span class="wow" aria-hidden="true">👀</span><br>Tout donne envie, peu de choses vous serviront vraiment.</p>'
-               '<p class="acc-q">On commence par quoi ?</p>'
-               '<button type="button" class="bouton acc-go" data-aller="formations">Choisir mon domaine →</button>'
-               '<p class="acc-note">N\'attendez pas d\'avoir du retard pour commencer à avancer.</p></div>'
-               '<div class="acc-cit"><span>« Je ne vous apprends pas l\'IA. Je la mets au travail dans votre métier. » — Laurence Borras</span><span>Blanquefort, Gironde</span></div></section>')
-    domaines_page = ('<section class="page" id="formations" hidden><div class="sur">Vos domaines d\'activité</div>'
-            '<h2 class="idx-h1">Choisissez <span>votre domaine.</span></h2>'
-            '<p class="chapo">Dans chaque domaine : ce qu\'on peut faire dans votre quotidien, les outils, la formation.</p>'
-            f'<div class="idx-grille">{cartes}</div></section>')
+    return cartes
+
+
+def vue_contact(domaines):
     opts = "".join(f'<option>{B.e(d["domaine"])}</option>' for d in domaines)
-    contact = ('<section class="page" id="contact" hidden><div class="sur">Contact</div>'
+    return ('<section class="page" id="contact" hidden><div class="sur">Contact</div>'
         '<h2 class="idx-h1">Parlons de <span>votre activité.</span></h2>'
         '<p class="chapo">Dites-moi votre domaine et votre besoin : on regarde ensemble la formule qui vous correspond.</p>'
         '<div class="ct"><div class="verre dore ct-info"><h3>Laurence Borras</h3><div class="role">Consultante et formatrice IA</div>'
@@ -73,7 +65,23 @@ def page_index(domaines):
         '<label class="full accord"><input type="checkbox" name="consent" required><span>J\'accepte que ces informations servent à me répondre. <a href="/confidentialite" target="_blank" rel="noopener">Politique de confidentialité</a></span></label>'
         '<div class="full envoi"><button type="submit" class="bouton">Envoyer le message</button></div>'
         '<div class="ct-retour" id="ct-retour" hidden></div></form></div></section>')
-    return accueil + domaines_page + contact
+
+
+def page_index(domaines):
+    cartes = cartes_domaines(domaines)
+    accueil = ('<section class="page" id="accueil"><div class="accc">'
+               '<h1 class="kick anim" style="--i:0">L\'IA au service de votre métier</h1>'
+               '<p class="titre">Vos concurrents ne travaillent pas forcément mieux que vous.<span>Ils commencent à travailler autrement.</span></p>'
+               '<p class="acc-sous">L\'IA, c\'est le supermarché du « waouh » <span class="wow" aria-hidden="true">👀</span><br>Tout donne envie, peu de choses vous serviront vraiment.</p>'
+               '<p class="acc-q">On commence par quoi ?</p>'
+               '<button type="button" class="bouton acc-go" data-aller="formations">Choisir mon domaine →</button>'
+               '<p class="acc-note">N\'attendez pas d\'avoir du retard pour commencer à avancer.</p></div>'
+               '<div class="acc-cit"><span>« Je ne vous apprends pas l\'IA. Je la mets au travail dans votre métier. » — Laurence Borras</span><span>Blanquefort, Gironde</span></div></section>')
+    domaines_page = ('<section class="page" id="formations" hidden><div class="sur">Vos domaines d\'activité</div>'
+            '<h2 class="idx-h1">Choisissez <span>votre domaine.</span></h2>'
+            '<p class="chapo">Dans chaque domaine : ce qu\'on peut faire dans votre quotidien, les outils, la formation.</p>'
+            f'<div class="idx-grille">{cartes}</div></section>')
+    return accueil + domaines_page + vue_contact(domaines)
 
 SCRIPT = """<script>(function(){function a(){var e=document.documentElement.clientWidth<820;document.body.classList.toggle('etroit',e);
 document.documentElement.style.setProperty('--s',e?1:Math.min(window.innerWidth/1280,window.innerHeight/720))}
@@ -82,7 +90,7 @@ document.querySelectorAll('.page').forEach(function(p){p.hidden=p.id!==id});wind
 if(maj!==false){try{history.pushState(null,'',id==='accueil'?location.pathname+location.search:'#'+id)}catch(e){}}}
 document.addEventListener('click',function(ev){var t=ev.target.closest('[data-p],[data-aller]');if(!t)return;ev.preventDefault();aller(t.dataset.p||t.dataset.aller)});
 window.addEventListener('resize',a);a();
-function depuisHash(){var h=location.hash.replace('#','');aller(h==='formations'||h==='domaines'?'formations':h==='contact'?'contact':'accueil',false)}
+function depuisHash(){var h=location.hash.replace('#','');if(h==='domaines')h='formations';var ok=h&&document.querySelector('nav [data-p="'+h+'"]');aller(ok?h:document.querySelector('nav [data-p]').dataset.p,false)}
 window.addEventListener('hashchange',depuisHash);window.addEventListener('popstate',depuisHash);depuisHash();
 var F=document.getElementById('form-contact');
 if(F)F.addEventListener('submit',function(ev){ev.preventDefault();
@@ -174,14 +182,15 @@ def ecrire(chemin, contenu):
         fh.write(contenu)
 
 
-def generer(out, mode="preview"):
+def generer(out, mode="preview", ctx=None):
     out = str(out)
     domaines = [json.load(open(os.path.join(HERE, "content", s + ".json"), encoding="utf-8")) for s in ORDRE]
     # feuille de style unique : polices + styles communs + styles de l'espace
     faces = "".join(
         f"@font-face{{font-family:'LRM';font-weight:{w};font-display:swap;src:url(/assets/vivant/fonts/lrm-{w}.woff2) format('woff2')}}\n"
         for w in (400, 600, 700))
-    css = faces + lire(os.path.join(HERE, "assets", "vivant.css")) + "\n" + lire(os.path.join(HERE, "assets", "espace.css"))
+    css = (faces + lire(os.path.join(HERE, "assets", "vivant.css")) + "\n" + lire(os.path.join(HERE, "assets", "espace.css"))
+           + "\n" + lire(os.path.join(HERE, "assets", "pagessite.css")))
     dest = os.path.join(out, "assets", "vivant")
     ecrire(os.path.join(dest, "vivant.css"), css)
     shutil.rmtree(os.path.join(dest, "fonts"), ignore_errors=True)
@@ -196,7 +205,11 @@ def generer(out, mode="preview"):
         ecrire(os.path.join(out, "domaines", d["slug"], "index.html"), B.build(d, mode))
     for src, cfg in PAGES_RESSOURCES.items():
         ecrire(os.path.join(out, cfg["sortie"]), page_ressource(src, cfg, mode))
-    return [f'/domaines/{d["slug"]}/' for d in domaines] + ["/formations", "/pass-ia-360",
+    pages_site = []
+    if ctx is not None:
+        import pagessite
+        pages_site = pagessite.generer_pages(out, mode, domaines, ctx)
+    return pages_site + [f'/domaines/{d["slug"]}/' for d in domaines] + ["/formations", "/pass-ia-360",
             "/domaines/batiment/parcours-fafcea/", "/domaines/batiment/formation-entreprise/"]
 
 

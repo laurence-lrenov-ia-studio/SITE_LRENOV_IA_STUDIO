@@ -149,11 +149,11 @@ def footer():
     <div><a class="logo" href="{url('index')}">L'Rénov <span>IA Studio</span></a>
       <p style="margin-top:12px">Formation IA, agents IA et automatisations pour les TPE et les indépendants. Blanquefort, Bordeaux, Gironde et à distance.</p></div>
     <div><h4>Formations</h4><ul>
-      <li><a href="{url('ateliers')}">Ateliers en ligne</a></li><li><a href="{url('formations#pass')}">Pass IA 360° et journées</a></li>
-      <li><a href="{url('formation-cpf')}">Parcours certifiant CPF</a></li><li><a href="{url('formations-fafcea')}">Parcours individualisé FAFCEA</a></li>
-      <li><a href="{url('formation-ia-entreprise')}">Formation sur mesure</a></li><li><a href="{url('financer-sa-formation')}">Financer sa formation</a></li></ul></div>
+      <li><a href="{url('formations')}">Formations par domaine d'activité</a></li><li><a href="{url('pass-ia-360')}">Pass IA 360°</a></li>
+      <li><a href="{url('formation-cpf')}">Parcours certifiant CPF</a></li><li><a href="{url('domaines/batiment/parcours-fafcea/')}">Parcours FAFCEA (bâtiment)</a></li>
+      <li><a href="{url('domaines/batiment/')}">IA au service du bâtiment</a></li></ul></div>
     <div><h4>Le studio</h4><ul>
-      <li><a href="{url('assistant')}">Agents IA & automatisations</a></li><li><a href="{url('radar-ia')}">Radar IA</a></li>
+      <li><a href="{url('agents-ia-automatisation')}">Agents IA et automatisation</a></li><li><a href="{url('radar-ia')}">Radar IA</a></li>
       <li><a href="{url('panorama-ia/')}">Panorama des IA</a></li><li><a href="{url('a-propos')}">À propos</a></li></ul></div>
     <div><h4>Contact</h4><ul>
       <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li><li><a href="tel:{SITE['phone_intl']}">{SITE['phone']}</a></li>
@@ -299,6 +299,8 @@ def patch_legacy(root):
     return done
 
 def main():
+    if MODE == 'preview':
+        shutil.rmtree(OUT, ignore_errors=True)  # l'aperçu est reconstruit en entier à chaque fois
     OUT.mkdir(exist_ok=True)
     pages = []
     for f in sorted((SRC / 'pages').glob('*.html')):
@@ -315,7 +317,8 @@ def main():
         print('Pages conservées mises à jour :', ', '.join(patch_legacy(ROOT)))
     if MODE == 'preview':  # site provisoire complet : mêmes fichiers qu'en production, rangés de la même façon
         copier_commun()
-    vivant = espace.generer(OUT, MODE)  # /formations, /domaines/..., /pass-ia-360
+    ctx = {'today': TODAY, 'pass_sessions': SESS['pass']['sessions'], 'ateliers': SESS['ateliers'], 'billetweb': SESS['billetweb_general']}
+    vivant = espace.generer(OUT, MODE, ctx)  # /, /agents-ia-automatisation, /formations, /domaines/..., /pass-ia-360
     if MODE == 'prod':
         print('Pages conservées mises à jour :', ', '.join(patch_legacy(ROOT)))
     else:
