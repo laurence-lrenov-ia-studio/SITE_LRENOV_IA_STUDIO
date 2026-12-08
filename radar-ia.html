@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar IA — L'Rénov IA Studio</title>
+<meta name="description" content="Une nouveauté IA à la fois : ce qu'elle change concrètement dans votre entreprise, ce qu'il faut tester et ce qui peut attendre. Un article par semaine maximum.">
+<link rel="canonical" href="https://lrenov-ia.studio/radar-ia">
+<meta property="og:title" content="Radar IA | L'Rénov IA Studio">
+<meta property="og:description" content="Une nouveauté IA à la fois : ce qu'elle change concrètement dans votre entreprise, ce qu'il faut tester et ce qui peut attendre. Un article par semaine maximum.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lrenov-ia.studio/radar-ia">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #222b32;
+  --dark2: #1a2229;
+  --dark3: #2d3940;
+  --dark4: #243038;
+  --gold: #d4893a;
+  --gold2: #e8aa5c;
+  --cream: #f2ead8;
+  --white: #faf8f4;
+  --border: rgba(212,137,58,.16);
+  --border2: rgba(212,137,58,.32);
+  --border-soft: rgba(242,234,216,.06);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: var(--white); min-height: 100vh; }
+
+/* ── HERO ── */
+.hero {
+  padding: 96px 24px 56px;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: center;
+}
+@media(max-width:768px){ .hero { grid-template-columns:1fr; } .widget-radar { display:none; } }
+.hero-left {}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+}
+.hero-eyebrow::before { content:''; display:block; width:28px; height:2px; background:var(--gold); }
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800; line-height: 1.1; color: var(--white); margin-bottom: 16px;
+}
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero-sub { font-size: 1rem; color: rgba(242,234,216,.55); max-width: 480px; line-height: 1.6; margin-bottom: 24px; }
+.badge-update {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(212,137,58,.12); border: 1px solid rgba(212,137,58,.3);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: .72rem; font-weight: 600; color: var(--gold2); letter-spacing: .04em;
+}
+.badge-update::before {
+  content:''; width:6px; height:6px; border-radius:50%; background:var(--gold);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ── RADAR VISUEL ── */
+.widget-radar {
+  background: var(--dark2);
+  border: 1px solid rgba(212,137,58,.15);
+  border-radius: 20px;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 320px;
+  justify-content: flex-end;
+}
+/* Canvas sonar dans le widget */
+.wp-canvas-wrap {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 100%;
+  z-index: 0;
+}
+#wpCanvas {
+  width: 100%; height: 100%;
+  display: block;
+  opacity: .9;
+  position: absolute; top:0; left:0;
+}
+/* ── FILTRES ── */
+.filters-wrap { max-width: 1100px; margin: 0 auto 40px; padding: 0 24px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-btn {
+  border: 1.5px solid rgba(212,137,58,.25); background: transparent;
+  color: rgba(242,234,216,.6); border-radius: 24px; padding: 7px 18px;
+  font-size: .78rem; font-weight: 500; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all .2s;
+}
+.filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+.filter-btn.active { background: var(--gold); border-color: var(--gold); color: var(--dark); font-weight: 700; }
+
+/* ── GRILLE ── */
+.grid-wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+
+/* ── CARD ── */
+.card {
+  background: var(--dark3); border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(212,137,58,.1); cursor: pointer;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  display: flex; flex-direction: column;
+}
+.card:hover { transform: translateY(-4px); border-color: rgba(212,137,58,.35); box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+.card-img { position: relative; height: 200px; overflow: hidden; background: var(--dark2); }
+.card-img img { width:100%; height:100%; object-fit:cover; transition: transform .4s; display:block; }
+.card:hover .card-img img { transform: scale(1.04); }
+.card-img-overlay { position:absolute; inset:0; background: linear-gradient(180deg, transparent 40%, rgba(34,43,50,.9) 100%); }
+.card-badge {
+  position:absolute; top:14px; left:14px;
+  background: var(--dark); border: 1px solid rgba(212,137,58,.4);
+  color: var(--gold); font-size:.65rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; padding:4px 10px; border-radius:12px;
+}
+/* Écusson "Nouveau" clignotant — articles récents */
+.card-new {
+  position:absolute; top:14px; right:14px; z-index:3;
+  background: var(--gold); color: var(--dark);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.6rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  padding:4px 10px; border-radius:12px;
+  box-shadow:0 0 0 0 rgba(212,137,58,.6);
+  animation: newPulse 1.8s ease-out infinite;
+}
+@keyframes newPulse {
+  0%   { box-shadow:0 0 0 0 rgba(212,137,58,.55); opacity:1; }
+  70%  { box-shadow:0 0 0 9px rgba(212,137,58,0); opacity:.85; }
+  100% { box-shadow:0 0 0 0 rgba(212,137,58,0); opacity:1; }
+}
+@media (prefers-reduced-motion: reduce){ .card-new{ animation:none } }
+.card-body { padding: 20px 22px 22px; flex:1; display:flex; flex-direction:column; }
+.card-date { font-size:.7rem; color:rgba(242,234,216,.35); font-weight:500; margin-bottom:8px; letter-spacing:.04em; }
+.card-title { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.02rem; font-weight:700; line-height:1.35; color:var(--white); margin-bottom:10px; }
+.card-excerpt { font-size:.82rem; color:rgba(242,234,216,.5); line-height:1.55; flex:1; }
+.card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:16px; padding-top:14px; border-top:1px solid rgba(242,234,216,.07); }
+.card-read { font-size:.75rem; font-weight:600; color:var(--gold); display:flex; align-items:center; gap:5px; }
+.card-read svg { transition: transform .2s; }
+.card:hover .card-read svg { transform: translateX(3px); }
+.card-verdict-preview { font-size:.68rem; color:rgba(242,234,216,.3); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(15,20,24,.88);
+  backdrop-filter:blur(8px); z-index:1100;
+  display:flex; align-items:flex-start; justify-content:center;
+  padding:40px 20px; overflow-y:auto;
+  opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.modal-overlay.open { opacity:1; pointer-events:all; }
+.modal {
+  background: var(--dark3); border:1px solid rgba(212,137,58,.2);
+  border-radius:20px; max-width:720px; width:100%; overflow:hidden;
+  transform:translateY(24px); transition:transform .35s; position:relative;
+}
+.modal-overlay.open .modal { transform:translateY(0); }
+.modal-img { height:260px; overflow:hidden; position:relative; }
+.modal-img img { width:100%; height:100%; object-fit:cover; }
+.modal-img-overlay { position:absolute; inset:0; background:linear-gradient(180deg,transparent 30%,rgba(45,57,64,.95) 100%); }
+.modal-close {
+  position:absolute; top:16px; right:16px;
+  background:rgba(34,43,50,.8); border:1px solid rgba(212,137,58,.3);
+  color:var(--cream); width:36px; height:36px; border-radius:50%;
+  font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  z-index:10; transition:background .2s;
+}
+.modal-close:hover { background:rgba(212,137,58,.2); }
+.modal-content { padding:28px 32px 32px; }
+@media(max-width:600px){ .modal-content{padding:20px 18px 24px;} }
+.modal-cat {
+  display:inline-block; font-size:.65rem; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--gold); border:1px solid rgba(212,137,58,.3);
+  border-radius:10px; padding:3px 10px; margin-bottom:14px;
+}
+.modal-title { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.45rem; font-weight:800; line-height:1.25; color:var(--white); margin-bottom:20px; }
+.modal-body { font-size:.92rem; color:rgba(242,234,216,.72); line-height:1.72; }
+.modal-body p { margin-bottom:16px; }
+
+/* Blocs structurés dans l'article */
+.bloc-avantage {
+  background: rgba(52,168,83,.08); border-left:3px solid #34a853;
+  border-radius:0 10px 10px 0; padding:14px 18px; margin:20px 0;
+  font-size:.88rem; color:rgba(242,234,216,.8); line-height:1.55;
+}
+.bloc-avantage .bloc-label { font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#34a853; margin-bottom:6px; }
+.bloc-contrainte {
+  background: rgba(251,140,0,.08); border-left:3px solid #fb8c00;
+  border-radius:0 10px 10px 0; padding:14px 18px; margin:20px 0;
+  font-size:.88rem; color:rgba(242,234,216,.8); line-height:1.55;
+}
+.bloc-contrainte .bloc-label { font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#fb8c00; margin-bottom:6px; }
+.bloc-roi {
+  background: rgba(212,137,58,.1); border-left:3px solid var(--gold);
+  border-radius:0 10px 10px 0; padding:14px 18px; margin:20px 0;
+  font-size:.88rem; color:var(--cream); line-height:1.55;
+}
+.bloc-roi .bloc-label { font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); margin-bottom:6px; }
+.bloc-verdict {
+  background: var(--dark2); border:1px solid rgba(212,137,58,.2);
+  border-radius:10px; padding:16px 20px; margin:24px 0 0;
+  font-size:.9rem; color:var(--cream); line-height:1.55;
+}
+.bloc-verdict strong { color:var(--gold); }
+
+  /* ===== NAVIGATION — alignée sur les pages refondues ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    background:rgba(26,34,41,.78);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border-bottom:1px solid var(--border-soft);
+    transition:all .3s ease;
+  }
+  nav.scrolled{
+    background:rgba(26,34,41,.95);
+    border-bottom-color:var(--border);
+  }
+  .nav-wrap{
+    max-width:1320px;margin:0 auto;padding:0 2.4rem;height:78px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-logo{display:flex;align-items:center;gap:.85rem;text-decoration:none}
+  .nav-logo img{height:46px;width:46px;object-fit:contain;border-radius:6px;transition:transform .4s}
+  .nav-logo:hover img{transform:rotate(8deg) scale(1.05)}
+  .nav-logo-text{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:600;font-size:.98rem;color:var(--cream);
+    line-height:1.2;letter-spacing:-.01em;white-space:nowrap;
+  }
+  .nav-logo-text span{color:var(--gold)}
+
+  .nav-links{display:flex;gap:.4rem;list-style:none;align-items:center}
+  .nav-links > li{position:relative}
+  .nav-links a{
+    color:rgba(242,234,216,.55);
+    text-decoration:none;
+    font-size:.74rem;font-weight:500;letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:.6rem 1rem;
+    border-radius:4px;
+    transition:all .25s;
+    display:inline-flex;align-items:center;gap:.35rem;
+    position:relative;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-links a.active::after{
+    content:"";position:absolute;
+    bottom:.15rem;left:1rem;right:1rem;height:1px;
+    background:var(--gold);
+  }
+  .nav-links .has-mega::after{content:"";display:inline-block;width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);margin-left:.2rem;opacity:.6}
+  .nav-links li.has-mega-li::after{
+    content:"";position:absolute;
+    top:100%;left:50%;transform:translateX(-50%);
+    width:160px;height:18px;background:transparent;z-index:201;
+  }
+  /* MÉGA-MENU */
+  .mega{
+    position:absolute;top:calc(100% + 12px);left:50%;
+    transform:translateX(-50%) translateY(-12px);
+    background:rgba(34,43,50,.96);
+    backdrop-filter:blur(24px) saturate(160%);
+    -webkit-backdrop-filter:blur(24px) saturate(160%);
+    border:1px solid var(--border);
+    border-radius:14px;padding:1.6rem;width:720px;
+    display:grid;grid-template-columns:1fr 1fr;gap:.6rem;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s ease,transform .3s cubic-bezier(.23,1,.32,1);
+    box-shadow:0 32px 80px rgba(0,0,0,.6);z-index:202;
+  }
+  .nav-links li:hover .mega,
+  .nav-links li:focus-within .mega{
+    opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);
+  }
+  .mega::before{
+    content:"";position:absolute;top:-7px;left:50%;
+    transform:translateX(-50%) rotate(45deg);
+    width:13px;height:13px;background:rgba(34,43,50,.96);
+    border-left:1px solid var(--border);border-top:1px solid var(--border);
+  }
+  .mega a.mega-overview{
+    grid-column:1/-1;padding:.85rem 1rem;
+    background:linear-gradient(135deg,rgba(212,137,58,.12) 0%,rgba(232,170,92,.06) 100%);
+    border:1px solid var(--border2);border-radius:8px;
+    color:var(--gold);font-weight:600;font-size:.78rem;
+    text-align:center;text-transform:uppercase;letter-spacing:.1em;
+    transition:all .25s;display:block;
+  }
+  .mega a.mega-overview:hover{background:var(--gold);color:var(--dark)}
+  .mega a.mega-item{
+    display:flex;align-items:flex-start;gap:.85rem;
+    padding:.9rem 1rem;border-radius:8px;border:1px solid transparent;
+    text-transform:none;letter-spacing:0;color:var(--cream);transition:all .25s;
+  }
+  .mega a.mega-item:hover{
+    background:rgba(212,137,58,.08);border-color:var(--border);transform:translateX(2px);
+  }
+  .mega-icon{width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--gold);transition:all .3s;margin-top:.2rem;background:none;border:none}
+  .mega a.mega-item:hover .mega-icon{color:var(--gold2);transform:translateX(2px)}
+  .mega-icon svg{width:22px;height:22px;stroke:currentColor;fill:none}
+  .mega-content{display:flex;flex-direction:column;gap:.15rem;flex:1}
+  .mega-content strong{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.88rem;color:var(--cream)}
+  .mega-content span.desc{font-size:.74rem;color:rgba(242,234,216,.55);font-weight:400;line-height:1.5}
+
+  .nav-btn{
+    border:1px solid var(--gold);color:var(--gold);
+    padding:.55rem 1.2rem;border-radius:4px;
+    font-size:.72rem;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;text-decoration:none;
+    transition:all .25s;white-space:nowrap;position:relative;overflow:hidden;
+  }
+  .nav-btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .35s ease;z-index:-1}
+  .nav-btn:hover{color:var(--dark)}
+  .nav-btn:hover::before{transform:translateX(0)}
+
+  .nav-mobile-btn{display:none;background:none;border:1px solid var(--border);color:var(--cream);font-size:1.3rem;cursor:pointer;padding:.5rem .7rem;border-radius:4px}
+  .nav-mobile{display:none;flex-direction:column;background:rgba(26,34,41,.99);border-top:1px solid var(--border);padding:1.2rem 2rem;max-height:calc(100vh - 78px);overflow-y:auto}
+  .nav-mobile a{color:rgba(242,234,216,.7);text-decoration:none;font-size:.92rem;font-weight:500;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.04);letter-spacing:.04em}
+  .nav-mobile a.sub{padding-left:1.2rem;font-size:.82rem;color:rgba(242,234,216,.5)}
+  .nav-mobile a:hover{color:var(--gold)}
+  .nav-mobile.open{display:flex}
+  footer{background:var(--dark2);border-top:1px solid rgba(212,137,58,.18);padding:2rem}
+  .foot-wrap{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  .foot-logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.98rem;color:var(--cream)}
+  .foot-logo span{color:var(--gold)}
+  .foot-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+  .foot-links a{font-size:.73rem;color:rgba(242,234,216,.3);text-decoration:none;transition:color .2s}
+  .foot-links a:hover{color:var(--gold)}
+  footer .copy{font-size:.72rem;color:rgba(242,234,216,.22);width:100%;margin-top:.5rem}
+  @media(max-width:1024px){.nav-links,.nav-btn.desk{display:none}.nav-mobile-btn{display:block}}
+
+  /* RADAR ICON ANIMATION */
+  .nav-radar-wrap{display:inline-flex;align-items:center;position:relative}
+  .nav-radar-icon{animation:radarSpin 2s linear infinite}
+  @keyframes radarSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  .radar-beam{transform-origin:12px 12px;animation:beamSpin 2s linear infinite}
+  @keyframes beamSpin{0%{transform:rotate(0deg);opacity:1}50%{opacity:.3}100%{transform:rotate(360deg);opacity:1}}
+
+
+/* Radar : publication hebdomadaire, lecture compacte et recherche locale. */
+.radar-search { max-width:560px; margin-bottom:20px; }
+.radar-search label { display:block; color:var(--cream); font-size:.8rem; margin-bottom:8px; }
+.radar-search input { width:100%; min-width:0; padding:12px 16px; border:1px solid var(--border2); border-radius:10px; background:var(--dark2); color:var(--white); font:inherit; }
+.radar-search input::placeholder { color:rgba(242,234,216,.55); }
+.radar-search input:focus-visible, .radar-article-link:focus-visible, #radarArchives summary:focus-visible { outline:2px solid var(--gold2); outline-offset:4px; }
+.grid-wrap [hidden] { display:none !important; }
+.radar-section-title { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.15rem; margin:30px 0 16px; }
+#radarFeatured .radar-section-title { margin-top:0; }
+#featuredGrid .card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
+#featuredGrid .card-img { height:100%; min-height:260px; }
+#featuredGrid .card-title { font-size:1.5rem; }
+#featuredGrid .card-excerpt { font-size:.94rem; }
+#grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+#grid .card-body { padding:18px 20px; }
+#grid .card-excerpt { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.radar-article-link { border:0; background:none; padding:0; font:inherit; color:inherit; text-align:left; cursor:pointer; }
+.radar-article-link:hover { color:var(--gold2); }
+.radar-category { display:block; color:var(--gold2); font-size:.7rem; margin-bottom:8px; }
+.radar-archive-row { display:grid; grid-template-columns:115px minmax(0,1fr) 110px; gap:16px; align-items:start; padding:14px 0; border-bottom:1px solid var(--border-soft); }
+.radar-archive-row .radar-article-link { font-size:.88rem; line-height:1.5; font-weight:600; }
+.radar-archive-date, .radar-archive-category { font-size:.72rem; line-height:1.6; color:rgba(242,234,216,.6); }
+#radarArchives { border-top:1px solid var(--border2); border-bottom:1px solid var(--border2); }
+#radarArchives summary { padding:18px 0; cursor:pointer; color:var(--gold2); font-weight:600; }
+.radar-archive-hide, #radarArchives[open] .radar-archive-show { display:none; }
+#radarArchives[open] .radar-archive-hide { display:inline; }
+#radarArchiveCount, #radarResultCount { color:rgba(242,234,216,.6); font-size:.82rem; }
+.grid-wrap .card, .radar-archive-row > *, .modal-body { min-width:0; overflow-wrap:anywhere; }
+.modal-body h3 { margin:24px 0 12px; color:var(--cream); font-size:1.05rem; }
+.modal-body ul { padding-left:22px; margin-bottom:20px; }
+.modal-body li { margin-bottom:12px; }
+.modal-body .bloc-avantage p:last-child { margin-bottom:0; }
+.modal-body .radar-sources { font-size:.76rem; }
+.modal-body .radar-sources a { color:var(--gold2); }
+@media(max-width:768px){
+  .hero { padding-bottom:28px; gap:20px; }
+  .hero .widget-radar { display:none; }
+  .badge-update { max-width:100%; line-height:1.5; }
+  .badge-update::before { flex-shrink:0; }
+  .filters-wrap { margin-bottom:24px; }
+  #featuredGrid .card { grid-template-columns:minmax(0,1fr); }
+  #featuredGrid .card-img { height:190px; min-height:0; }
+  #featuredGrid .card-title { font-size:1.25rem; }
+  #grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  #grid .card-title { font-size:.98rem; }
+  #grid .card-body { padding:16px 18px; }
+  #grid .card-footer { margin-top:10px; padding-top:10px; }
+  .radar-archive-row { grid-template-columns:minmax(0,1fr); gap:4px; padding:12px 0; }
+  .radar-archive-category { display:none; }
+  .grid-wrap { padding-bottom:40px; }
+}
+
+</style>
+  <link rel="stylesheet" href="assets/radar-mobile-top.css">
+<!--LR-HEAD--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap"><link rel="stylesheet" href="assets/chrome.css"><!--/LR-HEAD-->
+</head>
+<body>
+<!--LR-HEADER--><header class="lrh"><div class="lrh-in"><a class="lrh-logo" href="index.html"><img src="assets/img/logo.png" alt="" width="38" height="38">L'Rénov <span>IA Studio</span></a><button class="lrh-btn" type="button" aria-expanded="false" aria-controls="lrh-menu">Menu</button><div class="lrh-nav" id="lrh-menu" role="navigation" aria-label="Menu principal"><ul><li><a href="index.html">Accueil</a></li><li><a href="formations.html">Formations</a></li><li><a href="agents-ia-automatisation.html">Agents IA et automatisation</a></li><li><a href="radar-ia.html" aria-current="page">Radar IA</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></div><a class="lrh-cta" href="https://calendly.com/laurence-lrenov-ia/30min" target="_blank" rel="noopener">Prendre rendez-vous</a></div></header><!--/LR-HEADER-->
+
+
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Radar IA</div>
+    <h1>Ce qui buzze.<br><em>Ce qui compte vraiment.</em></h1>
+    <p class="hero-sub">Une nouveauté à la fois. Ce qu’elle change concrètement dans votre entreprise, ce qu’il faut tester — et ce qui peut attendre.</p>
+    <span class="badge-update">1 nouvel article par semaine maximum · Dernière publication : 12 octobre 2026</span>
+  </div>
+
+  <!-- Radar animé décoratif, sans interaction -->
+  <div class="widget-radar" aria-hidden="true">
+    <div class="wp-canvas-wrap"><canvas id="wpCanvas"></canvas></div>
+  </div>
+</section>
+
+<!-- FILTRES -->
+<div class="filters-wrap">
+  <div class="radar-search">
+    <label for="radarSearch">Rechercher dans le Radar</label>
+    <input type="search" id="radarSearch" placeholder="Rechercher dans le Radar…" autocomplete="off" aria-controls="radarResults">
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" onclick="filter('tout',this)">Tout voir</button>
+    <button class="filter-btn" onclick="filter('actu',this)">Actu IA</button>
+    <button class="filter-btn" onclick="filter('outil',this)">Outils</button>
+    <button class="filter-btn" onclick="filter('metier',this)">Par métier</button>
+    <button class="filter-btn" onclick="filter('rgpd',this)">RGPD & Sécurité</button>
+    <button class="filter-btn" onclick="filter('systeme',this)">Systèmes</button>
+  </div>
+</div>
+
+<!-- GRILLE -->
+<div class="grid-wrap">
+  <section id="radarFeatured" aria-labelledby="radarFeaturedTitle">
+    <h2 class="radar-section-title" id="radarFeaturedTitle">À la une</h2>
+    <div id="featuredGrid"></div>
+  </section>
+  <section id="radarRecent" aria-labelledby="radarRecentTitle">
+    <h2 class="radar-section-title" id="radarRecentTitle">Articles récents</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="radarResults" hidden aria-labelledby="radarResultsTitle">
+    <h2 class="radar-section-title" id="radarResultsTitle">Résultats du Radar</h2>
+    <p id="radarResultCount" role="status" aria-live="polite"></p>
+    <div id="radarResultList"></div>
+  </section>
+  <section id="radarArchiveSection" aria-labelledby="radarArchiveTitle">
+    <h2 class="radar-section-title" id="radarArchiveTitle">Archives du Radar</h2>
+    <details id="radarArchives">
+      <summary><span class="radar-archive-show">Voir les archives</span><span class="radar-archive-hide">Masquer les archives</span> <span id="radarArchiveCount"></span></summary>
+      <div id="radarArchiveList"></div>
+    </details>
+  </section>
+</div>
+
+<!-- MODAL ARTICLE -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img"><img id="modal-img" src="" alt=""><div class="modal-img-overlay"></div></div>
+    <div class="modal-content">
+      <span class="modal-cat" id="modal-cat"></span>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+// DONNÉES — ACTUS ÉTOFFÉES
+// ─────────────────────────────────────────────
+const actus = [
+  {
+  "id": 20,
+  "cat": "Systèmes",
+  "tag": "systeme",
+  "date": "19 octobre 2026",
+  "publishedAt": "2026-10-19",
+  "photo": "https://images.unsplash.com/photo-1516382799247-87df95d790b7?w=800&q=80",
+  "title": "Workspace Studio : ajout des conditions imbriquées",
+  "excerpt": "Un « si… alors… » peut désormais contenir une autre décision. De quoi adapter un automatisme aux cas particuliers, à condition de garder des règles lisibles.",
+  "keywords": [
+    "Google",
+    "Workspace Studio",
+    "conditions imbriquées",
+    "automatisation",
+    "branches",
+    "workflow"
+  ],
+  "body": "\n<h3>Ce qui change</h3>\n<p>Google a annoncé le 9 octobre l’ajout de conditions imbriquées dans Workspace Studio. Un flux peut ainsi comporter plusieurs niveaux de décision : une première condition choisit un chemin, puis une seconde affine ce qui doit se passer à l’intérieur de ce chemin.</p>\n<p>Google prévoit un déploiement progressif à partir du 13 octobre 2026, pouvant prendre jusqu’à quinze jours. L’accès dépend donc encore de votre compte et des règles de votre organisation. Le 19 octobre est la date de cette publication du Radar, pas une garantie de disponibilité pour tous.</p>\n<div class=\"bloc-avantage\"><div class=\"bloc-label\">Impact entreprise</div>Notre lecture : cette logique permet de mieux décrire les exceptions d’une procédure. Au lieu de traiter toutes les demandes de la même manière, on peut préciser le parcours selon leur nature, puis selon un second critère. L’intérêt est surtout de rendre la décision explicite et vérifiable par l’équipe.</div>\n<h3>Cas concret à concevoir</h3>\n<p>Pour une TPE du bâtiment : si une demande concerne un devis, vérifier ensuite si les informations indispensables sont présentes. Dossier complet : préparer une fiche à relire. Dossier incomplet : préparer une demande de précisions. Si le message ne concerne pas un devis, prévoir un autre parcours. Cet exemple illustre une logique à configurer et tester ; ce n’est pas un flux déjà installé.</p>\n<div class=\"bloc-contrainte\"><div class=\"bloc-label\">Point de vigilance</div>Une branche mal définie peut envoyer une demande au mauvais endroit. Listez les critères, les informations absentes et le cas « aucun critère ne correspond ». Si une IA classe les messages en amont, prévoyez aussi le cas où sa classification est incertaine. Gardez une validation humaine avant tout envoi externe lors des premiers essais.</div>\n<h3>À tester</h3>\n<p>Dessinez d’abord votre arbre de décision sur papier. Testez ensuite quatre demandes fictives : un devis complet, un devis incomplet, une demande hors sujet et un message ambigu. Pour chaque essai, comparez le chemin suivi au résultat attendu avant d’activer le flux sur de vraies demandes.</p>\n<div class=\"bloc-verdict\"><strong>Verdict L’Rénov IA Studio :</strong> une nouveauté utile si votre procédure comporte réellement des décisions successives. Commencez avec deux niveaux clairs et quelques cas de test. Ajouter des branches sans clarifier les règles ne fiabilise pas une organisation.</div>\n<p class=\"radar-sources\">Source officielle : <a href=\"https://workspaceupdates.googleblog.com/2026/10/new-logic-and-search-steps-in-workspace-Studio-help-expand-automation-capabilities.html\" target=\"_blank\" rel=\"noopener\">Google Workspace Updates — nouvelles étapes de logique et de recherche, 9 octobre 2026</a>.</p>"
+},
+  {
+  "id": 19,
+  "cat": "Actu IA",
+  "tag": "actu",
+  "date": "5 octobre 2026",
+  "publishedAt": "2026-10-05",
+  "photo": "https://images.unsplash.com/photo-1631375937044-6dd5beac01d2?auto=format&fit=crop&w=1000&q=85",
+  "title": "Google passe progressivement des Gems aux Skills",
+  "excerpt": "Google fait évoluer les instructions personnalisées de Gemini vers des Skills réutilisables. Une transition à préparer sur vos méthodes et vos automatisations, sans tout remplacer dans l’urgence.",
+  "keywords": [
+    "Google",
+    "Gemini",
+    "Gems",
+    "Skills",
+    "instructions",
+    "méthodes",
+    "migration",
+    "Workspace"
+  ],
+  "body": "\n<h3>Ce qui change</h3>\n<p>Google prépare le remplacement progressif des Gems par des Skills : des instructions personnalisées et réutilisables que l’on peut combiner dans une conversation. Le changement concerne l’application Gemini et Google Workspace, avec des calendriers distincts.</p>\n<p>Le déploiement dans Workspace commence le 5 octobre 2026 pour les domaines à lancement rapide ; les domaines à lancement planifié suivent à partir du 19 octobre. Dans l’application Gemini, le démarrage est annoncé pour le 13 octobre. Les Gems restent utilisables pendant la transition : il ne s’agit pas d’une disparition générale le 5 octobre.</p>\n<div class=\"bloc-avantage\"><div class=\"bloc-label\">Impact entreprise</div>Notre lecture : le sujet utile pour une TPE est de rendre ses consignes réutilisables. Ton de rédaction, structure attendue et contrôles métier peuvent être décrits séparément. Cela permet de réfléchir à la méthode que l’on souhaite retrouver d’un dossier à l’autre, plutôt qu’à un simple changement de nom d’outil.</div>\n<h3>Cas concret à préparer</h3>\n<p>Un agent immobilier pourrait séparer sa méthode de rédaction d’annonce de ses règles de ton et de relecture. Sur trois biens fictifs, il comparerait ensuite les résultats avec ceux de son ancien Gem. L’objectif est de retrouver ses exigences, pas de supposer qu’une nouvelle fonctionnalité corrigera automatiquement des consignes imprécises.</p>\n<div class=\"bloc-contrainte\"><div class=\"bloc-label\">Point de vigilance</div>Les Skills de Gemini et celles de Workspace ne sont pas automatiquement synchronisées. Dans Workspace Studio, l’ajout de nouvelles étapes « Ask a Gem » n’est plus possible ; les étapes existantes continuent de fonctionner jusqu’à leur retrait prévu. Google demande de les remplacer par « Ask Gemini », avec les Skills adaptées, avant l’échéance de 2027. Vérifiez donc les flux qui dépendent de vos Gems avant de les modifier.</div>\n<h3>À tester</h3>\n<p>Choisissez une seule méthode, recopiez ses consignes et définissez trois critères de réussite. Quand les Skills sont disponibles sur votre compte, testez cette méthode sur des données fictives et comparez les résultats. Pour un flux existant, travaillez d’abord sur une copie et contrôlez les données transmises aux étapes suivantes.</p>\n<div class=\"bloc-verdict\"><strong>Verdict L’Rénov IA Studio :</strong> préparez la transition par un inventaire de vos consignes et de vos flux. Une migration réussie conserve la qualité du travail attendu ; elle ne consiste pas seulement à changer un bouton.</div>\n<p class=\"radar-sources\">Sources officielles : <a href=\"https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills?hl=en\" target=\"_blank\" rel=\"noopener\">Google — calendrier de transition des Gems vers les Skills</a> · <a href=\"https://support.google.com/workspace-studio/answer/18336943?hl=en\" target=\"_blank\" rel=\"noopener\">Google — adapter les flux Workspace Studio</a>.</p>"
+},
+  {
+  "id": 18,
+  "cat": "Actu IA",
+  "tag": "actu",
+  "date": "12 octobre 2026",
+  "publishedAt": "2026-10-12",
+  "photo": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80",
+  "title": "GPT-6 : quand la réponse devient un outil",
+  "excerpt": "Avec Intelligent UI, la conversation peut faire naître un tableau, un comparateur ou un mini-outil interactif. Pour une TPE, tout commence par un besoin concret.",
+  "keywords": [
+    "Intelligent UI",
+    "GPT-6",
+    "prototype",
+    "mini-outil",
+    "TPE",
+    "comparateur",
+    "formulaire"
+  ],
+  "body": "\n<p>Jusqu’ici, l’IA produisait surtout une réponse. Avec GPT-6 et Intelligent UI, elle peut aussi produire l’interface qui permet d’agir sur cette réponse : faire varier une hypothèse, comparer des options ou explorer un résultat directement dans la conversation.</p>\n<div class=\"bloc-avantage\"><div class=\"bloc-label\">Ce que cela change pour une TPE</div><p>Jusqu’ici, l’IA vous donnait surtout une réponse. Elle peut désormais construire, au moment où vous en avez besoin, le tableau, le comparateur, le formulaire ou le petit outil qui permet d’agir sur cette réponse.</p><p>Le prototype d’un outil métier peut donc naître directement dans la conversation.</p></div>\n<h3>Trois cas concrets à explorer</h3>\n<ul><li><strong>Artisan :</strong> comparer trois offres de fournisseurs dans un tableau où l’on ajuste les quantités et les frais de livraison, avec les hypothèses visibles.</li><li><strong>Agent immobilier :</strong> préparer un comparateur de biens fictifs, avec des critères de surface, de budget et de travaux que le client peut faire varier.</li><li><strong>Responsable de TPE :</strong> esquisser un formulaire de qualification des demandes, puis tester avec l’équipe quelles questions sont réellement utiles.</li></ul>\n<div class=\"bloc-contrainte\"><div class=\"bloc-label\">Point de vigilance</div>Un mini-outil généré pour une conversation reste un <strong>prototype ponctuel</strong>. Son apparence ne garantit ni la justesse des calculs ni la sauvegarde des saisies. Une application métier pérenne demande des données fiables et persistantes, des règles validées, des droits d’accès, de la sécurité, des tests et de la maintenance. Avant de confier un processus réel à l’outil, ces points doivent être construits et vérifiés.</div>\n<h3>À tester</h3>\n<p>Partez de trois offres fictives et demandez : « Crée un comparateur interactif. Laisse-moi modifier les quantités et les frais de livraison ; affiche la formule du total et les données manquantes. » Contrôlez ensuite un résultat à la main et essayez une quantité nulle. Vous verrez vite si l’interface vous aide réellement à décider.</p>\n<div class=\"bloc-verdict\"><strong>Verdict L’Rénov IA Studio :</strong> le gain est de pouvoir essayer une idée métier avant d’investir dans sa réalisation. Commencez par une seule décision à faciliter. Si le prototype rend service de façon répétée, cadrez ensuite une véritable application.</div>\n<p class=\"radar-sources\">Pour approfondir : <a href=\"https://openai.com/fr-FR/index/gpt-6-for-everyone/\" target=\"_blank\" rel=\"noopener\">documentation OpenAI sur les outils interactifs dans la conversation</a>.</p>"
+},
+  {
+  "id": 17,
+  "cat": "Outils",
+  "tag": "outil",
+  "date": "28 septembre 2026",
+  "publishedAt": "2026-09-28",
+  "photo": "https://images.unsplash.com/photo-1663411605306-ae74cb6a5618?auto=format&fit=crop&w=1000&q=85",
+  "title": "ChatGPT, Claude : faut-il toujours choisir le modèle qui réfléchit le plus ?",
+  "excerpt": "Le modèle et son niveau de réflexion sont deux choix différents. Email, synthèse ou audit : adaptez l’effort au travail attendu, puis vérifiez le résultat.",
+  "keywords": [
+    "réflexion",
+    "effort",
+    "raisonnement",
+    "Haiku",
+    "Sonnet",
+    "Opus",
+    "Fable",
+    "Codex",
+    "email",
+    "audit",
+    "stratégie"
+  ],
+  "body": "\n<p>Un email de confirmation et l’audit d’un dossier de cinquante pages ne demandent pas le même travail. Choisir systématiquement le réglage le plus poussé peut rallonger l’attente sans améliorer ce qui compte pour vous.</p>\n<h3>Deux choix différents</h3>\n<p><strong>Le modèle</strong> détermine les capacités de départ de l’IA. <strong>Le niveau d’effort ou de réflexion</strong> règle la quantité de travail qu’elle consacre à votre demande. Un modèle capable peut travailler avec un effort modéré ; monter l’effort ne transforme pas un autre modèle en celui-ci.</p>\n<p>Dans ChatGPT et Codex, distinguez le choix du modèle du réglage de réflexion proposé pour la tâche. Les options dépendent de l’interface, du modèle et de votre accès : partez du réglage par défaut, puis augmentez-le si le problème le justifie.</p>\n<p>Dans Claude, les familles à repérer sont <strong>Haiku, Sonnet, Opus et Fable</strong>. Choisissez parmi celles proposées dans votre compte, puis réglez séparément l’effort : <strong>Low, Medium, High, Extra high (xhigh) ou Max</strong>, selon les options du modèle. Low et Medium conviennent aux tâches courantes ; High donne plus de place à l’analyse ; Extra high et Max se réservent aux problèmes exigeants. Un effort supérieur peut allonger le délai et consommer davantage votre quota. Le réglage « Thinking », lorsqu’il est proposé, est encore un réglage distinct ; il n’est pas désactivable sur tous les modèles.</p>\n<h3>Quel effort pour quel travail ?</h3>\n<ul><li><strong>Email simple :</strong> commencez avec un effort faible ou le défaut. Donnez le destinataire, l’objectif et le ton ; relisez noms et dates.</li><li><strong>Synthèse :</strong> un effort modéré est un point de départ. Demandez de séparer décisions, actions et questions ouvertes, avec les passages sources.</li><li><strong>Comparaison :</strong> augmentez l’effort si les offres ont des critères incompatibles. Faites afficher les hypothèses et les informations manquantes.</li><li><strong>Audit complexe :</strong> essayez un effort élevé et un modèle adapté à l’analyse. Exigez des preuves pour chaque anomalie et une liste des points non vérifiés.</li><li><strong>Stratégie :</strong> utilisez plus de réflexion pour confronter plusieurs scénarios, leurs contraintes et leurs risques. Gardez la décision finale et les arbitrages dans l’équipe.</li><li><strong>Développement / Codex :</strong> une petite correction bien délimitée peut commencer au réglage courant ; un bug transversal ou une migration justifie davantage d’effort. Dans les deux cas, demandez un diff ciblé et des tests.</li></ul>\n<div class=\"bloc-avantage\"><div class=\"bloc-label\">Impact entreprise · cas concret</div>Pour une relance de devis, écrivez d’abord une consigne précise et utilisez le réglage courant. Si le dossier comporte des écarts entre trois offres et plusieurs avenants, changez de niveau d’analyse. C’est la complexité du dossier qui justifie l’attente supplémentaire.</div>\n<div class=\"bloc-contrainte\"><div class=\"bloc-label\">Point de vigilance</div>Une réponse longue ou un temps de réflexion élevé ne prouvent pas que le résultat est juste. Sans les bons documents et des critères clairs, l’IA peut approfondir une mauvaise hypothèse. Vérifiez les faits et les calculs qui déterminent votre décision.</div>\n<h3>À tester</h3>\n<p>Reprenez une comparaison déjà résolue, anonymisez-la et gardez exactement la même consigne. Testez le même modèle au réglage courant puis à un effort supérieur. Comparez les erreurs, les oublis, le temps d’attente et les retouches nécessaires. Changez ensuite de modèle si le résultat reste insuffisant.</p>\n<div class=\"bloc-verdict\"><strong>Verdict L’Rénov IA Studio :</strong> gardez le réglage le plus léger qui passe vos critères de qualité. Réservez plus de réflexion aux tâches où elle réduit réellement les erreurs ou éclaire une décision difficile.</div>\n<p class=\"radar-sources\">Sources : <a href=\"https://learn.chatgpt.com/docs/model-selection\" target=\"_blank\" rel=\"noopener\">choisir un modèle et son effort chez OpenAI</a> · <a href=\"https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings\" target=\"_blank\" rel=\"noopener\">modèle, effort et réflexion dans Claude</a>.</p>"
+},
+  {
+    id:16, nouveau:true, cat:'Actu IA', tag:'actu', date:'Juillet 2026',
+    photo:'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80',
+    title:'ChatGPT dépassé par Claude ? Plugins, Skills et Codex viennent de relancer le match.',
+    excerpt:'Claude avait pris de l’avance avec ses Skills et ses connecteurs. ChatGPT réunit désormais connexions, méthodes réutilisables et exécution. Ce n’est plus une guerre de réponses : c’est une guerre d’écosystèmes.',
+    body:`
+<p>Depuis des mois, le verdict semblait entendu : Claude serait devenu l’outil le plus sérieux pour travailler, tandis que ChatGPT resterait surtout le champion de la conversation grand public. Puis OpenAI a réorganisé son écosystème autour de trois briques : les <strong>Plugins</strong>, les <strong>Skills</strong> et <strong>Codex</strong>.</p>
+<p>Le 9 juillet 2026, le répertoire des applications de ChatGPT est devenu le répertoire des plugins. Derrière ce changement de nom, il y a surtout un changement de logique. Un plugin peut désormais réunir une connexion à un outil, une méthode de travail réutilisable et les éléments nécessaires pour exécuter un workflow complet.</p>
+<p>Les applications donnent accès à vos outils et à vos données : Gmail, Drive, GitHub, Canva, Calendar ou d’autres services. Les Skills enregistrent votre façon de travailler : vos étapes, vos règles, vos exemples et, si nécessaire, du code. Codex, lui, peut intervenir pour construire, corriger ou faire évoluer les outils techniques qui soutiennent cette méthode.</p>
+<p>Je l’ai testé sur un cas réel. J’ai demandé à ChatGPT d’observer ma façon de préparer, vérifier et faire évoluer mes projets avec Codex. Il a transformé cette méthode en une compétence réutilisable, installée dans mon espace sous le nom <strong>« piloter-projets-codex »</strong>. Je ne repars donc plus d’une consigne vide : je peux réactiver une méthode déjà cadrée.</p>
+<p>Claude conserve de vrais points forts, notamment son écosystème de connecteurs, ses Skills et la qualité de son travail sur de longs documents. Mais annoncer que ChatGPT serait « dépassé » devient beaucoup trop simple. Les deux plateformes construisent désormais la même promesse de fond : une IA qui ne se contente plus de répondre, mais qui comprend votre méthode, accède aux bons outils et agit dans un cadre défini.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L’avantage</div>Vous pouvez réunir dans un même environnement vos outils connectés, votre méthode de travail et son exécution. Pour une entreprise, cela signifie moins de copier-coller, moins de consignes répétées et moins de dispersion entre cinq applications. Le vrai gain n’est pas une réponse plus brillante : c’est un travail qui se répète correctement.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Un outil connecté n’est pas automatiquement un bon système. Il faut vérifier les droits d’accès, les actions autorisées, les données réellement partagées et les validations humaines avant exécution. Et une Skill mal cadrée reproduira vos imprécisions avec beaucoup de régularité. Plus l’IA agit, plus le cadrage initial devient important.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Prenez une procédure que vous répétez dix fois par mois : préparer un dossier, contrôler des pièces, mettre à jour un suivi ou lancer une série d’actions. Si vous perdez quinze minutes à retrouver les informations et réexpliquer la méthode à chaque fois, cela représente deux heures trente par mois sur une seule procédure. Une connexion propre et une Skill bien construite peuvent supprimer une grande partie de cette friction.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> non, ChatGPT n’est pas dépassé par Claude. Claude garde une avance sur certains usages, ChatGPT sur d’autres. Mais le match a changé de terrain : on ne compare plus seulement deux modèles capables d’écrire. On compare deux écosystèmes capables de connecter vos outils, mémoriser vos méthodes et exécuter du travail. Et sur ce terrain, la partie est très loin d’être terminée.</div>`,
+    questions:[
+      {id:'q1', text:'Tu utilises plusieurs outils séparés pour réaliser une même tâche ?', opts:[{v:'souvent',l:'Oui, tout le temps'},{v:'parfois',l:'Parfois'},{v:'non',l:'Non, très peu'}]},
+      {id:'q2', text:'Tu répètes régulièrement les mêmes consignes à l’IA ?', opts:[{v:'oui',l:'Oui, souvent'},{v:'qq',l:'De temps en temps'},{v:'non',l:'Rarement'}]},
+      {id:'q3', text:'Tes procédures importantes sont-elles clairement documentées ?', opts:[{v:'oui',l:'Oui, elles sont écrites'},{v:'partiel',l:'En partie seulement'},{v:'tete',l:'Non, elles sont dans ma tête'}]},
+      {id:'q4', text:'Tu aimerais que l’IA puisse agir dans Drive, Gmail, GitHub ou d’autres outils ?', opts:[{v:'oui',l:'Oui, clairement'},{v:'peut',l:'Peut-être, avec contrôle'},{v:'non',l:'Non, je préfère copier-coller'}]},
+      {id:'q5', text:'Ton besoin principal aujourd’hui ?', opts:[{v:'methode',l:'Fiabiliser une méthode'},{v:'connexion',l:'Relier mes outils'},{v:'outil',l:'Construire un outil métier'},{v:'aucun',l:'Je ne sais pas encore'}]},
+    ],
+    getVerdict(a){
+  const friction = a.q1==='souvent'||a.q1==='parfois'||a.q2==='oui'||a.q2==='qq';
+  if(friction&&a.q3==='tete') return {cls:'utile',txt:'✅ <strong>Ton premier chantier n’est pas le plugin : c’est la méthode.</strong> Tu as de la répétition et du savoir-faire encore dans ta tête. On capture d’abord la procédure, puis on décide ce qui doit être connecté ou automatisé.'};
+  if(a.q4==='oui'&&(a.q5==='connexion'||a.q5==='methode')) return {cls:'utile',txt:'✅ <strong>Tu es exactement dans la cible.</strong> Une connexion seule ne suffit pas : il faut lui associer une méthode, des droits clairs et une validation humaine. C’est là que le nouveau couple Plugins + Skills devient réellement utile.'};
+  if(a.q5==='outil') return {cls:'utile',txt:'✅ <strong>Ton besoin dépasse le simple abonnement IA.</strong> Tu cherches un vrai outil métier. Les Skills et Codex peuvent accélérer sa conception, mais il faut d’abord cadrer les utilisateurs, les données et les étapes de travail.'};
+  if(!friction&&a.q4==='non') return {cls:'gadget',txt:'⚠️ <strong>Pas besoin de tout connecter.</strong> Si tu as peu de répétition et que ton organisation fonctionne, garde un usage simple de l’IA. Une nouvelle fonction n’est utile que si elle enlève une friction réelle.'};
+  return {cls:'attente',txt:'⏳ <strong>À tester sur une seule procédure.</strong> Choisis une tâche répétitive, mesure le temps perdu aujourd’hui et vérifie si une Skill ou une connexion apporte un gain réel avant de généraliser.'};
+}
+  },
+  {
+    id:15, nouveau:true, cat:'Actu IA', tag:'actu', date:'Juillet 2026',
+    photo:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80',
+    title:'Claude Fable 5 : l’IA la plus puissante d’Anthropic… mais pas forcément celle qu’il vous faut.',
+    excerpt:'Fable 5 peut soutenir des tâches complexes pendant des jours, manipuler un contexte immense et produire des réponses très longues. Mais sa puissance vient avec un prix, des refus et une question simple : avez-vous réellement un travail assez difficile à lui confier ?',
+    body:`
+<p>Claude Fable 5 est le modèle le plus puissant qu’Anthropic ait largement diffusé. Il a été conçu pour les travaux de raisonnement les plus exigeants, les projets de programmation complexes et les tâches agentiques qui s’étendent dans le temps. Anthropic annonce une fenêtre de contexte d’un million de tokens et jusqu’à 128 000 tokens de sortie : de quoi absorber des masses de documents et produire des livrables exceptionnellement longs.</p>
+<p>Traduisons cela pour une entreprise. Fable 5 n’est pas fait pour écrire un mail de relance, résumer deux pages ou préparer une publication LinkedIn. Pour ces tâches, un modèle plus léger suffit largement. Fable prend son sens quand il faut analyser un dossier énorme, maintenir une logique sur des centaines de fichiers, comparer plusieurs scénarios, construire un logiciel complexe ou conduire une mission qui demande des heures — voire des jours — de travail.</p>
+<p>La puissance est réelle, mais Anthropic a aussi renforcé les garde-fous. Certaines demandes sont refusées ou redirigées vers Claude Opus 4.8. Anthropic reconnaît que ces protections ont été réglées de façon prudente et peuvent bloquer des demandes pourtant légitimes. Ce n’est donc pas seulement un sujet de performance : pour un usage professionnel, il faut aussi prévoir ce qui se passe quand le modèle refuse de traiter une partie du dossier.</p>
+<p>Fable 5 est disponible sur les offres payantes concernées et via l’API. Côté API, il est facturé 10 dollars par million de tokens en entrée et 50 dollars par million en sortie. Autrement dit : plus vous lui confiez de gros volumes et plus vous exigez de longues productions, plus le coût devient un vrai paramètre de projet.</p>
+<p>Le piège classique serait de choisir Fable parce que c’est « le plus puissant ». Dans la vraie vie, le meilleur modèle n’est pas celui qui obtient le score le plus élevé sur un benchmark. C’est celui qui réalise correctement votre tâche, dans votre délai, à un coût cohérent et sans créer une usine à gaz.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L’avantage</div>Fable 5 peut maintenir une cohérence sur des missions que les modèles précédents avaient tendance à perdre en route : analyse documentaire massive, architecture logicielle, recherche complexe, contrôle croisé de nombreux fichiers ou production de livrables longs. Pour les tâches réellement difficiles, son avance peut éviter de découper artificiellement le travail en dizaines de conversations.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Sa puissance s’accompagne de trois limites : un coût supérieur, une consommation plus rapide de vos quotas et des garde-fous capables de refuser certaines demandes légitimes. Un processus professionnel doit donc prévoir une validation humaine, un modèle de repli et une façon claire de reprendre le travail si Fable s’arrête au milieu.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Pour rédiger dix mails, Fable est surdimensionné. Pour analyser 300 documents et produire une synthèse exploitable, il peut au contraire remplacer plusieurs journées de tri. Le bon calcul consiste à comparer son coût au temps humain évité sur une mission complexe — pas à comparer le prix de deux abonnements. Plus la tâche est longue, structurée et coûteuse à réaliser manuellement, plus Fable devient pertinent.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Fable 5 est une démonstration impressionnante de puissance, mais ce n’est pas le nouveau choix par défaut. Pour la majorité des professionnels, Sonnet ou Opus restent plus rationnels au quotidien. Fable doit être réservé aux tâches où sa capacité à tenir un raisonnement très long change réellement le résultat. Le bon réflexe n’est pas « prendre le plus fort » : c’est attribuer le bon modèle à la bonne mission.</div>`,
+    questions:[
+      {id:'q1', text:'Tes missions impliquent-elles parfois des dizaines ou centaines de documents ?', opts:[{v:'souvent',l:'Oui, régulièrement'},{v:'parfois',l:'Parfois'},{v:'non',l:'Non, rarement'}]},
+      {id:'q2', text:'Une même analyse peut-elle te prendre plus d’une journée ?', opts:[{v:'oui',l:'Oui'},{v:'qqh',l:'Quelques heures'},{v:'non',l:'Non, moins d’une heure'}]},
+      {id:'q3', text:'As-tu besoin que l’IA produise un livrable très long ou pilote un projet complexe ?', opts:[{v:'oui',l:'Oui, clairement'},{v:'peut',l:'Peut-être ponctuellement'},{v:'non',l:'Non'}]},
+      {id:'q4', text:'Un refus ou un arrêt en cours de tâche serait-il bloquant ?', opts:[{v:'fort',l:'Oui, très bloquant'},{v:'gerable',l:'Gérable avec un plan B'},{v:'non',l:'Non, je peux reprendre'}]},
+      {id:'q5', text:'Ton usage principal de Claude aujourd’hui ?', opts:[{v:'simple',l:'Mails, résumés, contenus courts'},{v:'docs',l:'Analyse de dossiers importants'},{v:'code',l:'Développement ou architecture technique'},{v:'aucun',l:'Je ne l’utilise pas encore'}]},
+    ],
+    getVerdict(a){
+  const lourd = a.q1==='souvent'||a.q2==='oui'||a.q3==='oui';
+  if(a.q5==='simple'&&!lourd) return {cls:'gadget',txt:'⚠️ <strong>Fable serait surdimensionné pour toi.</strong> Pour les mails, résumés et contenus courts, un modèle plus léger sera plus rapide, moins coûteux et largement suffisant.'};
+  if(lourd&&(a.q5==='docs'||a.q5==='code')&&a.q4!=='fort') return {cls:'utile',txt:'✅ <strong>Tu as un vrai cas Fable.</strong> Gros volumes, mission longue, complexité réelle : c’est précisément là que sa puissance peut changer le résultat. Prévois quand même un contrôle humain et un modèle de repli.'};
+  if(lourd&&a.q4==='fort') return {cls:'attente',txt:'⏳ <strong>La puissance t’intéresse, mais la continuité est critique.</strong> Teste Fable sur un dossier non bloquant et prépare une reprise sur Opus avant de l’intégrer à une production sensible.'};
+  if(a.q5==='aucun') return {cls:'attente',txt:'⏳ <strong>Ne commence pas par Fable.</strong> Découvre d’abord Claude avec un modèle standard sur deux ou trois usages concrets. La puissance extrême n’a d’intérêt qu’une fois le besoin clairement identifié.'};
+  return {cls:'attente',txt:'⏳ <strong>À réserver aux missions exceptionnelles.</strong> Ton quotidien ne justifie probablement pas Fable en permanence, mais garde-le comme option pour un dossier massif, une analyse longue ou un projet technique complexe.'};
+}
+  },
+  {
+    id:13, nouveau:true, cat:'Outils', tag:'outil', date:'Juin 2026',
+    photo:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80',
+    title:'Claude peut apprendre votre métier une fois pour toutes. Ça s’appelle un Skill.',
+    excerpt:'Vous expliquez votre façon de faire un devis, un acte, un mail de relance — une seule fois. Claude l’applique pareil à chaque fois, sans que vous ayez à le recadrer. C’est ça, un Skill.',
+    body:`
+<p>Jusqu’ici, chaque conversation avec une IA repartait un peu de zéro. Vous réexpliquiez votre façon de rédiger un devis, les mentions obligatoires de vos actes, le ton de vos relances. À chaque fois. Les Skills changent ça : vous décrivez votre procédure une seule fois, et Claude l’applique de la même manière à chaque demande.</p>
+<p>Concrètement, un Skill, c’est un dossier qui réunit vos instructions, vos modèles et vos exemples. Claude le charge tout seul quand la tâche s’y prête, et seulement à ce moment-là. L’image juste : c’est le manuel qu’on remet à une nouvelle recrue. On explique la méthode une fois, on ne la répète plus jamais.</p>
+<p>Pour un notaire : un Skill qui connaît votre trame d’acte, vos clauses types, vos formules. Pour un courtier : un Skill qui structure vos comparatifs et vos relances dans votre ton. Pour un artisan : un Skill qui transforme vos notes dictées en devis présenté comme les vôtres. À chaque fois, le résultat colle à VOTRE façon de travailler — pas à celle d’un assistant générique.</p>
+<p>Et ce n’est pas réservé aux développeurs : un Skill simple s’écrit en quelques lignes de texte, sans une ligne de code. Là où ça demande du soin, c’est en amont. Pour que Claude reproduise fidèlement votre méthode, il faut d’abord la formuler clairement. Et ça, c’est précisément le travail.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L’avantage</div>Vous arrêtez de vous répéter. Une fois la procédure capturée, Claude l’applique avec la même logique à chaque fois — fini la dérive, fini le résultat «à côté» un jour sur deux. Vos collaborateurs obtiennent le même niveau de sortie que vous, sans connaître vos astuces. C’est votre savoir-faire, rangé et réutilisable.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Un Skill ne vaut que ce que vaut la procédure qu’on lui donne. Si votre méthode est floue dans votre tête, le Skill sera flou aussi. Documenter proprement une fois — vos étapes, vos exemples, vos cas particuliers — c’est un vrai travail de cadrage. Deux points d’attention : n’installez que des Skills de confiance (les vôtres ou ceux d’Anthropic), un Skill mal intentionné peut faire faire n’importe quoi à l’IA ; et créer vos propres Skills demande une offre payante (Pro, Max, Team ou Enterprise).</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Comptez le nombre de fois où vous réexpliquez la même chose à l’IA dans une semaine. Chaque devis recadré, chaque mail repris, chaque «non, pas comme ça». Un Skill bien construit supprime cette friction pour de bon. Le coût, ce n’est pas l’outil — il est inclus dans votre abonnement — c’est le temps de cadrage initial. Une demi-journée pour capturer une procédure que vous répétez 20 fois par mois : le calcul se fait tout seul.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> les Skills, c’est le moment où l’IA arrête d’être un assistant générique pour devenir VOTRE outil métier. Mais le résultat dépend entièrement de la qualité du cadrage. Capturer une procédure proprement, la tester, vous la remettre en main pour que vous soyez autonome : c’est exactement ce qu’on construit ensemble.</div>`,
+    questions:[
+      {id:'q1', text:'Tu réexpliques souvent la même chose à l’IA d’une fois sur l’autre ?', opts:[{v:'oui',l:'Oui, tout le temps'},{v:'parfois',l:'De temps en temps'},{v:'non',l:'Non, pas vraiment'}]},
+      {id:'q2', text:'Tu as des tâches répétitives bien cadrées (devis, actes, mails types) ?', opts:[{v:'bcp',l:'Oui, plein'},{v:'qq',l:'Quelques-unes'},{v:'peu',l:'Pas vraiment'}]},
+      {id:'q3', text:'Quand quelqu’un fait la tâche à ta place, le résultat est au niveau ?', opts:[{v:'non',l:'Rarement, je repasse derrière'},{v:'parfois',l:'Ça dépend'},{v:'oui',l:'Oui, c’est carré'}]},
+      {id:'q4', text:'Tu utilises Claude (ou une autre IA) avec une offre payante ?', opts:[{v:'oui',l:'Oui'},{v:'non',l:'Non, version gratuite'},{v:'sais',l:'Je ne sais pas'}]},
+      {id:'q5', text:'Ta façon de faire ces tâches, elle est écrite quelque part ?', opts:[{v:'tete',l:'Non, c’est dans ma tête'},{v:'partiel',l:'En partie'},{v:'oui',l:'Oui, c’est documenté'}]},
+    ],
+    getVerdict(a){
+  const repet = a.q1==='oui'||a.q1==='parfois';
+  const cadre = a.q2==='bcp'||a.q2==='qq';
+  if(a.q2==='peu') return {cls:'attente',txt:'⏳ <strong>Pas ta priorité tout de suite.</strong> Les Skills brillent sur des tâches répétitives et cadrées. Si ton activité est surtout du cas par cas, le gain est plus limité — on regardera d’autres leviers ensemble.'};
+  if(repet&&cadre&&a.q5==='tete') return {cls:'utile',txt:'✅ <strong>C’est exactement ton cas.</strong> Tu as des procédures répétitives, mais elles sont dans ta tête. Les capturer en Skills, c’est arrêter de te répéter ET rendre ton équipe autonome. Le seul vrai travail, c’est le cadrage — c’est là qu’on intervient.'};
+  if(repet&&a.q3==='non') return {cls:'utile',txt:'✅ <strong>Le bon signal.</strong> Si tu dois toujours repasser derrière, c’est que ta méthode n’est nulle part. Un Skill encode ta façon de faire une fois — et le résultat est au niveau à chaque fois. 30 min pour repérer la première procédure à capturer.'};
+  if(a.q4==='non') return {cls:'attente',txt:'⏳ <strong>Vérifie d’abord ton offre.</strong> Créer tes propres Skills demande une offre payante. Mais si tu as des procédures répétitives, l’investissement se rentabilise vite — on fait le point ensemble.'};
+  return {cls:'attente',txt:'⏳ <strong>À creuser selon ton activité.</strong> Tu as peut-être des procédures à capturer sans le savoir. 30 minutes pour repérer ce qui se répète chez toi et ce qui mérite un Skill.'};
+}
+  },
+  {
+    id:14, nouveau:true, cat:'Actu IA', tag:'actu', date:'Juin 2026',
+    photo:'https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&q=80',
+    title:'OpenAI Codex code à votre place. Mais vous n’êtes pas développeur — alors ça vous concerne ?',
+    excerpt:'Codex écrit du code, corrige des bugs, automatise des tâches techniques. C’est puissant. Mais c’est un outil de développeur. Voici la seule situation où ça change vraiment quelque chose pour votre activité.',
+    body:`
+<p>Codex, c’est l’agent de développement d’OpenAI. Vous lui décrivez ce que vous voulez, il écrit le code, le teste, corrige ses propres erreurs et vous rend un résultat. Depuis peu, il tourne même à distance : vous lancez une tâche depuis votre téléphone, elle s’exécute sur votre ordinateur, et vous validez les actions à distance.</p>
+<p>Soyons direct : c’est un outil de développeur. Si votre métier, c’est le notariat, l’immobilier, le BTP ou l’assurance, vous n’allez pas écrire de logiciel. La plupart des titres que vous voyez passer sur Codex ne vous concernent pas — et il n’y a aucune raison de culpabiliser de «ne pas suivre».</p>
+<p>Il y a quand même une situation où ça compte pour vous : si vous faites développer ou maintenir quelque chose. Un site, un formulaire, un petit outil interne, une automatisation. Aujourd’hui, ce type de prestation passe par un développeur. Avec un agent comme Codex, une partie de ce travail technique se fait plus vite et pour moins cher. Ça ne veut pas dire que vous le ferez vous-même — ça veut dire que la personne qui construit vos outils va plus vite, et que ça devrait se voir sur la facture.</p>
+<p>L’autre nouveauté qui mérite votre attention : ces agents savent désormais mener une tâche du début à la fin, en autonomie, jusqu’à vérification. C’est un signal de fond — le travail technique se délègue de plus en plus à des agents. Mais pour vous, à court terme, ça reste un sujet de prestataire, pas un outil du quotidien.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L’avantage</div>Si vous faites construire des outils (site, automatisations, mini-applis), le travail technique va plus vite et coûte moins cher. Ce n’est pas vous qui codez — c’est que la personne qui le fait pour vous est démultipliée. À périmètre égal, une presta qui prenait une semaine peut en prendre deux jours.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Codex ne s’adresse pas à un utilisateur non technique. Ce n’est pas «ChatGPT en mieux» pour rédiger vos mails — c’est un outil pour produire du logiciel. Le piège serait de vous abonner ou de passer du temps dessus en pensant que ça va transformer votre quotidien métier. Pour 90 % de ce que vous faites, ce n’est pas l’outil. Le bon réflexe : savoir que ça existe, pour en parler à celui qui construit vos outils — pas pour vous y mettre vous-même.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Le calcul ne se fait pas sur votre temps à vous, mais sur vos prestations techniques. Si vous payez du développement (site, outil, automatisation), demandez à votre prestataire s’il utilise ce type d’agent — et ce que ça change sur le délai et le prix. C’est là que se trouve votre gain, pas dans un énième abonnement.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Codex est un excellent outil… pour les développeurs. Pour vous, c’est un sujet à connaître, pas à adopter. Le vrai levier de votre côté, ce n’est pas d’apprendre à coder avec une IA — c’est d’avoir les bons outils métier construits pour vous. Et ça, ça se cadre.</div>`,
+    questions:[
+      {id:'q1', text:'Tu écris du code ou tu développes des logiciels dans ton activité ?', opts:[{v:'oui',l:'Oui, régulièrement'},{v:'parfois',l:'Un peu, à l’occasion'},{v:'non',l:'Non, jamais'}]},
+      {id:'q2', text:'Tu fais développer ou maintenir un site, un outil ou des automatisations ?', opts:[{v:'oui',l:'Oui'},{v:'projet',l:'Un projet en cours / j’y pense'},{v:'non',l:'Non'}]},
+      {id:'q3', text:'Tu paies un prestataire technique aujourd’hui ?', opts:[{v:'oui',l:'Oui'},{v:'parfois',l:'Ponctuellement'},{v:'non',l:'Non'}]},
+      {id:'q4', text:'Quand tu vois passer une actu technique sur l’IA, tu ressens quoi ?', opts:[{v:'perdu',l:'Ça me dépasse un peu'},{v:'curieux',l:'Curieux mais pas concerné'},{v:'chaud',l:'Ça m’intéresse, je creuse'}]},
+      {id:'q5', text:'Ce que tu cherches avec l’IA, c’est plutôt…', opts:[{v:'quotidien',l:'Gagner du temps sur mon quotidien'},{v:'outils',l:'Avoir des outils métier sur mesure'},{v:'sais',l:'Je ne sais pas encore'}]},
+    ],
+    getVerdict(a){
+  const presta = a.q2==='oui'||a.q2==='projet'||a.q3==='oui'||a.q3==='parfois';
+  if(a.q1==='oui') return {cls:'utile',txt:'✅ <strong>Là, ça te parle vraiment.</strong> Tu développes — Codex et les agents de code peuvent sérieusement accélérer ton travail. Ce n’est pas le cœur de ce qu’on fait, mais on peut t’aider à cadrer où l’agentique apporte le plus.'};
+  if(a.q1==='non'&&presta) return {cls:'utile',txt:'✅ <strong>Ton angle, c’est la facture.</strong> Tu ne codes pas, mais tu fais construire des outils. Demande à ton prestataire s’il utilise ce type d’agent — ça doit se voir sur le délai et le prix. Et si tu veux des outils métier pensés pour toi, c’est exactement notre terrain.'};
+  if(a.q1==='non'&&a.q5==='outils') return {cls:'utile',txt:'✅ <strong>Codex n’est pas pour toi — mais ton besoin, si.</strong> Tu ne veux pas coder, tu veux des outils métier sur mesure. C’est précisément ce qu’on construit : on s’occupe de la technique, tu récupères l’outil prêt à l’emploi.'};
+  if(a.q1==='non'&&a.q5==='quotidien') return {cls:'gadget',txt:'⚠️ <strong>Oublie Codex pour l’instant.</strong> Ton besoin, c’est de gagner du temps au quotidien — pas de produire du logiciel. ChatGPT ou Claude bien paramétrés feront bien plus pour toi. On regarde tes vrais cas d’usage.'};
+  return {cls:'attente',txt:'⏳ <strong>Pas ta priorité immédiate.</strong> Codex est un outil de dev. Si tu fais construire des outils un jour, garde-le en tête pour ton prestataire. Sinon, on se concentre sur ce qui te fait gagner du temps maintenant.'};
+}
+  },
+  {
+    id:11, cat:'Actu IA', tag:'actu', date:'Mai 2026',
+    photo:'https://images.unsplash.com/photo-1679403766665-67ed6cd2df30?w=800&q=80',
+    title:'GPT-5.5 est sorti. Pour vous, ça change quoi par rapport à GPT-5.4 ?',
+    excerpt:'OpenAI a sorti GPT-5.5 fin avril. Plus rapide, meilleur en maths et en code. Mais si vous n\'écrivez pas de code et que vous ne payez pas à l\'API — est-ce que ça vous concerne vraiment ?',
+    body:`
+<p>OpenAI a sorti GPT-5.5 (nom de code « Spud ») le 23 avril 2026. Le discours officiel : il est plus rapide, il se débrouille mieux sur les problèmes de mathématiques et de code, et il coûte 5 dollars en entrée et 30 dollars en sortie par million de tokens côté API.</p>
+<p>Traduisons. « Côté API », ça veut dire : pour les développeurs qui branchent GPT dans leurs propres logiciels. Si vous utilisez ChatGPT depuis l'application ou le site, vous n'êtes pas concerné par ces prix — vous payez votre abonnement habituel, point. Et « meilleur en maths et en code » : si votre métier n'est pas d'écrire du code, ce n'est pas votre critère.</p>
+<p>Ce qui change réellement pour vous tient en deux mots : vitesse et fiabilité. Les réponses arrivent plus vite, et le modèle se trompe un peu moins. Concrètement : une annonce immobilière rédigée en quelques secondes au lieu d'une dizaine, un résumé de bail commercial un peu plus fidèle, une série de relances clients générée sans relire trois fois pour corriger. Ce ne sont pas des révolutions. Ce sont des frictions en moins, tous les jours.</p>
+<p>Pour un courtier qui prépare ses mails de relance, un artisan qui structure un devis à partir de notes dictées, un notaire qui résume un acte : la différence avec GPT-5.4 est réelle mais discrète. Vous ne changez rien à votre façon de travailler. L'outil est juste un peu plus rapide et un peu plus sûr.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Si vous utilisez déjà ChatGPT au quotidien, la mise à jour est automatique et gratuite sur les offres payantes. Vous gagnez en vitesse et en fiabilité sans rien faire, sans rien réapprendre. C'est le genre de progrès qui ne se voit pas en une fois, mais qui se sent au bout d'une semaine.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Une nouvelle version n'a jamais rendu un mauvais usage bon. Si vous donnez des consignes floues à l'IA, GPT-5.5 vous répondra plus vite — mais toujours à côté. Le facteur qui fait la différence, ce n'est pas la version du modèle : c'est la qualité de ce que vous lui demandez. Et ça, aucune mise à jour ne le règle à votre place.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Changer d'abonnement pour la dernière version « parce que c'est la dernière » : inutile. Si vous êtes déjà sur une offre payante, vous l'avez. Si vous êtes sur la version gratuite et que vous l'utilisez tous les jours pour votre travail, les 20€/mois de l'offre payante se rentabilisent dès la première heure de temps gagnée. Le vrai investissement n'est pas l'abonnement — c'est d'apprendre à bien s'en servir.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> GPT-5.5 est une bonne mise à jour, mais ce n'est pas une raison de tout changer. Si vous utilisez déjà l'outil, vous l'avez déjà. Si vous ne l'utilisez pas encore, ce n'est pas la version qui vous freine — c'est de ne pas avoir été accompagné pour démarrer sur vos vrais cas métier. C'est là que se joue le vrai écart.</div>`,
+    questions:[
+      {id:'q1', text:'Tu utilises ChatGPT ou un outil équivalent dans ton travail aujourd\'hui ?', opts:[{v:'oui',l:'Oui, régulièrement'},{v:'parfois',l:'De temps en temps'},{v:'non',l:'Pas encore'}]},
+      {id:'q2', text:'Tu es sur la version gratuite ou une version payante ?', opts:[{v:'payant',l:'Version payante'},{v:'gratuit',l:'Version gratuite'},{v:'sais',l:'Je ne sais pas trop'}]},
+      {id:'q3', text:'Pour quel type de tâches tu t\'en sers le plus ?', opts:[{v:'redac',l:'Rédaction (mails, annonces, docs)'},{v:'synth',l:'Résumer ou analyser des documents'},{v:'rien',l:'Je ne m\'en sers pas vraiment'}]},
+      {id:'q4', text:'Tu as déjà eu l\'impression que l\'IA te répondait à côté de ta demande ?', opts:[{v:'souvent',l:'Oui, souvent'},{v:'parfois',l:'Parfois'},{v:'rare',l:'Rarement, j\'ai l\'habitude'}]},
+      {id:'q5', text:'Tu cours après les nouvelles versions et les nouveaux outils IA ?', opts:[{v:'oui',l:'Oui, j\'aime tester'},{v:'non',l:'Non, je veux juste que ça marche'},{v:'perdu',l:'Je me sens un peu dépassé par le rythme'}]},
+    ],
+    getVerdict(a){
+  const usage = a.q1==='oui'||a.q1==='parfois';
+  const cote = a.q4==='souvent'||a.q4==='parfois';
+  if(a.q1==='non') return {cls:'attente',txt:'⏳ <strong>Ce n\'est pas la version qui compte pour toi.</strong> Tu n\'utilises pas encore l\'IA — donc GPT-5.5 ou GPT-5.4, peu importe. Ce qui te ferait gagner du temps, c\'est de démarrer sur 2 ou 3 cas concrets de ton métier. C\'est exactement ce qu\'on fait en premier.'};
+  if(usage&&a.q2==='gratuit') return {cls:'utile',txt:'✅ <strong>Tu t\'en sers déjà, mais en gratuit.</strong> Tu te prives de la vitesse et de la fiabilité de la dernière version. Si l\'IA fait partie de ton quotidien pro, l\'offre payante se rentabilise en une heure. On voit ensemble si ça vaut le coup pour toi.'};
+  if(usage&&cote) return {cls:'utile',txt:'✅ <strong>Le problème n\'est pas la version.</strong> Si l\'IA te répond souvent à côté, ce n\'est pas GPT-5.5 qui réglera ça — c\'est la façon de lui parler. Une demi-journée pour apprendre à cadrer tes demandes, et tu gagnes plus qu\'avec n\'importe quelle mise à jour.'};
+  if(usage&&a.q2==='payant') return {cls:'utile',txt:'✅ <strong>Tu as déjà GPT-5.5.</strong> La mise à jour est automatique sur ton offre. La vraie marge de progression maintenant, c\'est l\'usage : structurer tes prompts métier pour en tirer le maximum. C\'est là qu\'on peut t\'aider.'};
+  return {cls:'attente',txt:'⏳ <strong>À voir selon ton usage.</strong> Tu as des éléments qui pourraient justifier d\'aller plus loin. 30 minutes ensemble pour faire le point sur ta façon d\'utiliser l\'IA et ce qui te ferait vraiment gagner du temps.'};
+}
+  },
+  {
+    id:12, cat:'Systèmes', tag:'systeme', date:'Mai 2026',
+    photo:'https://images.unsplash.com/photo-1516382799247-87df95d790b7?w=800&q=80',
+    title:'Vos clients vous cherchent dans ChatGPT, plus seulement sur Google. C\'est le GEO.',
+    excerpt:'« Agent immo à Bordeaux », « artisan BTP en Gironde » : de plus en plus, ces recherches se font dans ChatGPT, Perplexity ou Gemini. Si votre site n\'est pas lisible par ces IA, vous n\'existez pas pour elles.',
+    body:`
+<p>Posez-vous la question : la dernière fois que vous avez cherché un prestataire, un horaire, une définition — êtes-vous allé sur Google, ou avez-vous demandé directement à ChatGPT ? De plus en plus de gens posent leur question à une IA et lisent la réponse, sans jamais cliquer sur un lien. Vos clients font pareil.</p>
+<p>Quand quelqu'un demande à ChatGPT, à Claude, à Perplexity ou à Gemini « quel notaire pour une succession à Blanquefort » ou « qui fait de la rénovation énergétique en Gironde », l'IA ne renvoie pas dix liens bleus. Elle donne une réponse, et elle cite quelques noms. La vraie question, désormais, c'est : est-ce que votre nom en fait partie ?</p>
+<p>Ces IA construisent leurs réponses en lisant des sites. Si le vôtre est clair, bien structuré, avec des informations cohérentes — votre métier, votre zone, vos services, vos coordonnées — vous avez une chance d'être compris et cité. S'il est confus, daté, ou si vos informations se contredisent d'un endroit à l'autre du web, l'IA passe à côté. Et vous devenez invisible pour une part croissante de vos prospects.</p>
+<p>Ça porte un nom : le GEO, pour Generative Engine Optimization. C'est au moteur de réponse génératif ce que le SEO était au moteur de recherche. Le principe change : on n'optimise plus seulement pour être en première page, on optimise pour être la réponse. Pour un agent immobilier, un courtier, un artisan ou une profession libérale ancrée localement, c'est en train de devenir un vrai sujet de visibilité — pas dans cinq ans, maintenant.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Très peu de pros s'en occupent aujourd'hui. Ceux qui structurent leur présence dès maintenant pour être lisibles par les IA prennent une avance réelle — au moment précis où ces usages explosent. Être la réponse citée, c'est une visibilité qu'un concurrent ne peut pas vous racheter d'un simple clic comme une pub.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Personne ne peut vous garantir d'apparaître dans ChatGPT — les IA décident seules de ce qu'elles citent, et leurs règles évoluent. Méfiez-vous de quiconque vous vend « la première place dans ChatGPT ». Ce qui se travaille, c'est la lisibilité de votre présence : un site clair, des informations cohérentes partout, des réponses aux vraies questions de vos clients. On augmente vos chances. On ne signe pas un miracle.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Un prospect qui demande à une IA « un bon courtier près de chez moi » et qui tombe sur votre nom, c'est un contact qualifié qui ne vous a rien coûté en publicité. À l'inverse, être invisible sur ce canal pendant que vos concurrents y apparaissent, c'est un manque à gagner silencieux — vous ne voyez même pas les clients que vous ne recevez pas. Le coût n'est pas dans l'action. Il est dans l'inaction.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Le GEO n'est pas un gadget, et ce n'est pas non plus de la magie. C'est tôt — et c'est précisément pour ça qu'il faut s'y mettre. Commencer par un diagnostic simple : qu'est-ce que les IA disent de vous aujourd'hui, et votre site est-il seulement lisible par elles ? C'est le point de départ. Le reste se construit ensuite, étape par étape.</div>`,
+    questions:[
+      {id:'q1', text:'Tu as un site internet pour ton activité ?', opts:[{v:'oui',l:'Oui'},{v:'reseaux',l:'Non, juste des réseaux sociaux'},{v:'non',l:'Non, rien en ligne'}]},
+      {id:'q2', text:'Ton site est à jour (services, zone, coordonnées) ?', opts:[{v:'ajour',l:'Oui, à jour'},{v:'vieux',l:'Il date un peu'},{v:'sais',l:'Aucune idée'}]},
+      {id:'q3', text:'Tu as déjà tapé ton nom ou ton métier dans ChatGPT ou Perplexity pour voir ce qui sort ?', opts:[{v:'oui',l:'Oui, j\'ai testé'},{v:'non',l:'Non, jamais'},{v:'cest',l:'C\'est quoi Perplexity ?'}]},
+      {id:'q4', text:'Aujourd\'hui, comment tes nouveaux clients te trouvent le plus souvent ?', opts:[{v:'bao',l:'Bouche-à-oreille'},{v:'google',l:'Google / recherche en ligne'},{v:'reseaux',l:'Réseaux sociaux'},{v:'sais',l:'Je ne sais pas vraiment'}]},
+      {id:'q5', text:'Ta visibilité en ligne, c\'est un sujet pour toi en ce moment ?', opts:[{v:'oui',l:'Oui, ça me préoccupe'},{v:'curieux',l:'Curieux, mais sans plus'},{v:'non',l:'Non, j\'ai assez de clients'}]},
+      {id:'q6', text:'Tu dépends beaucoup de ton ancrage local (clients de ta région) ?', opts:[{v:'oui',l:'Oui, l\'essentiel de mon activité'},{v:'moyen',l:'En partie'},{v:'non',l:'Non, je travaille partout / à distance'}]},
+    ],
+    getVerdict(a){
+  const local = a.q6==='oui'||a.q6==='moyen';
+  const sujet = a.q5==='oui'||a.q5==='curieux';
+  const jamais = a.q3==='non'||a.q3==='cest';
+  if(a.q1==='non') return {cls:'utile',txt:'✅ <strong>Tu pars d\'une feuille blanche — et c\'est une chance.</strong> Pas de site, ça veut dire invisible pour les IA comme pour Google. Mais ça veut dire aussi qu\'on peut construire directement quelque chose de lisible par les moteurs génératifs, sans corriger d\'existant. On commence par les bases.'};
+  if(a.q1==='oui'&&local&&jamais) return {cls:'utile',txt:'✅ <strong>C\'est exactement ton sujet.</strong> Tu as un site, ton activité est locale, et tu n\'as jamais vérifié ce que les IA disent de toi. C\'est le point de départ idéal : un diagnostic simple pour savoir si tu es lisible — et corriger ce qui te rend invisible.'};
+  if(a.q1==='reseaux') return {cls:'attente',txt:'⏳ <strong>Les réseaux ne suffisent pas ici.</strong> Les IA s\'appuient surtout sur des sites web pour leurs réponses. Avec uniquement des réseaux sociaux, tu es difficilement « citable ». Un site simple mais bien structuré changerait la donne. On regarde ce qui est réaliste pour toi.'};
+  if(a.q1==='oui'&&sujet) return {cls:'utile',txt:'✅ <strong>Tu te poses déjà la bonne question.</strong> Ta visibilité te préoccupe et tu as une présence en ligne à valoriser. Le GEO est la suite logique du référencement classique. Première étape : voir où tu en es, et identifier les 3 corrections qui comptent vraiment.'};
+  if(a.q5==='non') return {cls:'gadget',txt:'⚠️ <strong>Pas une urgence pour toi.</strong> Tu as assez de clients et la visibilité n\'est pas ton sujet du moment. Garde juste l\'info en tête : le jour où tu voudras développer, le GEO sera un levier. Reviens à ce moment-là.'};
+  return {cls:'attente',txt:'⏳ <strong>Un sujet à explorer.</strong> Tu as des éléments qui méritent un coup d\'œil, d\'autres moins urgents. 30 minutes pour regarder ensemble ce que les IA disent de toi aujourd\'hui — et décider si ça vaut le coup d\'agir maintenant.'};
+}
+  },
+  {
+    id:1, cat:'Actu IA', tag:'actu', date:'Avril 2026',
+    photo:'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80',
+    title:'Claude peut travailler sur votre ordinateur. Ce que ça implique vraiment.',
+    excerpt:'Il trie vos mails, range vos fichiers, remplit vos tableaux. Sans que vos données quittent votre bureau. Mais il y a une condition que personne ne mentionne.',
+    body:`
+<p>Claude peut maintenant ouvrir vos applications, lire vos fichiers, rédiger des emails directement dans votre messagerie, mettre à jour un tableau Excel — tout ça sur votre propre ordinateur. Sans passer par le cloud. Vos données restent chez vous.</p>
+<p>Pour un notaire, un courtier, un cabinet comptable : c'est la réponse à la question RGPD que tout le monde se posait. Vous n'envoyez rien nulle part. Claude travaille en local, sur ce que vous lui montrez.</p>
+<p>Un artisan qui fait ses devis sur Excel ? Il peut dicter ses postes à Claude le matin, et retrouver un devis structuré prêt à relire. Un agent immobilier ? Claude ouvre sa messagerie, trie les demandes entrantes, prépare les réponses types. Le tout sans copier-coller.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Un outil = une secrétaire qui travaille sur votre poste. Elle trie, rédige, range, relance. Sans abonnement cloud, sans données qui circulent. Pour les professions réglementées, c'est une rupture.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Votre ordinateur doit être allumé pour que Claude travaille. Si vous lui demandez de trier vos mails chaque matin à 7h — et que votre PC est éteint — ça ne fonctionne pas. Soit vous avez un poste dédié qui tourne en permanence, soit vous intégrez ça dans une refonte de votre organisation. Ce n'est pas un outil qu'on branche en 10 minutes. C'est un outil qu'on configure une fois — bien — et qui tourne ensuite.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Claude Max : 90€/mois. Si ça vous remplace 10h de tâches de secrétariat par semaine — à 25€/h de valeur temps — vous êtes à 1 000€ de valeur produite pour 90€ investis. La question n'est pas "est-ce que c'est cher". La question c'est : combien coûte une heure de votre temps ?</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Oui, ça vaut le coup. Mais il faut soit une organisation déjà bien rodée où on branche dessus, soit décider que c'est le bon moment pour remettre son organisation à plat. Pas les deux en même temps. Un accompagnement au départ, et ensuite ça tourne.</div>`,
+    questions:[
+      {id:'q1', text:'Combien d\'heures par semaine tu passes à traiter tes emails professionnels ?', opts:[{v:'peu',l:'Moins d\'1h'},{v:'moyen',l:'1 à 3h'},{v:'beaucoup',l:'Plus de 3h'}]},
+      {id:'q2', text:'Tu as déjà eu peur d\'envoyer un document client dans une IA en ligne ?', opts:[{v:'oui',l:'Oui, j\'évite ça'},{v:'non',l:'Non, je le fais sans trop réfléchir'},{v:'sais',l:'Je ne savais pas que c\'était un problème'}]},
+      {id:'q3', text:'Tu utilises l\'IA aujourd\'hui sur ton ordinateur ou uniquement en ligne ?', opts:[{v:'local',l:'Rien en local, tout en ligne'},{v:'mixte',l:'Les deux'},{v:'aucun',l:'Je n\'utilise pas encore l\'IA'}]},
+      {id:'q4', text:'Quand tu finis ta journée, il reste souvent des tâches de gestion non faites ?', opts:[{v:'oui',l:'Oui, presque toujours'},{v:'parfois',l:'Parfois, ça déborde'},{v:'non',l:'Non, je gère bien'}]},
+      {id:'q5', text:'Est-ce qu\'un ordinateur allumé en permanence au bureau est envisageable pour toi ?', opts:[{v:'oui',l:'Oui, j\'ai un poste fixe'},{v:'non',l:'Non, je suis mobile ou j\'éteins tout'},{v:'sais',l:'Je ne sais pas ce que ça implique'}]},
+    ],
+    getVerdict(a){
+  const vol = a.q1==='beaucoup';
+  const peur = a.q2==='oui';
+  const local = a.q5==='oui';
+  const deborde = a.q4==='oui'||a.q4==='parfois';
+  if(vol&&peur&&local) return {cls:'utile',txt:'✅ <strong>Fait pour toi.</strong> Tu passes beaucoup de temps sur tes emails, tu es vigilant sur les données, et tu as un poste fixe. C\'est exactement le profil pour qui cette fonctionnalité a été conçue.'};
+  if(vol&&deborde&&!local) return {cls:'attente',txt:'⏳ <strong>Utile, mais à planifier.</strong> Le volume justifie l\'outil. Sans poste fixe, tu peux quand même l\'utiliser manuellement — tu lances Claude quand tu en as besoin. Moins puissant, mais déjà utile.'};
+  if(a.q1==='peu') return {cls:'gadget',txt:'⚠️ <strong>Pas ta priorité.</strong> Moins d\'1h d\'emails par semaine, le gain ne justifie pas la configuration. Commence par d\'autres usages plus rapides.'};
+  return {cls:'attente',txt:'⏳ <strong>À explorer.</strong> Tu as des éléments qui correspondent, d\'autres moins. 30 minutes ensemble pour voir si ça colle à ton organisation.'};
+}
+  },
+  {
+    id:2, cat:'Actu IA', tag:'actu', date:'Avril 2026',
+    photo:'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80',
+    title:'GPT-5.4 est sorti. Ce qui change vraiment — et ce qui ne change pas — pour vous.',
+    excerpt:'OpenAI a sorti GPT-5.4. J\'ai passé une semaine à le tester sur des cas concrets. Ce n\'est pas un gadget. Ce n\'est pas non plus une révolution pour tout le monde.',
+    body:`
+<p>GPT-5.4 est sorti début mars. Réduction des erreurs de 33% par rapport à la version précédente. Fenêtre de contexte d'1 million de tokens — soit environ 750 pages de texte qu'il peut lire et traiter en une seule fois. Et des capacités d'usage de l'ordinateur intégrées.</p>
+<p>J'ai testé pendant une semaine sur des cas réels : annonces immobilières, analyse de CCTP pour un artisan BTP, résumé d'un bail commercial de 40 pages, emails de relance pour un courtier. Ce que j'ai vu : la qualité est au rendez-vous. Les textes sont plus fluides, les analyses plus précises, et surtout — il se trompe moins.</p>
+<p>La vraie différence utile pour les pros que j'accompagne : les documents longs. Avant, vous pouviez lui donner 20 pages max. Maintenant, vous lui collez un dossier entier — contrat, annexes, conditions générales — et il vous sort une synthèse propre en 3 minutes. Pour un juriste, un courtier en assurance, un agent immo qui lit des diagnostics : c'est concret.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Documents longs enfin gérés. Moins d'erreurs. Des capacités agentiques intégrées — il peut agir sur votre ordinateur, pas seulement répondre. Et GPT-5.4 mini est disponible sur abonnement gratuit.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>GPT-5.4 Thinking (le meilleur niveau) est réservé aux abonnements Plus et Pro — à partir de 20€/mois. Si vous n'êtes pas encore abonné et que vous n'avez pas de pratique régulière, cette mise à jour ne change rien pour vous aujourd'hui. Le meilleur outil du monde ne vous sera utile que si vous savez l'utiliser.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>20€/mois pour Plus. Si vous gagnez 1h par semaine sur la rédaction et l'analyse — à votre taux horaire — vous êtes rentable dès le premier mois. La vraie question : est-ce que vous l'utilisez assez pour en tirer la valeur ?</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Si vous avez déjà un abonnement et une pratique régulière — passez dessus, c'est mieux. Si vous démarrez — commencez. La version que vous utilisez déjà suffit pour apprendre. On s'occupe de l'upgrade quand vous l'exploitez vraiment.</div>`,
+    questions:[
+      {id:'q1', text:'Tu utilises déjà ChatGPT ou Claude régulièrement dans ton travail ?', opts:[{v:'oui',l:'Oui, au moins 3 fois par semaine'},{v:'parfois',l:'De temps en temps'},{v:'non',l:'Non ou presque jamais'}]},
+      {id:'q2', text:'Il t\'arrive de travailler avec des documents de plus de 20 pages — contrats, dossiers, cahiers des charges ?', opts:[{v:'oui',l:'Oui, régulièrement'},{v:'parfois',l:'Parfois'},{v:'non',l:'Rarement ou jamais'}]},
+      {id:'q3', text:'Quand tu lis un long document, tu te retrouves souvent à chercher une info précise dedans ?', opts:[{v:'oui',l:'Oui, ça prend du temps'},{v:'non',l:'Non, je lis tout en entier'},{v:'evite',l:'J\'évite les longs documents'}]},
+      {id:'q4', text:'Tu as un abonnement payant à un outil IA (ChatGPT Plus, Claude Pro...) ?', opts:[{v:'oui',l:'Oui'},{v:'non',l:'Non, version gratuite uniquement'},{v:'sais',l:'Je ne sais pas ce que j\'ai'}]},
+      {id:'q5', text:'Tu te souviens d\'un moment où tu as perdu du temps à chercher une info dans un document ?', opts:[{v:'oui',l:'Oui, ça m\'arrive souvent'},{v:'parfois',l:'Parfois'},{v:'non',l:'Non, je suis organisé'}]},
+    ],
+    getVerdict(a){
+  const docs = a.q2==='oui'||a.q2==='parfois';
+  const cherche = a.q3==='oui'||a.q5==='oui';
+  const usage = a.q1==='oui';
+  const abo = a.q4==='oui';
+  if(usage&&docs&&cherche) return {cls:'utile',txt:'✅ <strong>GPT-5.4 change quelque chose pour toi.</strong> Tu utilises déjà l\'IA, tu travailles avec des documents longs et tu perds du temps à chercher. La fenêtre de contexte élargie va te faire gagner des heures.'};
+  if(!usage) return {cls:'attente',txt:'⏳ <strong>Commence d\'abord.</strong> La mise à jour n\'a de sens que si tu utilises déjà l\'IA. La version gratuite suffit pour démarrer — on s\'occupe de l\'upgrade ensuite.'};
+  if(!docs) return {cls:'gadget',txt:'⚠️ <strong>Pas ta priorité aujourd\'hui.</strong> La grande nouveauté de GPT-5.4, c\'est les longs documents. Si tu n\'en traites pas souvent, le gain est limité.'};
+  return {cls:'utile',txt:'✅ <strong>Utile.</strong> Tu as les bons usages. Si tu n\'es pas encore abonné, un Plus à 20€/mois se rembourse vite sur le temps gagné.'};
+}
+  },
+  {
+    id:3, cat:'Outils', tag:'outil', date:'Mars 2026',
+    photo:'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80',
+    title:'Workflow, automation, agent IA : trois mots. Trois réalités très différentes. Et un coût caché que personne ne mentionne.',
+    excerpt:'Ces trois mots circulent partout. Parfois pour parler de la même chose. Parfois pour vendre des prestations à 5 000€ qui valent 500€. Voilà ce que c\'est vraiment.',
+    body:`
+<p>On va clarifier une fois pour toutes. Parce que la confusion coûte cher — en mauvais choix, en mauvaises dépenses, et en attentes mal calibrées.</p>
+
+<p><strong>Un workflow, c'est une recette de cuisine.</strong> Étape 1, étape 2, étape 3. Toujours dans le même ordre. Un client remplit un formulaire → un email part automatiquement → une fiche s'ouvre dans votre tableau de suivi. Pas d'intelligence. Pas de décision. Juste de l'exécution. C'est simple, fiable, peu coûteux. Et pour 80% des besoins que j'identifie chez mes clients, c'est largement suffisant.</p>
+
+<p><strong>Une automation, c'est un workflow un peu plus intelligent.</strong> Il peut prendre une décision simple : si le client a coché "urgent", l'email part avec un objet différent. Si c'est un nouveau client, une fiche CRM se crée. C'est toujours de la logique conditionnelle — pas d'IA à proprement parler. Accessible, rapide à mettre en place, pas cher.</p>
+
+<p><strong>Un agent IA, c'est autre chose.</strong> Il lit une situation, il l'interprète, il décide quoi faire. Il peut lire un email entrant, comprendre qu'il s'agit d'une réclamation urgente d'un client prioritaire, rédiger une réponse adaptée, l'envoyer, et créer une tâche de suivi — sans que vous ayez rien paramétré pour ce cas précis. C'est puissant. Et c'est là que ça se complique.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage des agents IA</div>Ils gèrent les situations non prévues. Là où un workflow s'arrête parce qu'il ne reconnaît pas le cas, un agent s'adapte. Pour des volumes importants, des cas complexes, des process qui varient : c'est un gain de temps considérable.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte — et le coût caché</div>Un agent IA, ce n'est pas juste une automation "avec de l'IA dedans". C'est un système qui consomme des crédits API à chaque action. Chaque appel à l'IA coûte de l'argent — quelques centimes à quelques dizaines de centimes selon le modèle. Sur 1 000 traitements par mois, ça chiffre. Et il faut en plus payer l'abonnement à l'outil d'orchestration. Un agent mal conçu peut coûter plus cher qu'il ne rapporte. La configuration initiale est aussi plus longue et demande une vraie expertise.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Workflow simple : 0 à 50€/mois. Automation intermédiaire : 50 à 150€/mois. Agent IA sur-mesure : configuration 490 à 890€ + crédits API variables selon usage. La règle : on commence toujours par le workflow. Si le workflow ne suffit pas, on passe à l'automation. L'agent IA, c'est l'étape 3 — quand les deux premières ont atteint leurs limites.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Ne vous laissez pas vendre un agent IA si un workflow résout votre problème. Et ne vous arrêtez pas à un workflow si votre volume et votre complexité méritent mieux. Le bon outil, c'est celui qui résout votre problème réel — pas le plus impressionnant à présenter.</div>`,
+    questions:[
+      {id:'q1', text:'Dans ta semaine, il y a des tâches que tu refais exactement de la même façon chaque fois ?', opts:[{v:'oui',l:'Oui, plusieurs'},{v:'parfois',l:'Quelques-unes'},{v:'non',l:'Non, chaque situation est différente'}]},
+      {id:'q2', text:'Combien de fois par semaine tu fais une action manuelle que tu pourrais supprimer si c\'était automatique ?', opts:[{v:'peu',l:'1 à 3 fois'},{v:'moyen',l:'4 à 10 fois'},{v:'beaucoup',l:'Plus de 10 fois'}]},
+      {id:'q3', text:'Tu as déjà entendu parler d\'automatisation ou de workflow dans ton secteur ?', opts:[{v:'oui',l:'Oui et ça m\'intéresse'},{v:'entendu',l:'Oui mais je ne sais pas par où commencer'},{v:'non',l:'Non, pas vraiment'}]},
+      {id:'q4', text:'Si tu pouvais supprimer une seule tâche répétitive de ta semaine, laquelle vient en tête en premier ?', opts:[{v:'emails',l:'Les emails et relances'},{v:'admin',l:'La paperasse et les fiches'},{v:'planning',l:'La gestion du planning et des RDV'},{v:'rien',l:'Je ne vois pas vraiment'}]},
+      {id:'q5', text:'Tu as déjà essayé de mettre en place quelque chose d\'automatique — même simple — dans ton activité ?', opts:[{v:'oui',l:'Oui, avec plus ou moins de succès'},{v:'non',l:'Non, tout est encore manuel'},{v:'tente',l:'J\'ai essayé mais abandonné'}]},
+      {id:'q6', text:'Est-ce que tu gères tout ça seul ou tu as une équipe ou une assistante ?', opts:[{v:'seul',l:'Seul'},{v:'equipe',l:'Avec une équipe'},{v:'partiel',l:'Avec un peu d\'aide externe'}]},
+    ],
+    getVerdict(a){
+  const repet = a.q1==='oui'||a.q1==='parfois';
+  const vol = a.q2==='beaucoup'||a.q2==='moyen';
+  const seul = a.q6==='seul';
+  const tache = a.q4!=='rien';
+  if(repet&&vol&&tache) return {cls:'utile',txt:'✅ <strong>Un workflow change ta vie.</strong> Tu as des tâches répétitives, un volume significatif, et tu sais déjà ce qui te prend le plus de temps. C\'est exactement là qu\'on commence. Résultat en une demi-journée.'};
+  if(!repet) return {cls:'attente',txt:'⏳ <strong>Plutôt un agent IA qu\'un workflow.</strong> Si chaque situation est différente, un système fixe ne suffira pas. Un agent IA qui s\'adapte sera plus pertinent — mais c\'est l\'étape d\'après.'};
+  if(a.q2==='peu') return {cls:'gadget',txt:'⚠️ <strong>Moins de 3 actions manuelles par semaine.</strong> La mise en place prend plus de temps que le gain. Note l\'idée pour plus tard, quand ton volume augmente.'};
+  return {cls:'utile',txt:'✅ <strong>Bonne base.</strong> Tu as des tâches à automatiser. On identifie la plus coûteuse en temps et on la règle en premier.'};
+}
+  },
+  {
+    id:4, cat:'Actu IA', tag:'actu', date:'Mars 2026',
+    photo:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80',
+    title:'Le "deep research" par l\'IA : ce que c\'est, ce que ça fait, et pourquoi 3 fois par mois c\'est souvent suffisant.',
+    excerpt:'L\'IA qui fait des recherches autonomes pendant 15 minutes et vous rend un rapport sourcé de 10 pages. C\'est réel. Mais les limites aussi.',
+    body:`
+<p>Le principe : vous posez une question complexe. L'IA part chercher sur internet — elle ouvre des pages, lit des articles, compare des sources — pendant 5 à 20 minutes. Elle revient avec un rapport structuré, avec les sources citées. Pas d'hallucinations inventées : elle vous dit exactement d'où vient chaque information.</p>
+<p>J'ai testé sur des cas concrets qui concernent mes clients. Synthèse des nouvelles obligations ALUR pour les mandataires en 2026. Évolution des prix au m² en Gironde sur 12 mois. Jurisprudence récente sur les exclusions de garantie en assurance habitation. Comparatif de matériaux d'isolation pour un artisan. Sur chacun de ces sujets : un rapport propre, sourcé, en 10 minutes. Ce qui m'aurait pris 45 minutes à faire manuellement.</p>
+<p>Le quota : sur abonnement gratuit ou de base (20€/mois), environ 3 utilisations de deep research par mois. Sur abonnement Pro (200€/mois) : illimité ou quasi. La plupart de mes clients n'ont pas besoin de plus de 3 fois par mois — ils choisissent leurs sujets et c'est suffisant.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Une heure de veille réglementaire en 10 minutes. Des sources vérifiables que vous pouvez citer. Idéal pour préparer un rendez-vous client, rédiger une note interne, ou vérifier qu'une information que vous avez est toujours d'actualité.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>3 utilisations par mois sur abonnement standard — c'est peu si vous faites de la veille quotidienne. Et la qualité dépend de la façon dont vous posez la question. Une mauvaise question = un rapport hors sujet. Ça s'apprend, mais ce n'est pas magique dès le premier essai.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Si vous passez 2h par semaine à chercher des informations professionnelles sur internet, c'est 8h par mois. Le deep research en couvre une bonne partie en 30 minutes. L'abonnement Plus à 20€/mois se rembourse à la première veille réglementaire sérieuse.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Utile pour les professions qui font de la veille réglementaire régulière — immo, assurance, droit, BTP. Pas besoin de l'abonnement Pro pour commencer. Testez sur 3 sujets que vous connaissez bien — vous verrez immédiatement si la qualité est au niveau.</div>`,
+    questions:[
+      {id:'q1', text:'Combien de temps tu passes à chercher des informations sur internet pour ton travail chaque semaine ?', opts:[{v:'peu',l:'Moins de 30 min'},{v:'moyen',l:'30 min à 2h'},{v:'beaucoup',l:'Plus de 2h'}]},
+      {id:'q2', text:'Quand tu cherches une info professionnelle, tu arrives facilement à trouver une source fiable ?', opts:[{v:'oui',l:'Oui, assez vite'},{v:'parfois',l:'Parfois, ça prend du temps'},{v:'non',l:'Non, c\'est souvent galère'}]},
+      {id:'q3', text:'Tu as déjà eu besoin d\'une info récente — jurisprudence, réglementation, taux — et tu ne savais pas où chercher ?', opts:[{v:'oui',l:'Oui, régulièrement'},{v:'parfois',l:'Parfois'},{v:'non',l:'Non, j\'ai mes sources habituelles'}]},
+      {id:'q4', text:'Dans ton travail, est-ce que la précision de l\'information compte — une erreur peut avoir des conséquences ?', opts:[{v:'oui',l:'Oui, très important'},{v:'moyen',l:'Ça dépend du sujet'},{v:'non',l:'Non, une approximation suffit souvent'}]},
+      {id:'q5', text:'Tu prépares souvent des rendez-vous clients ou des dossiers qui nécessitent des données récentes ?', opts:[{v:'oui',l:'Oui, souvent'},{v:'parfois',l:'Parfois'},{v:'non',l:'Rarement'}]},
+    ],
+    getVerdict(a){
+  const cherche = a.q1==='beaucoup'||a.q1==='moyen';
+  const galere = a.q2==='non'||a.q2==='parfois';
+  const precision = a.q4==='oui';
+  const prep = a.q5==='oui'||a.q5==='parfois';
+  if(cherche&&galere&&precision) return {cls:'utile',txt:'✅ <strong>Le deep research est fait pour toi.</strong> Tu passes du temps à chercher, tu as du mal à trouver des sources fiables, et la précision compte. 10 minutes au lieu de 45 — et les sources sont citées.'};
+  if(a.q1==='peu') return {cls:'gadget',txt:'⚠️ <strong>Moins de 30 min de recherche par semaine.</strong> Le deep research est puissant mais pas ta priorité. D\'autres usages de l\'IA t\'apporteront plus au quotidien.'};
+  if(!precision&&!prep) return {cls:'gadget',txt:'⚠️ <strong>Pas vraiment ton cas d\'usage.</strong> Si les infos n\'ont pas besoin d\'être précises et citées, une recherche Google classique suffit.'};
+  return {cls:'utile',txt:'✅ <strong>Utile pour toi.</strong> Tu prépares des RDV et des dossiers qui ont besoin d\'infos récentes. Teste sur 3 sujets que tu connais bien — tu verras tout de suite si la qualité est au niveau.'};
+}
+  },
+  {
+    id:5, cat:'Outils', tag:'outil', date:'Mars 2026',
+    photo:'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=800&q=80',
+    title:'Gemini est maintenant dans Gmail et Google Docs. Si vous êtes déjà sur Google, c\'est peut-être la façon la plus simple de commencer.',
+    excerpt:'Plus besoin d\'ouvrir un nouvel onglet. L\'IA est dans vos outils habituels. J\'ai testé 3 semaines sur des cas métier réels.',
+    body:`
+<p>Google a intégré Gemini directement dans Gmail, Google Docs et Google Sheets. Concrètement : vous êtes dans un email, vous cliquez sur un bouton, Gemini résume le fil de conversation, propose une réponse, ou reformule votre texte — sans que vous quittiez votre messagerie.</p>
+<p>J'ai testé pendant trois semaines sur des situations réelles. Résumé d'un fil d'emails client de 30 messages. Rédaction d'une réponse à une réclamation d'un assuré. Synthèse d'un compte-rendu de réunion dans Docs. Mise en forme d'un tableau de suivi dans Sheets. Sur toutes ces tâches : ça fonctionne. La qualité n'est pas toujours à la hauteur de Claude sur des sujets complexes, mais pour le quotidien bureautique standard, c'est largement suffisant.</p>
+<p>La vraie force : vous ne changez rien à vos habitudes. Pas de nouveau compte, pas d'onglet supplémentaire, pas d'apprentissage d'un nouvel outil. Si votre équipe travaille déjà sur Google Workspace, l'adoption est quasi immédiate.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Zéro friction d'adoption. L'IA est là où vous travaillez déjà. Idéal pour les équipes qui résistent aux nouveaux outils — ici, il n'y a rien à apprendre de nouveau, juste un bouton en plus dans une interface connue.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Gemini dans Workspace est disponible sur les abonnements Business Standard (12€/mois par utilisateur) et au-dessus. Si vous êtes sur la version gratuite de Gmail, vous n'y avez pas accès. Et pour les données très sensibles (clients, données financières), vérifiez les conditions de traitement des données de votre abonnement avant d'activer.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Si vous passez 1h par jour à rédiger des emails et des documents, Gemini peut en couvrir 30 à 40% en quelques clics. Sur un mois de travail, c'est 8 à 10h récupérées. Pour 12€/mois par utilisateur (souvent déjà dans votre abonnement existant), le calcul est vite fait.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Si vous utilisez Gmail et Google Docs tous les jours et que vous avez un abonnement Workspace payant — activez-le maintenant, vous l'avez peut-être déjà sans le savoir. Si vous n'êtes pas sur Google, ce n'est pas une raison de migrer uniquement pour Gemini.</div>`,
+    questions:[
+      {id:'q1', text:'Tu utilises Gmail et Google Docs comme outils principaux tous les jours ?', opts:[{v:'oui',l:'Oui, c\'est ma base de travail'},{v:'partiel',l:'Oui mais pas exclusivement'},{v:'non',l:'Non, j\'utilise autre chose'}]},
+      {id:'q2', text:'Combien d\'emails professionnels tu envoies par jour en moyenne ?', opts:[{v:'peu',l:'Moins de 5'},{v:'moyen',l:'5 à 20'},{v:'beaucoup',l:'Plus de 20'}]},
+      {id:'q3', text:'Il t\'arrive de passer plus de 15 minutes à rédiger un email important ?', opts:[{v:'oui',l:'Oui, souvent'},{v:'parfois',l:'Parfois'},{v:'non',l:'Non, je suis rapide'}]},
+      {id:'q4', text:'Tu as une équipe qui partage les mêmes outils Google que toi ?', opts:[{v:'oui',l:'Oui'},{v:'non',l:'Non, je suis seul ou mes collègues n\'utilisent pas Google'}]},
+      {id:'q5', text:'Tu sais si tu as un abonnement Google Workspace payant ?', opts:[{v:'oui',l:'Oui, j\'ai Business ou Workspace'},{v:'non',l:'Non, j\'ai la version gratuite'},{v:'sais',l:'Je ne sais pas ce que j\'ai exactement'}]},
+    ],
+    getVerdict(a){
+  const google = a.q1==='oui'||a.q1==='partiel';
+  const emails = a.q2==='beaucoup'||a.q2==='moyen';
+  const lent = a.q3==='oui'||a.q3==='parfois';
+  const abo = a.q5==='oui';
+  if(google&&emails&&lent&&abo) return {cls:'utile',txt:'✅ <strong>Active-le maintenant.</strong> Tu es sur Google tous les jours, tu envoies beaucoup d\'emails, tu prends du temps à rédiger, et tu as probablement déjà l\'accès. Va dans les paramètres — Gemini est peut-être déjà là.'};
+  if(!google) return {cls:'gadget',txt:'⚠️ <strong>Pas pour toi.</strong> Si tu n\'utilises pas Google comme outil principal, il y a des solutions plus adaptées à ce que tu utilises déjà.'};
+  if(a.q5==='non') return {cls:'attente',txt:'⏳ <strong>Vérifie d\'abord ton abonnement.</strong> Sur la version gratuite, Gemini n\'est pas inclus. Mais si tu passes plus de 30 min/jour sur Gmail, le passage à Business Standard à 12€/mois est rentable.'};
+  return {cls:'utile',txt:'✅ <strong>Utile.</strong> Tu as les bons outils et les bons usages. Quelques clics pour l\'activer et tu gagnes du temps sur la rédaction dès demain.'};
+}
+  },
+  {
+    id:6, cat:'Outils', tag:'outil', date:'Février 2026',
+    photo:'https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?w=800&q=80',
+    title:'L\'IA peut maintenant se souvenir de vous d\'une session à l\'autre. 10 minutes de configuration, des semaines de gain.',
+    excerpt:'Plus besoin de réexpliquer qui vous êtes, quel est votre secteur, comment vous écrivez. Elle sait. Voilà ce que ça change concrètement.',
+    body:`
+<p>Jusqu'à récemment, chaque nouvelle conversation avec ChatGPT ou Claude repartait de zéro. Vous deviez réexpliquer que vous êtes agent immobilier à Bordeaux, que vous vouvouyez vos clients, que vous travaillez sur le marché des maisons individuelles en Gironde. À chaque fois. C'est fini.</p>
+<p>La mémoire persistante permet à l'IA de retenir des informations entre vos sessions. Votre secteur, votre style de communication, vos types de clients habituels, vos formulations préférées. La prochaine fois que vous ouvrez une conversation, elle sait déjà de qui vous parlez.</p>
+<p>En pratique, j'ai configuré la mémoire d'un agent immobilier que j'accompagne. Secteur géographique, fourchette de prix habituelle, style d'annonce, formules de politesse. Résultat : une annonce qui prenait 20 minutes en prend maintenant 4. L'IA ne repart plus de zéro, elle repart de votre contexte.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Vous gagnez du temps à chaque utilisation. Plus de copier-coller de votre contexte en début de conversation. L'IA s'affine avec le temps — plus vous l'utilisez, plus elle connaît votre façon de travailler.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>La mémoire se remplit avec ce que vous lui donnez. Si vous lui donnez des informations imprécises ou incohérentes, elle se souvient de quelque chose d'imprécis. Il faut 10 minutes au départ pour configurer ça correctement — et c'est là que se joue la qualité du gain. La mémoire se partage aussi entre toutes vos conversations : si vous l'utilisez pour différents projets très distincts, il faut faire attention à ne pas mélanger les contextes.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Si vous utilisez l'IA 5 fois par semaine et que vous économisez 3 minutes de configuration à chaque fois : 15 minutes par semaine, 60 minutes par mois. Sur un an, c'est 12h récupérées — pour 10 minutes de configuration initiale. C'est l'un des meilleurs retours sur investissement en temps que je connaisse.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Activez-la ce soir. 10 minutes de configuration maintenant = du gain à chaque utilisation. C'est une fonctionnalité disponible sur les abonnements payants — une raison de plus de passer à l'abonnement si ce n'est pas encore fait.</div>`,
+    questions:[
+      {id:'q1', text:'Quand tu ouvres une nouvelle conversation avec une IA, tu réexpliques souvent qui tu es et ce que tu fais ?', opts:[{v:'oui',l:'Oui, à chaque fois'},{v:'parfois',l:'Parfois, selon le sujet'},{v:'non',l:'Non, j\'ai trouvé une astuce'}]},
+      {id:'q2', text:'Tu utilises l\'IA plusieurs fois par semaine dans ton travail ?', opts:[{v:'oui',l:'Oui, au moins 3 fois'},{v:'parfois',l:'1 à 2 fois'},{v:'non',l:'Rarement ou jamais'}]},
+      {id:'q3', text:'Tu as souvent les mêmes demandes à faire à l\'IA — le même type de texte, le même style, les mêmes contraintes ?', opts:[{v:'oui',l:'Oui, c\'est assez répétitif'},{v:'non',l:'Non, chaque demande est différente'}]},
+      {id:'q4', text:'Est-ce que tu as déjà copié-collé un contexte ou une description de ton travail d\'une conversation à l\'autre ?', opts:[{v:'oui',l:'Oui, je fais ça tout le temps'},{v:'parfois',l:'Parfois'},{v:'non',l:'Non, je recommence à chaque fois'}]},
+      {id:'q5', text:'Ton style de communication avec tes clients est assez stable d\'une semaine à l\'autre ?', opts:[{v:'oui',l:'Oui, j\'ai mes formulations habituelles'},{v:'non',l:'Non, ça change beaucoup selon les situations'}]},
+    ],
+    getVerdict(a){
+  const reexplique = a.q1==='oui'||a.q1==='parfois';
+  const usage = a.q2==='oui'||a.q2==='parfois';
+  const repet = a.q3==='oui';
+  const copie = a.q4==='oui'||a.q4==='parfois';
+  if(usage&&reexplique&&repet) return {cls:'utile',txt:'✅ <strong>Configure-la ce soir.</strong> Tu utilises l\'IA régulièrement, tu réexpliques ton contexte à chaque fois, et tes demandes sont souvent similaires. 10 minutes de configuration = du temps gagné à chaque utilisation.'};
+  if(a.q2==='non') return {cls:'attente',txt:'⏳ <strong>Commence d\'abord à utiliser l\'IA régulièrement.</strong> La mémoire est utile quand on l\'utilise souvent. Construis d\'abord l\'habitude.'};
+  if(!repet) return {cls:'gadget',txt:'⚠️ <strong>Moins pertinent pour toi.</strong> Si chaque demande est différente, une mémoire fixe aide moins. D\'autres fonctionnalités t\'apporteront plus.'};
+  return {cls:'utile',txt:'✅ <strong>Utile.</strong> Tu copies-colles ton contexte — c\'est exactement ce que la mémoire supprime. 10 minutes pour la configurer une fois pour toutes.'};
+}
+  },
+  {
+    id:7, cat:'RGPD & Sécurité', tag:'rgpd', date:'Février 2026',
+    photo:'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80',
+    title:'RGPD et IA : ce que vous pouvez vraiment lui envoyer — et ce que vous ne devez pas. Sans langue de bois.',
+    excerpt:'La question que tout le monde se pose en chuchotant. La vraie réponse, sans jargon juridique et sans catastrophisme.',
+    body:`
+<p>On va être directs. Parce que j'entends deux extrêmes : ceux qui envoient tout sans se poser de question, et ceux qui refusent d'utiliser l'IA parce que "c'est pas RGPD". Les deux ont tort.</p>
+<p><strong>Ce que vous pouvez utiliser sans aucun problème :</strong> des textes génériques, des modèles de documents sans données personnelles, des brouillons d'emails où vous remplacez ensuite le nom du client, des analyses de situations anonymisées ("un client dans une situation X"), des résumés de réglementations publiques. L'IA ne sait pas de qui il s'agit — il n'y a rien à protéger.</p>
+<p><strong>Ce que vous ne devez pas envoyer dans une version publique :</strong> le nom complet d'un client avec son adresse et son numéro de téléphone, un contrat avec des données financières personnelles identifiées, un dossier médical, un bilan comptable nominatif. Pas parce que l'IA va "voler" l'information — mais parce que ces données alimentent potentiellement l'entraînement des modèles sur les versions grand public.</p>
+<p>La solution pour travailler avec des données sensibles : les versions Enterprise de ChatGPT et Claude incluent une clause de non-utilisation de vos données. Vos conversations ne servent pas à entraîner le modèle. Et l'IA locale (Claude sur votre propre ordinateur, dont on parlait plus haut) règle la question définitivement.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>L'immense majorité de ce que vous faites avec l'IA est compatible RGPD si vous anonymisez les données. Et pour ce qui ne l'est pas, des solutions existent — elles coûtent plus cher, mais elles existent.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Ça demande de la rigueur. Pas une rigueur compliquée — juste un réflexe : avant de copier un document dans l'IA, est-ce qu'il contient des données personnelles identifiables ? Si oui : soit vous anonymisez, soit vous utilisez une version sécurisée. C'est tout.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Une violation de données RGPD peut coûter jusqu'à 4% du chiffre d'affaires annuel en amende. Un abonnement Enterprise ChatGPT ou Claude : entre 25 et 40€/mois par utilisateur. Le choix est rapide à faire.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> L'IA et le RGPD cohabitent parfaitement — à condition de savoir où mettre la limite. Cette limite est plus simple à gérer que vous ne le pensez. Et si votre secteur est réglementé, une session de 1h30 suffit à mettre en place les bons réflexes pour toute votre équipe.</div>`,
+    questions:[
+      {id:'q1', text:'Dans ton travail, tu manipules des données personnelles de clients — noms, coordonnées, finances ?', opts:[{v:'oui',l:'Oui, c\'est mon quotidien'},{v:'parfois',l:'Parfois, selon les dossiers'},{v:'non',l:'Non, rarement'}]},
+      {id:'q2', text:'Il t\'est déjà arrivé de copier un document client dans une IA pour l\'analyser ou le résumer ?', opts:[{v:'oui',l:'Oui, ça m\'arrive'},{v:'non',l:'Non, je ne l\'ai jamais fait'},{v:'sais',l:'Je ne savais pas que c\'était un problème'}]},
+      {id:'q3', text:'Tu travailles dans un secteur avec des obligations légales sur la confidentialité des données ?', opts:[{v:'oui',l:'Oui — immo, assurance, juridique, santé, compta...'},{v:'non',l:'Non, pas de contrainte spécifique'}]},
+      {id:'q4', text:'Tu as déjà entendu parler de RGPD et tu sais globalement ce que ça implique pour ton activité ?', opts:[{v:'oui',l:'Oui, je suis au courant'},{v:'vague',l:'Vaguement, mais pas les détails'},{v:'non',l:'Non, pas vraiment'}]},
+      {id:'q5', text:'Si tu devais travailler sur un dossier client sensible avec l\'IA, tu saurais comment faire ça de façon sécurisée ?', opts:[{v:'oui',l:'Oui, je sais comment procéder'},{v:'non',l:'Non, je n\'ai aucune idée'},{v:'aproxim',l:'Je ferais quelque chose mais sans être sûr'}]},
+    ],
+    getVerdict(a){
+  const donnees = a.q1==='oui'||a.q1==='parfois';
+  const envoie = a.q2==='oui';
+  const reglemente = a.q3==='oui';
+  const sait = a.q5==='oui';
+  if(donnees&&envoie&&reglemente) return {cls:'gadget',txt:'🔴 <strong>Point de vigilance.</strong> Tu travailles avec des données personnelles, tu les envoies dans une IA, et ton secteur est réglementé. Ce n\'est pas un drame — c\'est résolvable. Mais il faut le cadrer correctement. On fait le point ensemble.'};
+  if(donnees&&!sait&&reglemente) return {cls:'attente',txt:'⏳ <strong>À clarifier avant d\'aller plus loin.</strong> Tu as des données sensibles et tu ne sais pas comment les utiliser avec l\'IA de façon sécurisée. Une session de 1h30 pour poser les bons réflexes — et tu travailles sereinement ensuite.'};
+  if(!donnees) return {cls:'utile',txt:'✅ <strong>Tu peux utiliser l\'IA sereinement.</strong> Sans données personnelles sensibles, les règles de base suffisent. Je peux te les donner en 10 minutes si tu veux être sûr.'};
+  return {cls:'utile',txt:'✅ <strong>Bonne pratique.</strong> Tu es conscient du sujet. Continue à anonymiser et on peut voir ensemble comment aller plus loin sans risque.'};
+}
+  },
+  {
+    id:8, cat:'Outils', tag:'outil', date:'Janvier 2026',
+    photo:'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80',
+    title:'Perplexity : l\'outil de veille que personne ne vous a expliqué. Et pourtant c\'est probablement le plus utile pour commencer.',
+    excerpt:'Une IA connectée à internet en temps réel. Elle cherche, elle synthétise, elle cite ses sources. J\'ai testé sur des sujets métier précis. Le résultat m\'a surpris.',
+    body:`
+<p>Perplexity, c'est une IA qui cherche sur internet en temps réel. La différence avec Google : elle ne vous donne pas une liste de liens à aller consulter. Elle lit les pages pour vous, elle synthétise les informations, elle vous répond directement. Et elle cite ses sources — vous pouvez vérifier.</p>
+<p>Contrairement à ChatGPT ou Claude en mode standard, elle ne part pas de sa base de connaissance qui date d'il y a 6 mois. Elle cherche maintenant, aujourd'hui, dans l'actualité disponible.</p>
+<p>J'ai testé sur des sujets qui concernent directement mes clients. Nouvelles obligations de formation ALUR pour les mandataires en 2026 — résultat précis en 3 minutes, avec les sources officielles citées. Évolution des prix de l'immobilier en Gironde sur les 6 derniers mois — données récentes, comparaison par secteur. Jurisprudence récente sur les délais de carence en assurance — synthèse claire avec les décisions de référence. Ce qui m'aurait pris 45 minutes à faire en cherchant moi-même.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Informations à jour, sources vérifiables, réponse directe sans avoir à lire 12 articles. C'est l'outil que je recommande en premier à ceux qui font de la veille régulière — et souvent le premier à leur faire dire "ah, ça c'est utile".</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>La qualité dépend de la qualité des sources disponibles sur internet. Sur des sujets très spécialisés ou très locaux, il peut manquer d'informations récentes. Et comme tout outil de recherche, il faut savoir poser les bonnes questions pour obtenir les bonnes réponses. Ce n'est pas instantanément parfait — mais c'est perfectible.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Version gratuite : déjà très capable pour un usage régulier. Version Pro : 20€/mois — le même prix qu'un abonnement ChatGPT Plus. Si vous passez plus de 30 minutes par semaine à chercher des informations professionnelles sur internet, Perplexity vous rembourse son abonnement dès la première semaine.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> C'est l'un des rares outils que je recommande à presque tout le monde. Essayez la version gratuite cette semaine sur 3 sujets de votre secteur que vous maîtrisez bien. Si les réponses sont au niveau, vous saurez tout de suite si ça vaut le coup pour vous.</div>`,
+    questions:[
+      {id:'q1', text:'Combien de fois par semaine tu fais des recherches professionnelles sur internet ?', opts:[{v:'peu',l:'1 à 2 fois'},{v:'moyen',l:'3 à 5 fois'},{v:'beaucoup',l:'Tous les jours ou presque'}]},
+      {id:'q2', text:'Quand tu cherches une info sur Google, tu en as pour combien de temps avant de trouver ce que tu veux ?', opts:[{v:'rapide',l:'Moins de 5 minutes'},{v:'moyen',l:'5 à 20 minutes'},{v:'long',l:'Plus de 20 minutes souvent'}]},
+      {id:'q3', text:'Tu dois parfois justifier une information devant un client ou dans un document officiel ?', opts:[{v:'oui',l:'Oui, les sources comptent'},{v:'parfois',l:'Parfois'},{v:'non',l:'Non, une synthèse suffit'}]},
+      {id:'q4', text:'Il t\'arrive de rater une info importante parce que tu n\'avais pas le temps de chercher ?', opts:[{v:'oui',l:'Oui, ça m\'est arrivé'},{v:'parfois',l:'Parfois je doute de mes infos'},{v:'non',l:'Non, je suis à jour'}]},
+      {id:'q5', text:'Est-ce que tu as un abonnement à des newsletters ou des sources de veille professionnelle ?', opts:[{v:'oui',l:'Oui, plusieurs'},{v:'un',l:'Une ou deux'},{v:'non',l:'Non, je cherche au cas par cas'}]},
+    ],
+    getVerdict(a){
+  const freq = a.q1==='beaucoup'||a.q1==='moyen';
+  const lent = a.q2==='long'||a.q2==='moyen';
+  const sources = a.q3==='oui'||a.q3==='parfois';
+  const rate = a.q4==='oui'||a.q4==='parfois';
+  if(freq&&lent&&sources) return {cls:'utile',txt:'✅ <strong>Essaie-le cette semaine.</strong> Tu cherches souvent, tu mets du temps à trouver, et les sources comptent. Perplexity te rend une réponse sourcée en 2 minutes au lieu de 20. La version gratuite suffit pour commencer.'};
+  if(a.q1==='peu'&&!rate) return {cls:'gadget',txt:'⚠️ <strong>Pas ta priorité.</strong> Si tu cherches peu et que tu es à jour, l\'outil apportera peu de valeur. D\'autres usages de l\'IA t\'apporteront plus.'};
+  if(rate) return {cls:'utile',txt:'✅ <strong>Utile pour éviter les ratés.</strong> Tu as déjà manqué des infos importantes par manque de temps. Perplexity te permet de faire une veille rapide et fiable même quand tu es dans le rush.'};
+  return {cls:'utile',txt:'✅ <strong>À tester.</strong> Tu fais des recherches régulières. Essaie sur un sujet que tu maîtrises bien — tu verras en 5 minutes si la qualité est au niveau.'};
+}
+  },
+  {
+    id:9, cat:'Par métier', tag:'metier', date:'Janvier 2026',
+    photo:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80',
+    title:'Claude 4.6 ou GPT-5.4 pour rédiger un bail, un devis ou un email commercial ? J\'ai fait le test sur 20 documents.',
+    excerpt:'Lequel choisir ? La réponse honnête : ça dépend de ce que vous faites. J\'ai testé les deux sur des cas réels de mes secteurs.',
+    body:`
+<p>La question revient dans tous mes rendez-vous. "Lequel est le mieux ?" La vraie réponse, c'est que les deux sont bons — mais pas sur les mêmes choses. Et selon votre métier, ce n'est pas le même choix.</p>
+<p><strong>Claude 4.6 pour les documents réglementés.</strong> Baux, contrats, conditions générales, mentions obligatoires ALUR, comptes-rendus de visite, lettres de mise en demeure. Sur 20 documents testés, Claude fait moins d'erreurs sur les contraintes formelles. Il suit les instructions à la lettre. Il n'invente pas de clauses. Il ne "brode" pas pour remplir l'espace. Pour un notaire, un agent immobilier, un courtier en assurance : c'est son terrain.</p>
+<p><strong>GPT-5.4 pour la communication commerciale.</strong> Emails de prospection, annonces immobilières, posts de communication, scripts de présentation, réponses clients. GPT produit des textes plus fluides, plus naturels, plus proches du ton qu'on veut avoir. Il comprend mieux les nuances de style et s'adapte plus facilement à une charte de communication.</p>
+<p><strong>Pour les devis et documents techniques BTP ?</strong> Les deux se valent — à condition de bien leur expliquer votre contexte. Un artisan qui donne à l'IA ses postes habituels, ses prix unitaires et sa façon de formuler obtiendra un bon résultat avec l'un ou l'autre. La différence vient de la qualité du brief, pas de l'outil.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Vous n'avez pas besoin de choisir définitivement. Les deux ont des versions gratuites. Testez sur un vrai document de votre métier — vous verrez en 10 minutes lequel vous convient mieux sur ce type de contenu.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Ni l'un ni l'autre ne remplace votre expertise. Claude peut écrire un bail — mais c'est vous qui vérifiez que les clauses correspondent à votre situation spécifique. L'IA rédige, vous validez. Ce n'est pas une délégation totale, c'est une accélération.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Un bail standard à rédiger : 45 minutes en moyenne. Avec Claude : 8 minutes de rédaction + 10 minutes de relecture et ajustements. Soit 27 minutes gagnées par document. Sur 10 baux par mois, c'est 4h30 récupérées. À votre taux horaire.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Claude pour tout ce qui doit être rigoureux et conforme. GPT pour tout ce qui doit être fluide et convaincant. Si vous n'avez qu'un seul abonnement : commencez par Claude — la rigueur est plus importante que le style dans les secteurs que j'accompagne.</div>`,
+    questions:[
+      {id:'q1', text:'Quel type de texte tu rédiges le plus souvent dans ton travail ?', opts:[{v:'legal',l:'Contrats, devis, documents formels'},{v:'commercial',l:'Emails clients, annonces, communication'},{v:'admin',l:'Comptes-rendus, rapports, fiches'},{v:'mixte',l:'Un peu de tout'}]},
+      {id:'q2', text:'Quand tu rédiges un document important, tu relèves souvent des erreurs ou des imprécisions après coup ?', opts:[{v:'oui',l:'Oui, je dois relire plusieurs fois'},{v:'parfois',l:'Parfois'},{v:'non',l:'Non, je suis rigoureux'}]},
+      {id:'q3', text:'Le style et le ton de tes textes sont importants pour ton image professionnelle ?', opts:[{v:'oui',l:'Oui, très important'},{v:'moyen',l:'Assez important'},{v:'non',l:'Non, le fond prime sur la forme'}]},
+      {id:'q4', text:'Tu as déjà essayé de faire rédiger un document par une IA — et le résultat ne correspondait pas à ce que tu attendais ?', opts:[{v:'oui',l:'Oui, c\'était trop générique ou approximatif'},{v:'bien',l:'Oui et c\'était plutôt bien'},{v:'non',l:'Non, je n\'ai pas encore essayé'}]},
+      {id:'q5', text:'Combien de documents professionnels tu rédiges par semaine en moyenne ?', opts:[{v:'peu',l:'Moins de 3'},{v:'moyen',l:'3 à 10'},{v:'beaucoup',l:'Plus de 10'}]},
+    ],
+    getVerdict(a){
+  const legal = a.q1==='legal'||a.q1==='admin';
+  const commercial = a.q1==='commercial';
+  const mixte = a.q1==='mixte';
+  const vol = a.q5==='beaucoup'||a.q5==='moyen';
+  const decu = a.q4==='oui';
+  if(legal&&vol) return {cls:'utile',txt:'✅ <strong>Claude 4.6 pour toi.</strong> Documents formels ou réglementés en volume : Claude est le plus fiable sur ce terrain. Il suit les contraintes formelles, invente moins, et commet moins d\'erreurs sur les textes sensibles. Si tu as été déçu par une IA avant, c\'est probablement que tu n\'utilisais pas le bon outil.'};
+  if(commercial&&vol) return {cls:'utile',txt:'✅ <strong>GPT-5.4 pour toi.</strong> Emails, annonces, communication client en volume : GPT produit des textes plus fluides et naturels. Il s\'adapte mieux au style commercial et à la charte de communication.'};
+  if(mixte) return {cls:'utile',txt:'✅ <strong>Les deux selon la tâche.</strong> Claude pour tout ce qui est formel et réglementé, GPT pour tout ce qui est commercial et communication. Si tu n\'as qu\'un abonnement : commence par Claude.'};
+  if(a.q5==='peu') return {cls:'attente',txt:'⏳ <strong>Volume faible.</strong> Moins de 3 documents par semaine — le gain existe mais reste modéré. L\'IA t\'apportera plus d\'abord sur d\'autres tâches plus répétitives.'};
+  return {cls:'utile',txt:'✅ <strong>Teste sur un vrai document.</strong> Les deux ont des versions gratuites. Essaie sur le type de document que tu fais le plus souvent — la comparaison se fait en 20 minutes sur ton terrain.'};
+}
+  },
+  {
+    id:10, cat:'Systèmes', tag:'systeme', date:'Janvier 2026',
+    photo:'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80',
+    title:'Automatiser son suivi client sans CRM à 200€/mois. Ce que font déjà les pros qui prennent de l\'avance.',
+    excerpt:'Le suivi client, c\'est ce que tout le monde fait mal. Pas par manque de volonté. Par manque de système.',
+    body:`
+<p>Un prospect qui attend une réponse depuis 3 jours. Un client à qui vous avez promis un document et que vous avez oublié. Une relance qui n'est jamais partie parce que vous étiez sur un chantier. Ça arrive à tout le monde. Et ça coûte des affaires — silencieusement, sans qu'on sache exactement combien.</p>
+<p>Ce que j'ai mis en place pour plusieurs clients cette année : un système simple, sans CRM complexe, sans abonnement à 200€/mois. Un formulaire de contact déclenche automatiquement un email de confirmation personnalisé, crée une fiche dans un tableau de suivi partagé, et programme un rappel automatique 48h plus tard si aucune action n'a été enregistrée. Zéro intervention manuelle entre la réception du contact et le premier rappel.</p>
+<p>Pour un agent immobilier qui reçoit 20 demandes par semaine : plus aucun prospect ne tombe dans les oubliettes. Pour un artisan BTP qui répond aux demandes de devis : plus de prospect sans nouvelles depuis 3 semaines parce qu'il était sur un chantier.</p>
+<p>L'IA intervient à deux endroits : elle personnalise l'email de confirmation selon le type de demande (achat, location, renseignement), et elle prépare un résumé de la demande prêt à coller dans votre logiciel de devis. Elle ne rentre pas dans votre logiciel de comptabilité — votre logiciel ne le permettrait pas de toute façon. Mais elle prépare tout en amont pour que vous n'ayez plus que 4 lignes à saisir quand vous êtes devant votre écran.</p>
+
+<div class="bloc-avantage"><div class="bloc-label">✅ L'avantage</div>Aucun prospect oublié. Aucune relance manquée. Le premier email part en moins de 5 minutes, que vous soyez au bureau ou sur un chantier. Et le temps de mise en place : une demi-journée. Une fois.</div>
+
+<div class="bloc-contrainte"><div class="bloc-label">⚠️ La vraie contrainte</div>Ce système demande une configuration initiale — ce n'est pas un bouton qu'on appuie. Il faut connecter les outils entre eux, définir les règles, tester les scénarios. Ça prend une demi-journée avec quelqu'un qui sait faire. Et il faut maintenir le système si votre process change. Ce n'est pas du "set and forget" total — mais c'est proche.</div>
+
+<div class="bloc-roi"><div class="bloc-label">💸 Le calcul</div>Un prospect oublié = un devis non envoyé = une affaire perdue. Sur un artisan avec un panier moyen de 3 000€ par chantier, deux prospects récupérés par mois grâce à une relance automatique = 6 000€ de CA supplémentaire. Pour un système qui coûte 30 à 50€/mois en abonnements. Le calcul est simple.</div>
+
+<div class="bloc-verdict"><strong>Le verdict :</strong> Si vous gérez plus de 5 prospects actifs en simultané et que votre suivi est encore manuel — vous perdez des affaires. Pas peut-être. Chaque semaine. Une demi-journée de mise en place et un accompagnement structuré, et c'est réglé pour les 12 prochains mois.</div>`,
+    questions:[
+      {id:'q1', text:'Combien de prospects ou clients actifs tu gères en simultané en ce moment ?', opts:[{v:'peu',l:'Moins de 5'},{v:'moyen',l:'5 à 15'},{v:'beaucoup',l:'Plus de 15'}]},
+      {id:'q2', text:'Quand un nouveau contact arrive, combien de temps tu mets à lui répondre en moyenne ?', opts:[{v:'rapide',l:'Moins de 2h'},{v:'jour',l:'Dans la journée'},{v:'lent',l:'Souvent le lendemain ou plus'}]},
+      {id:'q3', text:'Il t\'est arrivé de perdre un client ou un prospect parce que tu n\'avais pas relancé à temps ?', opts:[{v:'oui',l:'Oui, j\'en suis quasi certain'},{v:'peut',l:'Peut-être, je ne sais pas trop'},{v:'non',l:'Non, je relance toujours'}]},
+      {id:'q4', text:'Comment tu suis tes prospects aujourd\'hui ?', opts:[{v:'tete',l:'Dans ma tête ou mes emails'},{v:'tableur',l:'Un tableur ou des post-its'},{v:'crm',l:'Un CRM ou outil dédié'},{v:'rien',l:'Pas vraiment de système'}]},
+      {id:'q5', text:'Tu passes du temps chaque semaine à rédiger des emails de suivi ou de relance ?', opts:[{v:'oui',l:'Oui, c\'est chronophage'},{v:'parfois',l:'Parfois'},{v:'non',l:'Non, j\'en envoie peu'}]},
+      {id:'q6', text:'Est-ce que tu penses que ton suivi client actuel est un frein à ta croissance ?', opts:[{v:'oui',l:'Oui, clairement'},{v:'peut',l:'Peut-être, j\'y pense souvent'},{v:'non',l:'Non, ça tourne bien'}]},
+    ],
+    getVerdict(a){
+  const volume = a.q1==='beaucoup'||a.q1==='moyen';
+  const lent = a.q2==='lent';
+  const perdu = a.q3==='oui'||a.q3==='peut';
+  const nosystem = a.q4==='tete'||a.q4==='tableur'||a.q4==='rien';
+  const frein = a.q6==='oui'||a.q6==='peut';
+  if(volume&&perdu&&nosystem) return {cls:'utile',txt:'✅ <strong>Urgent.</strong> Tu gères du volume, tu as probablement perdu des affaires, et ton suivi est encore manuel. Une demi-journée de mise en place = plus aucun prospect dans les oubliettes. Le ROI est immédiat.'};
+  if(a.q1==='peu'&&!frein) return {cls:'gadget',txt:'⚠️ <strong>Moins de 5 contacts actifs.</strong> À ce volume, un tableau simple bien tenu ou un rappel calendrier suffit. Reviens quand ton activité monte en volume.'};
+  if(frein&&nosystem) return {cls:'utile',txt:'✅ <strong>Tu le sais toi-même.</strong> Ton suivi client est un frein et tu travailles encore à la main. C\'est exactement ce qu\'on règle en premier — simple, rapide, rentable dès la première semaine.'};
+  if(a.q4==='crm') return {cls:'utile',txt:'✅ <strong>Tu as déjà un système.</strong> La prochaine étape : connecter ton CRM à l\'IA pour gagner du temps sur la rédaction des emails et la qualification des demandes. On regarde ce qui est possible avec ton outil.'};
+  return {cls:'attente',txt:'⏳ <strong>Selon le volume et l\'urgence.</strong> Tu as des éléments qui pourraient justifier une automatisation. 30 minutes ensemble pour voir si ça vaut le coup maintenant ou plus tard.'};
+}
+  }
+];
+
+// ─────────────────────────────────────────────
+// RENDU CARDS
+// ─────────────────────────────────────────────
+// Les quatre dernières publications datées restent actives ; les autres sont archivées.
+function radarDate(now=new Date()){
+  const parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  const part=type=>parts.find(p=>p.type===type).value;
+  return part('year')+'-'+part('month')+'-'+part('day');
+}
+function radarIsPublished(article,today=radarDate()){
+  return !article.publishedAt || article.publishedAt<=today;
+}
+function radarPublishedArticles(today=radarDate()){
+  return actus.filter(a=>radarIsPublished(a,today));
+}
+function radarRecentArticles(today=radarDate()){
+  return radarPublishedArticles(today).filter(a=>a.publishedAt).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,4);
+}
+let activeTag = 'tout';
+function radarEscape(value){
+  return String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function radarNormalize(value){
+  return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').trim();
+}
+const radarSearchIndex = new Map(actus.map(a=>[a.id,radarNormalize([a.title,a.excerpt,a.cat,a.tag,(a.keywords||[]).join(' '),(a.themes||[]).join(' '),a.body.replace(/<[^>]*>/g,' ')].join(' '))]));
+function radarCard(a,featured=false){
+  return `<article class="card" data-article-id="${a.id}">
+    ${featured?`<div class="card-img"><img src="${radarEscape(a.photo)}" alt="" loading="lazy"><div class="card-img-overlay"></div><span class="card-badge">À la une</span></div>`:''}
+    <div class="card-body">
+      <span class="radar-category">${radarEscape(a.cat)}</span>
+      <div class="card-date">${radarEscape(a.date)}</div>
+      <h3 class="card-title"><button type="button" class="radar-article-link" onclick="openModal(${a.id})">${radarEscape(a.title)}</button></h3>
+      <p class="card-excerpt">${radarEscape(a.excerpt)}</p>
+      <div class="card-footer"><button type="button" class="radar-article-link card-read" onclick="openModal(${a.id})" aria-label="Lire : ${radarEscape(a.title)}">Lire l’article →</button></div>
+    </div>
+  </article>`;
+}
+function radarRow(a){
+  return `<article class="radar-archive-row" data-article-id="${a.id}"><span class="radar-archive-date">${radarEscape(a.date)}</span><button type="button" class="radar-article-link" onclick="openModal(${a.id})">${radarEscape(a.title)}</button><span class="radar-archive-category">${radarEscape(a.cat)}</span></article>`;
+}
+function renderGrid(){
+  const today=radarDate();
+  const published=radarPublishedArticles(today);
+  const recent=radarRecentArticles(today);
+  document.querySelector('.badge-update').textContent='1 nouvel article par semaine maximum · '+(recent.length?'Dernière publication : '+recent[0].date:'Aucune publication récente');
+  const query=radarNormalize(document.getElementById('radarSearch').value);
+  const searching=Boolean(query)||activeTag!=='tout';
+  document.getElementById('radarFeatured').hidden=searching||!recent.length;
+  document.getElementById('radarRecent').hidden=searching||recent.length<2;
+  document.getElementById('radarArchiveSection').hidden=searching;
+  document.getElementById('radarResults').hidden=!searching;
+  if(searching){
+    const terms=query.split(' ').filter(Boolean);
+    const matches=published.filter(a=>(activeTag==='tout'||a.tag===activeTag)&&terms.every(term=>radarSearchIndex.get(a.id).includes(term)));
+    document.getElementById('radarResultCount').textContent=matches.length?matches.length+' article'+(matches.length>1?'s':'')+' trouvé'+(matches.length>1?'s':'')+' · archives incluses':'Aucun article trouvé. Essayez un autre mot ou une autre catégorie.';
+    document.getElementById('radarResultList').innerHTML=matches.map(radarRow).join('');
+    return;
+  }
+  document.getElementById('radarResultList').innerHTML='';
+  document.getElementById('radarResultCount').textContent='';
+  const recentIds=recent.map(a=>a.id);
+  document.getElementById('featuredGrid').innerHTML=recent.length?radarCard(recent[0],true):'';
+  document.getElementById('grid').innerHTML=recent.slice(1).map(a=>radarCard(a)).join('');
+  const archives=published.filter(a=>!recentIds.includes(a.id));
+  document.getElementById('radarArchiveList').innerHTML=archives.map(radarRow).join('');
+  document.getElementById('radarArchiveCount').textContent='('+archives.length+' articles)';
+}
+function filter(tag,btn){
+  activeTag=tag;
+  document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+  btn.classList.add('active');
+  btn.setAttribute('aria-pressed','true');
+  renderGrid();
+}
+document.getElementById('radarSearch').addEventListener('input',renderGrid);
+document.querySelectorAll('.filter-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))));
+
+// ─────────────────────────────────────────────
+// MODAL ARTICLE
+// ─────────────────────────────────────────────
+function openModal(id){
+  const a=actus.find(x=>x.id===id);
+  if(!a||!radarIsPublished(a)) return;
+  document.getElementById('modal-img').src=a.photo;
+  document.getElementById('modalOverlay').scrollTop=0;
+  document.getElementById('modal-cat').textContent=a.cat;
+  document.getElementById('modal-title').textContent=a.title;
+  document.getElementById('modal-body').innerHTML=a.body;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();}});
+
+
+function initWpCanvas() {
+  const canvas = document.getElementById('wpCanvas');
+  if (!canvas) return;
+  const points = [
+    {a:0.8,  r:0.55, col:'#6366f1'},
+    {a:2.1,  r:0.62, col:'#d4893a'},
+    {a:3.6,  r:0.48, col:'#34a853'},
+    {a:5.0,  r:0.58, col:'#8b5cf6'},
+  ];
+  let angle = 0;
+  function draw() {
+    const W = canvas.offsetWidth, H = canvas.offsetHeight;
+    if (!W || !H) { requestAnimationFrame(draw); return; }
+    canvas.width = W * devicePixelRatio;
+    canvas.height = H * devicePixelRatio;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+    const cx = W/2, cy = H/2, R = Math.min(W,H)*0.42;
+    ctx.clearRect(0,0,W,H);
+    // fond radial
+    const bg = ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.1);
+    bg.addColorStop(0,'rgba(45,57,64,.7)');
+    bg.addColorStop(1,'rgba(26,34,41,0)');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    // cercles
+    [.3,.6,.9,1].forEach(f=>{
+      ctx.beginPath(); ctx.arc(cx,cy,R*f,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(212,137,58,${f===1?.18:.06})`; ctx.lineWidth=f===1?1:.6; ctx.stroke();
+    });
+    // axes
+    for(let i=0;i<8;i++){
+      const a=(i/8)*Math.PI*2;
+      ctx.beginPath(); ctx.moveTo(cx,cy);
+      ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);
+      ctx.strokeStyle='rgba(212,137,58,.05)'; ctx.lineWidth=.7; ctx.stroke();
+    }
+    // traîne
+    for(let i=0;i<28;i++){
+      const a=angle-(Math.PI*.7*i/28);
+      ctx.beginPath(); ctx.moveTo(cx,cy);
+      ctx.arc(cx,cy,R,a,a+Math.PI*.7/28); ctx.closePath();
+      ctx.fillStyle=`rgba(212,137,58,${(1-i/28)*.16})`; ctx.fill();
+    }
+    // faisceau
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(angle)*R,cy+Math.sin(angle)*R);
+    ctx.strokeStyle='rgba(212,137,58,.9)'; ctx.lineWidth=2;
+    ctx.shadowColor='rgba(212,137,58,.7)'; ctx.shadowBlur=10; ctx.stroke(); ctx.shadowBlur=0;
+    // blips
+    points.forEach(p=>{
+      const px=cx+Math.cos(p.a)*R*p.r, py=cy+Math.sin(p.a)*R*p.r;
+      let diff=((angle-p.a)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+      if(diff>Math.PI) diff=Math.PI*2-diff;
+      const lit=Math.max(0,1-diff/(Math.PI*.55));
+      ctx.beginPath(); ctx.arc(px,py,lit>.3?5:3,0,Math.PI*2);
+      ctx.fillStyle=lit>.2?p.col:'rgba(212,137,58,.3)';
+      ctx.shadowColor=lit>.3?p.col:'transparent'; ctx.shadowBlur=lit>.3?14:0;
+      ctx.fill(); ctx.shadowBlur=0;
+    });
+    // centre
+    ctx.beginPath(); ctx.arc(cx,cy,3,0,Math.PI*2);
+    ctx.fillStyle='rgba(212,137,58,.75)'; ctx.fill();
+    angle+=.013;
+    requestAnimationFrame(draw);
+  }
+  setTimeout(draw,80);
+}
+
+renderGrid();
+initWpCanvas();
+</script>
+
+
+
+<script>
+function toggleMenu(){const menu=document.getElementById('navMobile');const open=menu.classList.toggle('open');document.querySelector('[aria-controls="navMobile"]').setAttribute('aria-expanded',String(open))}
+document.querySelectorAll('#navMobile a').forEach(link=>link.addEventListener('click',()=>{document.getElementById('navMobile').classList.remove('open');document.querySelector('[aria-controls="navMobile"]').setAttribute('aria-expanded','false')}));
+// Effet "scrolled" du menu — aligné sur les pages refondues
+(function(){
+  var nav=document.getElementById('mainNav');
+  if(nav){window.addEventListener('scroll',function(){
+    if(window.scrollY>20){nav.classList.add('scrolled')}else{nav.classList.remove('scrolled')}
+  });}
+})();
+</script>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/33609225711?text=Bonjour%20Laurence%2C%20je%20vous%20contacte%20depuis%20votre%20site%20lrenov-ia.studio" target="_blank" style="position:fixed;top:80px;right:16px;z-index:999;width:42px;height:42px;background:#222b32;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(34,43,50,.35);transition:transform .2s,box-shadow .2s;text-decoration:none;border:1.5px solid #d4893a" onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 6px 24px rgba(212,137,58,.3)'" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 16px rgba(34,43,50,.35)'" aria-label="Contacter Laurence sur WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="#d4893a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<!--LR-FOOTER--><footer class="lrf"><div class="lrf-in">
+  <div class="lrf-grid">
+    <div><a class="lrf-logo" href="index.html">L'Rénov <span>IA Studio</span></a>
+      <p style="margin-top:12px">Formation IA, agents IA et automatisations pour les TPE et les indépendants. Blanquefort, Bordeaux, Gironde et à distance.</p></div>
+    <div><h4>Formations</h4><ul>
+      <li><a href="formations.html">Formations par domaine d'activité</a></li><li><a href="pass-ia-360.html">Pass IA 360°</a></li>
+      <li><a href="formation-cpf.html">Parcours certifiant CPF</a></li><li><a href="domaines/batiment/parcours-fafcea/index.html">Parcours FAFCEA (bâtiment)</a></li>
+      <li><a href="domaines/batiment/index.html">IA au service du bâtiment</a></li></ul></div>
+    <div><h4>Le studio</h4><ul>
+      <li><a href="agents-ia-automatisation.html">Agents IA et automatisation</a></li><li><a href="radar-ia.html">Radar IA</a></li>
+      <li><a href="panorama-ia/index.html">Panorama des IA</a></li><li><a href="a-propos.html">À propos</a></li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="mailto:contact@lrenov-ia.studio">contact@lrenov-ia.studio</a></li><li><a href="tel:+33609225711">06 09 22 57 11</a></li>
+      <li><a href="https://calendly.com/laurence-lrenov-ia/30min" target="_blank" rel="noopener">Rendez-vous de 30 min</a></li>
+      <li><a href="https://www.linkedin.com/in/laurence-borras-l-renov-ia-studio-31b0992a2" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/laurence_lrenov_ia_studio" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  </div>
+  <div class="lrf-bottom"><span>© 2026 L'Rénov IA Studio · Laurence Borras · SIRET 912 942 869 00013</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Confidentialité</a></span></div>
+</div></footer><script>(function(){var b=document.querySelector(".lrh-btn"),n=document.getElementById("lrh-menu");if(b&&n)b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});})();</script><!--/LR-FOOTER-->
+</body>
+</html>
