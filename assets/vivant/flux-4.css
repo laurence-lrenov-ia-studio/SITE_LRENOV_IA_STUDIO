@@ -87,7 +87,7 @@ body.cadre.etroit{padding-top:0}
 .cadre.etroit .menusite{position:relative}
 
 /* Téléphone : tout plus compact, plus "vendeur" */
-body.cadre.etroit .scene{zoom:.84}
+body.cadre.etroit .scene{zoom:.78}
 body.cadre.etroit .page{padding:14px 14px}
 body.cadre.etroit .menusite{flex-wrap:wrap;gap:4px 10px;padding:7px 12px}
 body.cadre.etroit .ms-logo{font-size:15px}
@@ -115,3 +115,15 @@ body.cadre.etroit .c2-carte .pastille{width:34px;height:34px}
 body.cadre.etroit .c2-carte b{font-size:14px}
 body.cadre.etroit .c2-carte span:not(.pastille){font-size:11.5px;line-height:1.35}
 body.cadre.etroit .couv2{gap:14px}
+body.cadre.etroit .metiers button,body.cadre.etroit [data-metier]:is(button){padding:5px 11px;font-size:12px}
+body.cadre.etroit .ms-logo img{width:30px;height:30px}
+body.cadre.etroit .menusite{flex-wrap:nowrap;padding:6px 10px;gap:8px;height:auto}
+body.cadre.etroit .ms-logo{font-size:13.5px;gap:6px;white-space:nowrap}
+body.cadre.etroit .ms-logo img{width:26px;height:26px}
+body.cadre.etroit .ms-nav{display:none}
+body.cadre.etroit .ms-cta{padding:6px 11px;font-size:11.5px;white-space:nowrap}
+body.cadre.etroit .page .verre{padding:11px 13px;border-radius:14px}
+body.cadre.etroit .page .verre .pastille,body.cadre.etroit .page .verre .ico{width:34px;height:34px;flex:none}
+body.cadre.etroit .page .verre h3,body.cadre.etroit .page .verre b{font-size:15px}
+body.cadre.etroit .page .verre p{font-size:13px;line-height:1.4}
+body.cadre.etroit h2{font-size:22px;line-height:1.15}
