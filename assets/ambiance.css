@@ -1,0 +1,27 @@
+/* L'Rénov IA Studio — habillage commun (décembre 2026) : même ambiance que les pages de domaine */
+@font-face{font-family:'LRM';font-weight:400;font-display:swap;src:url(/assets/vivant/fonts/lrm-400.woff2) format('woff2')}
+@font-face{font-family:'LRM';font-weight:600;font-display:swap;src:url(/assets/vivant/fonts/lrm-600.woff2) format('woff2')}
+@font-face{font-family:'LRM';font-weight:700;font-display:swap;src:url(/assets/vivant/fonts/lrm-700.woff2) format('woff2')}
+:root{--font-title:'LRM','Plus Jakarta Sans',system-ui,sans-serif;--font-body:'LRM','DM Sans',system-ui,sans-serif;--ambiance-ombre:rgba(10,16,20,.35)}
+body,button,input,select,textarea{font-family:'LRM','DM Sans',system-ui,sans-serif}
+h1,h2,h3,h4{font-family:'LRM','Plus Jakarta Sans',system-ui,sans-serif}
+body{background:#1a2229;position:relative}
+/* fond adouci : dégradé bleu + deux halos qui dérivent lentement */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(140deg,#243039 0%,#1a2229 42%,#12181d 100%)}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:900px;height:900px;left:-260px;top:-280px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,137,58,.14),rgba(212,137,58,0));animation:ambiance-a 19s ease-in-out infinite alternate;will-change:transform}
+@keyframes ambiance-a{to{transform:translate(70vw,60vh) scale(1.2)}}
+/* sections : fonds translucides pour laisser voir l'ambiance */
+.section.alt{background:rgba(34,43,50,.55)}
+.section.alt .card{background:rgba(26,34,41,.55)}
+.site-header,.lrh{background:rgba(22,30,36,.72);backdrop-filter:blur(16px) saturate(1.2)}
+.site-footer,.lrf{background:rgba(14,20,25,.78)}
+.card,.step,.faq details{box-shadow:0 12px 34px var(--ambiance-ombre)}
+.btn,.lrh-cta{transition:transform .25s,box-shadow .25s,background-color .25s}
+.btn:hover,.lrh-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(212,137,58,.4)}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+@media print{body::before,body::after{display:none}}
+h1,h2,h3,h4{font-family:'LRM','Plus Jakarta Sans',system-ui,sans-serif!important}
+.main-nav a,.lrh-nav a{white-space:nowrap;font-size:.88rem;letter-spacing:0}
+.main-nav ul{gap:2px}.main-nav a{padding:8px 11px}
+.header-cta,.lrh-cta{white-space:nowrap;font-size:.85rem}
+.site-header .wrap{gap:18px}
