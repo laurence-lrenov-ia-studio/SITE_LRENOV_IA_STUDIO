@@ -17,12 +17,18 @@ ORDRE = ["batiment", "immobilier", "assurance-finance", "droit-patrimoine", "com
 PAGES_RESSOURCES = {
     "pass-ia-360.html": dict(
         sortie="pass-ia-360.html", canon="/pass-ia-360", retour=("/formations", "← Les formations"),
+        titre="Pass IA 360° : formation IA en petit groupe | L'Rénov IA Studio", nom="Pass IA 360°",
+        fil=[("Formations", "/formations")],
         desc="Pass IA 360° : 3 journées de formation IA en petit groupe (6 personnes maximum), 690 € net par jour. Dates 2027 et inscription en ligne."),
     "parcours-fafcea.html": dict(
         sortie="domaines/batiment/parcours-fafcea/index.html", canon="/domaines/batiment/parcours-fafcea/", retour=("/domaines/batiment/", "← Bâtiment"),
+        titre="Parcours FAFCEA : formation IA pour artisans du bâtiment | L'Rénov IA Studio", nom="Parcours FAFCEA",
+        fil=[("Formations", "/formations"), ("Bâtiment", "/domaines/batiment/")],
         desc="Parcours FAFCEA pour les artisans du bâtiment : 40 heures de formation IA en 2 thèmes de 20 heures, prise en charge estimée selon votre contribution."),
     "formation-sur-mesure.html": dict(
         sortie="domaines/batiment/formation-entreprise/index.html", canon="/domaines/batiment/formation-entreprise/", retour=("/domaines/batiment/", "← Bâtiment"),
+        titre="Formation IA dans votre entreprise du bâtiment | L'Rénov IA Studio", nom="Formation dans votre entreprise",
+        fil=[("Formations", "/formations"), ("Bâtiment", "/domaines/batiment/")],
         desc="Formation IA dans votre entreprise du bâtiment : audit d'une demi-journée puis deux journées, pour 2 à 4 personnes (5 à 10 sur devis)."),
 }
 
@@ -164,10 +170,19 @@ def page_ressource(src, cfg, mode):
     h = lire(os.path.join(HERE, "ressources", src))
     robots = "noindex,nofollow" if mode == "preview" else "index,follow,max-image-preview:large"
     canon = B.SITE + cfg["canon"]
-    titre = h[h.index("<title>") + 7:h.index("</title>")]
+    ancien_titre = h[h.index("<title>"):h.index("</title>") + 8]
+    titre = cfg["titre"]
+    h = h.replace(ancien_titre, f"<title>{B.e(titre)}</title>", 1)
+    fil = [("Accueil", "/")] + cfg["fil"] + [(cfg["nom"], cfg["canon"])]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": canon + "#page", "url": canon, "name": titre, "description": cfg["desc"], "inLanguage": "fr-FR",
+         "isPartOf": {"@type": "WebSite", "name": "L'Rénov IA Studio", "url": B.SITE + "/"}, "breadcrumb": {"@id": canon + "#fil"}},
+        {"@type": "BreadcrumbList", "@id": canon + "#fil", "itemListElement": [
+            {"@type": "ListItem", "position": n + 1, "name": t, "item": B.SITE + u} for n, (t, u) in enumerate(fil)]}]}
     meta = (f'<meta name="description" content="{B.ea(cfg["desc"])}"><meta name="robots" content="{robots}">'
             f'<link rel="canonical" href="{canon}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">'
-            f'<meta property="og:title" content="{B.ea(titre)}"><meta property="og:description" content="{B.ea(cfg["desc"])}"><meta property="og:url" content="{canon}">')
+            f'<meta property="og:title" content="{B.ea(titre)}"><meta property="og:description" content="{B.ea(cfg["desc"])}"><meta property="og:url" content="{canon}">'
+            '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
     assert "<head>" in h
     h = h.replace("<head>", "<head>" + meta, 1)
     ancien = '<a class="retour" href="index.html#formations">← Les formations</a>'

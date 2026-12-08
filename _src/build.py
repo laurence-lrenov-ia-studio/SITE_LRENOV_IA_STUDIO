@@ -3,6 +3,7 @@
 
 Utilisation :
   python3 _src/build.py preview   -> génère _NOUVEAU_SITE/ : site complet provisoire (mêmes liens propres que la prod, non indexé)
+  python3 _src/build.py hostinger -> génère _A_DEPOSER_HOSTINGER/ : le dossier unique à glisser-déposer sur Hostinger (indexable)
   python3 _src/build.py prod      -> génère les pages à la racine du dépôt (liens propres, prêtes pour Hostinger)
 
 Un seul modèle (en-tête, menu, pied de page) pour toutes les pages : on corrige le menu une fois, pas 35.
@@ -16,7 +17,7 @@ import espace  # espace formation vivant : /formations, /domaines/..., /pass-ia-
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'preview'
-OUT = ROOT / '_NOUVEAU_SITE' if MODE == 'preview' else ROOT
+OUT = {'preview': ROOT / '_NOUVEAU_SITE', 'hostinger': ROOT / '_A_DEPOSER_HOSTINGER'}.get(MODE, ROOT)
 SITE = json.loads((SRC / 'site.json').read_text(encoding='utf-8'))
 SESS = json.loads((SRC / 'sessions.json').read_text(encoding='utf-8'))
 BASE = SITE['base']
@@ -299,8 +300,8 @@ def patch_legacy(root):
     return done
 
 def main():
-    if MODE == 'preview':
-        shutil.rmtree(OUT, ignore_errors=True)  # l'aperçu est reconstruit en entier à chaque fois
+    if MODE in ('preview', 'hostinger'):
+        shutil.rmtree(OUT, ignore_errors=True)  # dossier reconstruit en entier à chaque fois
     OUT.mkdir(exist_ok=True)
     pages = []
     for f in sorted((SRC / 'pages').glob('*.html')):
@@ -313,12 +314,10 @@ def main():
     (OUT / 'assets').mkdir(exist_ok=True)
     shutil.copy(SRC / 'assets' / 'site.css', OUT / 'assets' / 'site.css')
     shutil.copy(SRC / 'assets' / 'chrome.css', OUT / 'assets' / 'chrome.css')
-    if MODE == 'prod':
-        print('Pages conservées mises à jour :', ', '.join(patch_legacy(ROOT)))
-    if MODE == 'preview':  # site provisoire complet : mêmes fichiers qu'en production, rangés de la même façon
+    if MODE in ('preview', 'hostinger'):  # dossier complet : mêmes fichiers qu'en production, rangés de la même façon
         copier_commun()
     ctx = {'today': TODAY, 'pass_sessions': SESS['pass']['sessions'], 'ateliers': SESS['ateliers'], 'billetweb': SESS['billetweb_general']}
-    vivant = espace.generer(OUT, MODE, ctx)  # /, /agents-ia-automatisation, /formations, /domaines/..., /pass-ia-360
+    vivant = espace.generer(OUT, 'preview' if MODE == 'preview' else 'prod', ctx)  # /, /agents-ia-automatisation, /formations, /domaines/..., /pass-ia-360
     if MODE == 'prod':
         print('Pages conservées mises à jour :', ', '.join(patch_legacy(ROOT)))
     else:
@@ -330,6 +329,8 @@ def main():
     for u, p in urls: sm += f'  <url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod><priority>{p}</priority></url>\n'
     (OUT / 'sitemap.xml').write_text(sm + '</urlset>\n', encoding='utf-8')
     shutil.copy(SRC / 'llms.txt', OUT / 'llms.txt')
+    if MODE == 'hostinger':
+        shutil.copy(ROOT / '.htaccess', OUT / '.htaccess')
     if MODE == 'preview':  # le site provisoire ne doit jamais être indexé
         (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n', encoding='utf-8')
         (OUT / '_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n', encoding='utf-8')
