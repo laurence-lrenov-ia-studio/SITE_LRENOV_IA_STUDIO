@@ -217,3 +217,14 @@ Options -Indexes
   AddType application/xml                     .xml
   AddType text/plain                          .txt
 </IfModule>
+
+# Page d'accueil : signale aux agents IA le résumé du site et le plan du site
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header add Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+    Header add Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  </FilesMatch>
+  <FilesMatch "^llms\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
+</IfModule>

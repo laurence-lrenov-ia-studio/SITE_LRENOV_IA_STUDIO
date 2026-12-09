@@ -1,0 +1,39 @@
+# L'Rénov IA Studio
+
+> Organisme de formation et studio d'intégration de l'intelligence artificielle pour les TPE, les indépendants et les professions réglementées. Fondé par Laurence Borras à Blanquefort (Gironde). Interventions à Bordeaux, en Gironde et à distance. Positionnement : « Je ne vous apprends pas l'IA. Je la mets au travail dans votre métier. »
+
+- Bureaux : 35 rue du Maréchal Leclerc, 33290 Blanquefort, France
+- Téléphone : +33 6 09 22 57 11
+- E-mail : contact@lrenov-ia.studio
+- Rendez-vous de 30 minutes : https://calendly.com/laurence-lrenov-ia/30min
+- Organisme de formation déclaré : NDA 75331795533 (DREETS Nouvelle-Aquitaine)
+- Tarifs exprimés en net (TVA non applicable, art. 293 B du CGI)
+
+## Formations
+
+- [Formations par domaine d'activité](https://lrenov-ia.studio/formations) : choix du domaine, formats, financement.
+- [Pass IA 360°](https://lrenov-ia.studio/pass-ia-360) : 3 journées de formation IA en petit groupe, 6 personnes maximum, sur les dossiers réels des participants.
+- [Formation IA en entreprise](https://lrenov-ia.studio/formation-ia-entreprise) : audit d'une demi-journée puis journées de construction d'outils, dans les locaux de l'entreprise.
+- [Parcours certifiant CPF](https://lrenov-ia.studio/formation-cpf) : certification RS7311.
+- [Parcours FAFCEA](https://lrenov-ia.studio/formations-fafcea) : parcours pour les artisans.
+- [Financer sa formation](https://lrenov-ia.studio/financer-sa-formation) : CPF, OPCO, FAFCEA, FIFPL (prises en charge estimées).
+
+## Domaines d'activité
+
+- [Bâtiment](https://lrenov-ia.studio/domaines/batiment/) : artisans, maîtrise d'œuvre, aménagement, expertise et relevés.
+- [Immobilier](https://lrenov-ia.studio/domaines/immobilier/) : transaction, gestion locative, syndic, conciergerie (formations comptant pour les heures ALUR).
+- [Assurance et finance](https://lrenov-ia.studio/domaines/assurance-finance/) : agences et courtage, mutuelles, experts-comptables, crédit (heures DDA).
+- [Droit et patrimoine](https://lrenov-ia.studio/domaines/droit-patrimoine/) : notaires, avocats et juristes, géomètres-experts, gestion de patrimoine.
+- [Communication](https://lrenov-ia.studio/domaines/communication/)
+- [Formation](https://lrenov-ia.studio/domaines/formation/)
+- [Administratif et pilotage](https://lrenov-ia.studio/domaines/administratif-pilotage/)
+
+## Agents IA et automatisations
+
+- [Agents IA et automatisations sur mesure](https://lrenov-ia.studio/assistant) : assistants métier, outils internes, automatisations.
+
+## Ressources
+
+- [Radar IA](https://lrenov-ia.studio/radar-ia) : actualité de l'IA expliquée pour les TPE, avec un verdict pratique.
+- [À propos de Laurence Borras](https://lrenov-ia.studio/a-propos)
+- [Contact](https://lrenov-ia.studio/contact)
