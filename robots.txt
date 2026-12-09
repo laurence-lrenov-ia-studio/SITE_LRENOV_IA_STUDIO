@@ -1,10 +1,13 @@
 User-agent: *
 Allow: /
 
-# Robots de recherche et assistants IA : autorisés (visibilité dans ChatGPT, Perplexity, Claude…)
+# Robots de recherche, d'apprentissage et agents IA : autorisés
+# (visibilité dans Google, ChatGPT, Claude, Perplexity, Gemini…)
 User-agent: OAI-SearchBot
 Allow: /
 User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
 Allow: /
 User-agent: PerplexityBot
 Allow: /
@@ -14,25 +17,17 @@ User-agent: Claude-SearchBot
 Allow: /
 User-agent: Claude-User
 Allow: /
-
-# Robots d'entraînement de modèles : refusés
-User-agent: GPTBot
-Disallow: /
 User-agent: ClaudeBot
-Disallow: /
-User-agent: anthropic-ai
-Disallow: /
-User-agent: CCBot
-Disallow: /
+Allow: /
 User-agent: Google-Extended
-Disallow: /
+Allow: /
 User-agent: Applebot-Extended
-Disallow: /
+Allow: /
+
+# Aspirateurs massifs sans bénéfice de visibilité : refusés
 User-agent: Bytespider
 Disallow: /
-User-agent: meta-externalagent
-Disallow: /
-User-agent: cohere-ai
+User-agent: CCBot
 Disallow: /
 
 Sitemap: https://lrenov-ia.studio/sitemap.xml
