@@ -45,7 +45,9 @@ ServerSignature Off
 
   # Destinations approuvées lors de l'audit du 7 octobre 2026
   RewriteRule ^(audit|outils|agents)(\.html)?/?$ /assistant [R=301,L]
-  RewriteRule ^panorama(\.html)?/?$ /panorama-ia/ [R=301,L]
+  RewriteRule ^panorama(\.html)?/?$ /radar-ia [R=301,L]
+  # Panorama IA retiré du site (décembre 2026) : renvoi vers le Radar IA
+  RewriteRule ^panorama-ia(/.*)?$ /radar-ia [R=301,L]
 
   # Anciens catalogues SHIFT : redirections serveur independantes des fichiers HTML.
   RewriteRule ^formations-batiment(\.html)?/?$ /formations [R=301,NE,L]
